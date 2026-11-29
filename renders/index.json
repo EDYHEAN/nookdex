@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T20:28:55.187Z",
+ "updated": "2026-11-29T06:13:08.564Z",
  "posts": [
   {
    "id": "2026-10-08-bienvenue",
@@ -1175,6 +1175,99 @@
    "tiktokAs": "video",
    "video": null,
    "tiktok": "2026-11-28-tiktok-ectoplasma/tiktok.mp4"
+  },
+  {
+   "id": "2026-11-30-qui-monte-depuis-le-13",
+   "date": "2026-11-30",
+   "time": "18:30",
+   "platforms": [
+    "instagram"
+   ],
+   "kind": "fact",
+   "format": "post",
+   "title": "Qui monte : les cotes depuis le 13 novembre",
+   "note": "Courbes depuis le 13 novembre, redessinées la veille et le jour même : vérifie que Méga-Ectoplasma-ex, Méga-Dracaufeu Y-ex, Méga-Amphinobi-ex et Méga-Momartik-ex sont toujours en hausse, comme le dit la légende.",
+   "caption": "Ces cartes Méga ont pris de la valeur en deux semaines 📈\nMéga-Ectoplasma-ex et Méga-Dracaufeu Y-ex (Héros Transcendants), Méga-Amphinobi-ex (Chaos Ascendant) et Méga-Momartik-ex : les courbes depuis le 13 novembre, prix tendance Cardmarket.\n\nTu en as une dans ton classeur ? 👇\nSuis la cote de ta collec sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #megaevolution #ectoplasma #pokemonfr",
+   "captionTiktok": null,
+   "prices": true,
+   "slides": [
+    "2026-11-30-qui-monte-depuis-le-13/slide-01.jpg",
+    "2026-11-30-qui-monte-depuis-le-13/slide-02.jpg",
+    "2026-11-30-qui-monte-depuis-le-13/slide-03.jpg",
+    "2026-11-30-qui-monte-depuis-le-13/slide-04.jpg",
+    "2026-11-30-qui-monte-depuis-le-13/slide-05.jpg",
+    "2026-11-30-qui-monte-depuis-le-13/slide-06.jpg"
+   ],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": null
+  },
+  {
+   "id": "2026-11-30-story-nouveau-0-20",
+   "date": "2026-11-30",
+   "time": "18:30",
+   "platforms": [
+    "instagram"
+   ],
+   "kind": "feature",
+   "format": "story",
+   "title": "Story : Nouveau 0.20, la boutique rouvre",
+   "note": "À la une Nouveau : ajoute-la, retire la story 0.17. highlights.json mis à jour.",
+   "caption": "",
+   "captionTiktok": null,
+   "prices": false,
+   "slides": [
+    "2026-11-30-story-nouveau-0-20/slide-01.jpg"
+   ],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": null
+  },
+  {
+   "id": "2026-12-03-page-des-chats",
+   "date": "2026-12-03",
+   "time": "18:30",
+   "platforms": [
+    "instagram"
+   ],
+   "kind": "fun",
+   "format": "post",
+   "title": "La page des chats",
+   "note": "Page de classeur : 9 illustrations de Pokémon félins, sets récents.",
+   "caption": "La page de classeur des amoureux des chats 🐱\n\nMiaouss-ex, Miascarade-ex, Poussacha, Persian, Léopardus, Chacripan, Miaouss de la Team Rocket et Flamiaou : 9 félins illustrés.\n\nTu adoptes lequel ? 👇\nnookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #miaouss #chats #pokemonfr",
+   "captionTiktok": null,
+   "prices": false,
+   "slides": [
+    "2026-12-03-page-des-chats/slide-01.jpg",
+    "2026-12-03-page-des-chats/slide-02.jpg"
+   ],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": null
+  },
+  {
+   "id": "2026-12-05-tiktok-celebi",
+   "date": "2026-12-05",
+   "time": "18:30",
+   "platforms": [
+    "tiktok",
+    "reels"
+   ],
+   "kind": "fact",
+   "format": "post",
+   "title": "TikTok : les 5 Celebi les plus chers",
+   "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même : les n°3 à 5 se tiennent (87, 80 et 71 €), vérifie l'ordre ; et que les n°1 et 2 restent les deux Celebi de 2005 et 2002.",
+   "caption": "Les 5 Celebi les plus chers 🌿 Les deux premiers ont plus de 20 ans.\n\nTu en as un ? 👇\n\n#pokemontcg #celebi #cartespokemon #pokemonfr #pokemon",
+   "captionTiktok": null,
+   "prices": true,
+   "slides": [],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": "2026-12-05-tiktok-celebi/tiktok.mp4"
   }
  ]
 }
