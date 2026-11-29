@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-03",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fun",
+  "format": "post",
+  "title": "La page des chats",
+  "note": "Page de classeur : 9 illustrations de Pokémon félins, sets récents.",
+  "prices": false,
+  "caption": "La page de classeur des amoureux des chats 🐱\n\nMiaouss-ex, Miascarade-ex, Poussacha, Persian, Léopardus, Chacripan, Miaouss de la Team Rocket et Flamiaou : 9 félins illustrés.\n\nTu adoptes lequel ? 👇\nnookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #miaouss #chats #pokemonfr",
+  "slides": [
+    { "type": "grid", "label": "LA PAGE DES CHATS", "cards": ["me03-121", "sv02-256", "sv02-196", "sv06.5-078", "sv10.5w-137", "sv10.5w-136", "sv10-203", "sv05-167", "me06-105"] },
+    { "type": "end", "title": "Tu adoptes<br>lequel ?", "lead": "Dis-le en commentaire" }
+  ]
+}
