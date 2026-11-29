@@ -73,18 +73,22 @@ const CODES = {
 };
 const PREFIX = { swsh: "EB", sv: "EV", me: "ME" };
 
+// From 2026-11-28 TCGdex dropped part of the GitHub runners' requests for minutes at a time: five tries within 9 s
+// failed the daily run twice (a series list), so the waits now grow to a minute, ~3 min in all, before giving up.
 async function get(url) {
-  for (let attempt = 0; attempt < 5; attempt++) {
+  let why = "";
+  for (let attempt = 0; attempt < 8; attempt++) {
     try {
       const res = await fetch(url);
       if (res.ok) return res.json();
       if (res.status === 404) return null;
-    } catch {
-      // network hiccup: retry
+      why = `HTTP ${res.status}`;
+    } catch (e) {
+      why = e.cause?.code ?? e.message; // network hiccup: retry
     }
-    await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+    await new Promise((r) => setTimeout(r, Math.min(60000, 1000 * 2 ** attempt)));
   }
-  throw new Error(`failed: ${url}`);
+  throw new Error(`failed (${why}): ${url}`);
 }
 
 async function pool(items, size, fn) {

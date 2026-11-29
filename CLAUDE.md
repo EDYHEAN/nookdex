@@ -634,5 +634,8 @@ doesn't show.
   watches TCGdex for new price fields (French Cardmarket prices would show up there); anything new opens or comments
   the issue labelled `veille`.
 - The container Claude runs in on the web can't reach TCGdex: run the scripts through these Actions.
+- TCGdex drops part of the runners' requests at times (2026-11-28/29: two daily runs failed, the reels came out without
+  a card): fetch-set's `get` retries ~3 min, the social renderers download every scan first (`localize` in
+  scripts/social/lib) and keep a post's last render when one can't be had.
 - PokéAPI's names (Japanese cards' `aka`, French names of TCGCSV promos) come from `graphql.pokeapi.co/v1beta2` (the old
   beta.pokeapi.co died 2026-11-05 and stopped the whole daily run), cached in `src/data/pokemon-names.json`, read when it fails.

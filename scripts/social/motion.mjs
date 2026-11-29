@@ -7,7 +7,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { AVATAR, DESK, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, market, megaSize, plain, setOf, txt, url } from "./lib.mjs";
+import { AVATAR, DESK, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, localize, market, megaSize, plain, setOf, txt, url } from "./lib.mjs";
 
 const FPS = 30;
 const W = 1080;
@@ -484,6 +484,12 @@ export function scenesOf(post) {
   return out;
 }
 
+/** every scan of the post's scenes downloaded (lib's localize), before anything of its last render is touched */
+export async function prefetchScenes(post) {
+  seed = 7;
+  for (const [i, sc] of scenesOf(post).entries()) await localize(page(sc.bg, sc.body, i, 1, sc.dur));
+}
+
 export async function renderMotion(browser, post, outFile, tmp) {
   seed = 7;
   const scenes = scenesOf(post);
@@ -493,7 +499,7 @@ export async function renderMotion(browser, post, outFile, tmp) {
   let n = 0;
   for (const [i, sc] of scenes.entries()) {
     const html = join(tmp, "scene.html");
-    writeFileSync(html, page(sc.bg, sc.body, i, scenes.length, sc.dur));
+    writeFileSync(html, await localize(page(sc.bg, sc.body, i, scenes.length, sc.dur)));
     await tab.goto(url(html), { waitUntil: "networkidle", timeout: 90000 });
     await tab.evaluate(async () => {
       await document.fonts.ready;
@@ -530,7 +536,7 @@ export async function renderStills(browser, post, outDir, tmp) {
   const tab = await browser.newPage({ viewport: { width: W, height: H } });
   for (const [i, sc] of scenes.entries()) {
     const html = join(tmp, "still.html");
-    writeFileSync(html, page(sc.bg, sc.body, i, scenes.length, sc.dur, false));
+    writeFileSync(html, await localize(page(sc.bg, sc.body, i, scenes.length, sc.dur, false)));
     await tab.goto(url(html), { waitUntil: "networkidle", timeout: 90000 });
     await tab.evaluate(async (ms) => {
       await document.fonts.ready;
