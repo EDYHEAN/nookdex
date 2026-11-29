@@ -5,17 +5,17 @@
   "kind": "fact",
   "format": "post",
   "title": "TikTok : les 5 Ectoplasma les plus chers",
-  "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même : le n°5 (Fossile, 199 €) n'a que 21 € d'avance sur un autre Ectoplasma (Triomphant, 178 €), vérifie l'ordre ; et que le n°1 reste l'Ectoplasma ex de 2004.",
+  "note": "Vidéo TikTok + Reel. Top 5 refait le 29/11 (le premier oubliait le Duo de Choc 165, le Méga-Ectoplasma-ex et l'Expedition) : prix tendance Cardmarket du 27/11. Le n°3 (Expedition, 739 €) et le n°4 (EX, 732 €) se tiennent à 6 € : vérifie l'ordre si les prix bougent.",
   "prices": true,
-  "caption": "Les 5 Ectoplasma les plus chers 👻 Le n°1 a plus de 20 ans.\n\nTu en as un ? 👇\n\n#pokemontcg #ectoplasma #cartespokemon #pokemonfr #gengar",
+  "caption": "Les 5 Ectoplasma les plus chers 👻 Deux d'entre eux ont plus de 20 ans.\n\nTu en as un ? 👇\n\n#pokemontcg #ectoplasma #cartespokemon #pokemonfr #gengar",
   "slides": [
-    { "type": "cover", "kicker": "TOP 5", "title": "Ectoplasma", "size": 100, "cards": ["neo4-6", "ex6-108", "swsh8-271"], "banner": "LES 5 PLUS CHERS" },
-    { "type": "price", "card": "base3-5", "rank": 5, "name": "FOSSILE · 1999" },
-    { "type": "price", "card": "sm9-53", "rank": 4, "name": "DUO DE CHOC · 2019" },
-    { "type": "price", "card": "neo4-6", "rank": 3, "name": "NEO DESTINY · 2002" },
-    { "type": "price", "card": "swsh8-271", "rank": 2, "name": "POING DE FUSION · 2021" },
-    { "type": "price", "card": "ex6-108", "rank": 1, "name": "EX ROUGE FEU · 2004" },
-    { "type": "paper", "kicker": "LE TWIST", "title": "Le n°1 a plus de", "em": "20 ans", "lead": "Un Ectoplasma ex de 2004 devant les cartes récentes.", "cards": ["ex6-108"] },
+    { "type": "cover", "kicker": "TOP 5", "title": "Ectoplasma", "size": 100, "cards": ["ecard1-13", "sm9-165", "me02.5-284"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "sm9-164", "rank": 5, "name": "DUO DE CHOC · 2019" },
+    { "type": "price", "card": "ex6-108", "rank": 4, "name": "EX ROUGE FEU · 2004" },
+    { "type": "price", "card": "ecard1-13", "rank": 3, "name": "EXPEDITION · 2002" },
+    { "type": "price", "card": "me02.5-284", "rank": 2, "name": "HEROS TRANSCENDANTS · 2026" },
+    { "type": "price", "card": "sm9-165", "rank": 1, "name": "DUO DE CHOC · 2019" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le n°3 et le n°4 ont plus de", "em": "20 ans", "lead": "Deux Ectoplasma de 2002 et 2004 au coude à coude avec les cartes récentes.", "cards": ["ecard1-13", "ex6-108"] },
     { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
   ]
 }
