@@ -1,6 +1,8 @@
 // What the social renderers (render.mjs: pictures, motion.mjs: TikTok videos) share: the site's card data and prices,
 // the fonts, small text helpers.
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -140,3 +142,43 @@ export const FONT_FACES = `
 @font-face { font-family: VT; src: url(${url(join(APP, "src/assets/fonts/VT323-Regular.ttf"))}); }`;
 export const AVATAR = url(join(APP, "public/email/warwick.png"));
 export const DESK = url(join(APP, "src/assets/share-desk.jpg"));
+
+/**
+ * Every https picture of a page (the scans: TCGdex, nookdex.com/scans) downloaded here first, with patient retries, and
+ * the page pointed at the files. Chrome gives up on a picture in silence: from 2026-11-27 TCGdex dropped part of the
+ * GitHub runners' requests and the Ectoplasma and Celebi videos came out without a single card. A picture still missing
+ * after the retries throws: the post isn't redrawn this time rather than drawn empty.
+ */
+const IMG_CACHE = join(tmpdir(), "nookdex-social-img");
+const fetched = new Map();
+async function download(src) {
+  const file = join(IMG_CACHE, createHash("sha1").update(src).digest("hex"));
+  if (existsSync(file)) return file;
+  let why = "";
+  for (let attempt = 0; attempt < 7; attempt++) {
+    try {
+      const res = await fetch(src, { headers: { "User-Agent": "NookDex social renderer (nookdex.com)" } });
+      if (res.ok) {
+        mkdirSync(IMG_CACHE, { recursive: true });
+        writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+        return file;
+      }
+      why = `HTTP ${res.status}`;
+      if (res.status === 404) break;
+    } catch (e) {
+      why = e.cause?.code ?? e.message;
+    }
+    await new Promise((r) => setTimeout(r, Math.min(20000, 1000 * 2 ** attempt)));
+  }
+  throw new Error(`picture not downloaded (${why}): ${src}`);
+}
+export async function localize(html) {
+  const srcs = [...new Set(html.match(/https:\/\/[^\s"'()<>]+/g) ?? [])];
+  for (const src of srcs) {
+    if (!fetched.has(src)) fetched.set(src, download(src));
+    fetched.get(src).catch(() => fetched.delete(src));
+  }
+  const files = await Promise.all(srcs.map((src) => fetched.get(src)));
+  srcs.forEach((src, i) => (html = html.replaceAll(src, url(files[i]))));
+  return html;
+}

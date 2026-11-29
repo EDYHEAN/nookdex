@@ -10,8 +10,8 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { APP, AVATAR, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, market, megaSize, money, pctOf, plain, setAssets, setOf, txt, url } from "./lib.mjs";
-import { renderMotion, renderStills } from "./motion.mjs";
+import { APP, AVATAR, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, localize, market, megaSize, money, pctOf, plain, setAssets, setOf, txt, url } from "./lib.mjs";
+import { prefetchScenes, renderMotion, renderStills } from "./motion.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -362,7 +362,7 @@ async function shoot(html, out, H) {
   browser ??= await launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: H } });
   const tmp = out.replace(/\.jpg$/, ".html");
-  writeFileSync(tmp, html);
+  writeFileSync(tmp, await localize(html));
   await page.goto(url(tmp), { waitUntil: "networkidle", timeout: 60000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -413,6 +413,7 @@ const today = new Date().toISOString().slice(0, 10);
 const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
 const ids = existsSync(POSTS) ? readdirSync(POSTS).filter((d) => existsSync(join(POSTS, d, "post.json"))) : [];
 const index = [];
+const failed = [];
 for (const id of ids.sort()) {
   const dir = join(POSTS, id);
   const raw = readFileSync(join(dir, "post.json"), "utf8");
@@ -426,34 +427,54 @@ for (const id of ids.sort()) {
   const story = post.format === "story";
   // the carousel's pictures (a post made by hand keeps its own; a TikTok-only post has none)
   const carousel = (post.platforms ?? ["instagram"]).includes("instagram");
-  if (carousel && !post.prerendered && (asked || (!ONLY.length && (stamp("hash.txt") !== hash || fresh)))) {
-    console.log(`${id}: ${post.slides.length} slide(s)`);
-    for (const f of readdirSync(out)) if (/^slide-/.test(f)) rmSync(join(out, f));
-    const H = story ? 1920 : 1350;
-    for (const [i, s] of post.slides.entries()) {
-      const make = SLIDES[s.type];
-      if (!make) throw new Error(`${id}: unknown slide type ${s.type}`);
-      await shoot(make(s, H, `${i + 1}/${post.slides.length}`), join(out, `slide-${String(i + 1).padStart(2, "0")}.jpg`), H);
+  // a render whose scans can't be downloaded (lib's localize) is skipped, its last one kept: the scans are fetched
+  // before its old files are removed, and the run goes on with the other posts
+  const guard = async (what, fn) => {
+    try {
+      await fn();
+    } catch (e) {
+      for (const tmp of [".frames", ".stills"]) rmSync(join(out, tmp), { recursive: true, force: true });
+      for (const f of readdirSync(out)) if (f.endsWith(".html")) rmSync(join(out, f));
+      failed.push(`${id} (${what})`);
+      console.log(`::warning::${id}: ${what} not redrawn, ${e.message}`);
     }
-    writeFileSync(join(out, "hash.txt"), hash + "\n");
-  }
+  };
+  if (carousel && !post.prerendered && (asked || (!ONLY.length && (stamp("hash.txt") !== hash || fresh))))
+    await guard("slides", async () => {
+      console.log(`${id}: ${post.slides.length} slide(s)`);
+      const H = story ? 1920 : 1350;
+      const pages = post.slides.map((s, i) => {
+        const make = SLIDES[s.type];
+        if (!make) throw new Error(`${id}: unknown slide type ${s.type}`);
+        return make(s, H, `${i + 1}/${post.slides.length}`);
+      });
+      for (const html of pages) await localize(html);
+      for (const f of readdirSync(out)) if (/^slide-/.test(f)) rmSync(join(out, f));
+      for (const [i, html] of pages.entries()) await shoot(html, join(out, `slide-${String(i + 1).padStart(2, "0")}.jpg`), H);
+      writeFileSync(join(out, "hash.txt"), hash + "\n");
+    });
   // TikTok in photo mode (`"tiktok": "photos"`): the scenes' last frames, 9:16
   const photos = (post.platforms ?? []).includes("tiktok") && post.tiktok === "photos";
-  if (photos && !NO_VIDEO && (asked || (!ONLY.length && (stamp("photos.txt") !== hash || fresh)))) {
-    browser ??= await launch();
-    for (const f of readdirSync(out)) if (/^photo-/.test(f)) rmSync(join(out, f));
-    const n = await renderStills(browser, post, out, join(out, ".stills"));
-    console.log(`${id}: ${n} TikTok photos`);
-    writeFileSync(join(out, "photos.txt"), hash + "\n");
-  }
+  if (photos && !NO_VIDEO && (asked || (!ONLY.length && (stamp("photos.txt") !== hash || fresh))))
+    await guard("TikTok photos", async () => {
+      await prefetchScenes(post);
+      browser ??= await launch();
+      for (const f of readdirSync(out)) if (/^photo-/.test(f)) rmSync(join(out, f));
+      const n = await renderStills(browser, post, out, join(out, ".stills"));
+      console.log(`${id}: ${n} TikTok photos`);
+      writeFileSync(join(out, "photos.txt"), hash + "\n");
+    });
   // the video (TikTok, Reels): animated from the slides (motion.mjs); a post made by hand without slides gets a slideshow
   const video =
     ((post.platforms ?? []).includes("reels") || ((post.platforms ?? []).includes("tiktok") && !photos)) && !story && !existsSync(join(out, "reel.mp4"));
   if (video && !NO_VIDEO && (post.slides || post.motion) && (asked || (!ONLY.length && (stamp("motion.txt") !== hash || fresh)))) {
-    browser ??= await launch();
-    const r = await renderMotion(browser, post, join(out, "tiktok.mp4"), join(out, ".frames"));
-    console.log(`${id}: video, ${r.scenes} scenes, ${r.seconds.toFixed(1)} s`);
-    writeFileSync(join(out, "motion.txt"), hash + "\n");
+    await guard("video", async () => {
+      await prefetchScenes(post);
+      browser ??= await launch();
+      const r = await renderMotion(browser, post, join(out, "tiktok.mp4"), join(out, ".frames"));
+      console.log(`${id}: video, ${r.scenes} scenes, ${r.seconds.toFixed(1)} s`);
+      writeFileSync(join(out, "motion.txt"), hash + "\n");
+    });
   } else if (video && !NO_VIDEO && !post.slides && !existsSync(join(out, "tiktok.mp4"))) {
     const pics = readdirSync(out).filter((f) => /^slide-\d+\.(jpg|png)$/.test(f)).sort();
     if (pics.length) slideshow(pics.map((f) => join(out, f)), join(out, "tiktok.mp4"), false);
@@ -483,6 +504,7 @@ await browser?.close();
 mkdirSync(RENDERS, { recursive: true });
 writeFileSync(join(RENDERS, "index.json"), JSON.stringify({ updated: new Date().toISOString(), posts: index }, null, 1) + "\n");
 console.log(`index: ${index.length} posts`);
+if (failed.length) console.log(`not redrawn (their last render kept): ${failed.join(", ")}`);
 
 /**
  * The zoom / find spots Johan draws in the studio (Supabase social_spots, readable by anyone), copied here for the routine
