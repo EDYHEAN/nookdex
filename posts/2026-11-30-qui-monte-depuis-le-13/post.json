@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fact",
+  "format": "post",
+  "title": "Qui monte : les cotes depuis le 13 novembre",
+  "note": "Courbes depuis le 13 novembre, redessinées la veille et le jour même : vérifie que Méga-Ectoplasma-ex, Méga-Dracaufeu Y-ex, Méga-Amphinobi-ex et Méga-Momartik-ex sont toujours en hausse, comme le dit la légende.",
+  "prices": true,
+  "caption": "Ces cartes Méga ont pris de la valeur en deux semaines 📈\nMéga-Ectoplasma-ex et Méga-Dracaufeu Y-ex (Héros Transcendants), Méga-Amphinobi-ex (Chaos Ascendant) et Méga-Momartik-ex : les courbes depuis le 13 novembre, prix tendance Cardmarket.\n\nTu en as une dans ton classeur ? 👇\nSuis la cote de ta collec sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #megaevolution #ectoplasma #pokemonfr",
+  "slides": [
+    { "type": "cover", "kicker": "DEPUIS LE 13 NOV", "title": "Qui monte ?", "size": 110, "cards": ["me02.5-294", "me02.5-284", "me04-116"] },
+    { "type": "curve", "card": "me02.5-284", "from": "2026-11-13" },
+    { "type": "curve", "card": "me02.5-294", "from": "2026-11-13" },
+    { "type": "curve", "card": "me04-116", "from": "2026-11-13" },
+    { "type": "curve", "card": "me02.5-275", "from": "2026-11-13" },
+    { "type": "end", "kicker": "ET TOI ?", "title": "Tu vends ou<br>tu gardes ?", "lead": "Suis la cote de tes cartes, chaque jour" }
+  ]
+}
