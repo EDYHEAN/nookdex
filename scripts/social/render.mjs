@@ -409,8 +409,22 @@ const fill = (text) =>
     return money(Math.round(set.cards.reduce((t, c) => t + (c.price.trend ?? 0), 0)), set).replace(/,00/, "");
   }) ?? null;
 
+/**
+ * A top's ranks against the prices it's drawn with (redrawn the day before and the day): when they no longer go down
+ * from #1, a line on top of the post's note in the studio. Which cards make the top: scripts/social/top.mjs.
+ */
+function rankCheck(post) {
+  const ranked = new Map();
+  for (const s of [...(post.slides ?? []), ...(post.motion ?? [])]) if (s.type === "price" && s.rank) ranked.set(s.rank, s.card);
+  const list = [...ranked].sort((a, b) => a[0] - b[0]).map(([rank, key]) => ({ rank, key, c: card(key) }));
+  const off = list.filter((x, i) => i && (x.c.price.trend ?? 0) > (list[i - 1].c.price.trend ?? 0));
+  if (!off.length) return null;
+  return `⚠ Prix du ${dayOf(off[0].c.set)} : l'ordre du top a changé (${off.map((x) => `n°${x.rank} ${money(x.c.price.trend, x.c.set)} passe devant`).join(", ")}).`;
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const ids = existsSync(POSTS) ? readdirSync(POSTS).filter((d) => existsSync(join(POSTS, d, "post.json"))) : [];
 const index = [];
 const failed = [];
@@ -488,7 +502,7 @@ for (const id of ids.sort()) {
     kind: post.kind ?? null,
     format: post.format ?? "post",
     title: post.title ?? id,
-    note: post.note ?? null,
+    note: [post.date >= yesterday && rankCheck(post), post.note].filter(Boolean).join(" ") || null,
     caption: fill(post.caption) ?? "",
     captionTiktok: fill(post.captionTiktok),
     prices: !!post.prices,

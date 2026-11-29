@@ -44,7 +44,8 @@ Skip a day that already has a post. The Instagram mix over the week, in this ord
    month later »): a new set **1 week and 1 month after its release** (« Règne Delta, 1 semaine après » : its 4-5 cards
    that moved the most), or « qui monte, qui chute » (the week's biggest moves). Only cards worth 15 € or more, with a
    smooth series (no day-to-day jump over ±35 %: one odd sale), 7+ days of history; `prices: true`; the caption names the
-   market (Cardmarket / TCGplayer), never eBay. Also: a set's top 5 (`price` slides), what one of each costs (`total`), the card
+   market (Cardmarket / TCGplayer), never eBay. Also: a set's top 5 (`price` slides, from `scripts/social/top.mjs --set=<id>`:
+  "Tops" below), what one of each costs (`total`), the card
    that rose the most this week (from `public/history/fr/<set>.json`, only moves on cards worth 10 € or more, and only
    once the history covers 14+ days), the most expensive card of a Pokémon across sets.
 3. **fun**: a game or a themed page. Cards full screen, almost no text (Johan, 2026-10-11). Ideas below.
@@ -60,8 +61,8 @@ l'inspiration"). People scroll past anything that looks like an ad: NookDex only
 
 - **Instant**: one number that surprises, from our data, in the first second. "Les 5 Dracaufeu les plus chers" (price
   scenes counting down #5 → #1, then a twist: "celui du Set de Base… même pas top 5"), the most expensive card of a
-  Pokémon, a common worth more than an ultra rare, an old card vs its new version. Find them by name across
-  `public/sets/*.json` (sort by `price.trend`; skip a card whose `low` is under a tenth of its `trend`: one odd sale).
+  Pokémon, a common worth more than an ultra rare, an old card vs its new version. See "Tops" below: never pick them
+  by hand.
 - **Game**: "quel X vaut le plus ?" (`duel` ×3 + `duelAnswers`, around one Pokémon or one theme), zoom / find (the
   spots below). Ask for the answer in the comments.
 - **Inspiration**: a themed page (a family, a colour, an illustrator, a season), the most beautiful cards, as a photo
@@ -77,6 +78,19 @@ A TikTok-only post has no Instagram pictures: only its scenes are drawn. Write `
   (`"name": "NEO DESTINY · 2002"`, capitals without accents).
 - The caption: one or two lines, a question, **5 hashtags at most**. No link (TikTok doesn't click them); the profile has
   it. The Reel takes the same caption.
+
+### Tops: run the script, copy its list
+
+Every "les N plus chers", "le plus cher", a set's top or a twist that compares prices comes from
+`node scripts/social/top.mjs <Pokémon>` (or `--set=<id>`, `--lang=en`): every card whose name holds the word (Méga-X,
+"X et Y GX", "X obscur", promos, sub-sets), ranked by the price the slide shows. Copy its top 5 as it prints it, its
+`price` slides included (shorten a long set name in `name`, ~20 characters). Don't drop a card from it, don't add one,
+don't filter on `low` (Cardmarket's low mixes every language and condition: on 2026-11-29 that rule took the Ectoplasma
+top's #1, 1,397 €, out of it, and two other cards; Celebi's lost two). The script already sets aside a one-day spike.
+- Write the twist from that list (the year of each card is in it), never from memory.
+- "~ next one within 5 %": say it in `note` (the order may flip by the day it's posted). The renderer also puts a ⚠ on
+  top of the note in the studio when the day's prices change the order.
+- "NO SCAN": pick another subject, or say in `note` the card shows as a card back.
 
 ## Sources for the news
 
