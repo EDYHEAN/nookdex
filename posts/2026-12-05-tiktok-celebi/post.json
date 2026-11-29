@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fact",
+  "format": "post",
+  "title": "TikTok : les 5 Celebi les plus chers",
+  "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même : les n°3 à 5 se tiennent (87, 80 et 71 €), vérifie l'ordre ; et que les n°1 et 2 restent les deux Celebi de 2005 et 2002.",
+  "prices": true,
+  "caption": "Les 5 Celebi les plus chers 🌿 Les deux premiers ont plus de 20 ans.\n\nTu en as un ? 👇\n\n#pokemontcg #celebi #cartespokemon #pokemonfr #pokemon",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5", "title": "Celebi", "size": 100, "cards": ["neo4-106", "ex10-117", "swsh8-245"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "sm9-182", "rank": 5, "name": "DUO DE CHOC · MAGNIFIQUE" },
+    { "type": "price", "card": "swsh8-245", "rank": 4, "name": "POING DE FUSION · 2021" },
+    { "type": "price", "card": "sm9-159", "rank": 3, "name": "DUO DE CHOC · GX" },
+    { "type": "price", "card": "neo4-106", "rank": 2, "name": "NEO DESTINY · 2002" },
+    { "type": "price", "card": "ex10-117", "rank": 1, "name": "FORCES CACHEES · 2005" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le top 2 a plus de", "em": "20 ans", "lead": "Deux Celebi de 2002 et 2005 écrasent toutes les cartes récentes.", "cards": ["ex10-117"] },
+    { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
+  ]
+}
