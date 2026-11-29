@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "feature",
+  "format": "story",
+  "title": "Story : Nouveau 0.20, la boutique rouvre",
+  "note": "À la une Nouveau : ajoute-la, retire la story 0.17. highlights.json mis à jour.",
+  "prices": false,
+  "caption": "",
+  "slides": [
+    { "type": "cover", "kicker": "NOUVEAU · 0.20", "title": "La boutique<br>rouvre", "size": 100, "asset": "shop.jpg", "banner": "PACK SOUTIEN" }
+  ]
+}
