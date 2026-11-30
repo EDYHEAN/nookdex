@@ -140,6 +140,7 @@ export async function CardPageView({ lang, set, slug }: { lang: PageLang; set: s
         { href: p.setPath, label: p.set.name },
         { href: p.path, label: `${card.name} ${p.printed}` },
       ]}
+      desk={`${home}?carte=${encodeURIComponent(keyOf(lang, card.id))}`}
     >
       {ld({
         "@context": "https://schema.org",

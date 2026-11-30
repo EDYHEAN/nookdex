@@ -44,6 +44,12 @@ const FOOT_LABEL: Record<string, string> = {
  * green button was one call too many). Letters, never flags: a language isn't a country, and the English page isn't a
  * translation (English cards, TCGplayer dollars). It stays a real link with hreflang, on every such page, so search
  * engines still walk from one twin to the other (on top of the hreflang in <head>); its label says what's there.
+ *
+ * The bar's button on the shop pages (weekly report 2026-11-30: ~80 devices landed on the calendar, 3 profiles; 31 on card
+ * pages, none): the way in for someone who has no desk yet, so it says what the site does (« Suivre mes cartes »), not
+ * « Mon bureau ». It lives in the sticky bar (Johan: it doesn't step on the page's subject) and stays there all the way
+ * down. Green, NookDex's own colour, never the Amazon yellow. `desk`: where it leads with the page's context (a set's
+ * binder `?classeur=`, a card `?carte=`: the welcome then offers that set first); nofollow then (robots.txt keeps those out).
  */
 export function WidePage({
   en = false,
@@ -51,6 +57,7 @@ export function WidePage({
   shop,
   alt,
   hero,
+  desk,
   children,
 }: {
   en?: boolean;
@@ -60,6 +67,8 @@ export function WidePage({
   /** the twin page, and what it holds in its own language ("the English card and its TCGplayer price"); none: no switch */
   alt?: { href: string; label: string } | null;
   hero?: ReactNode;
+  /** the bar's button's address with the page's context (`/en?classeur=en:me06`); none: the home */
+  desk?: string;
   children: ReactNode;
 }) {
   const t = (fr: string, english: string) => (en ? english : fr);
@@ -99,9 +108,19 @@ export function WidePage({
           ))}
         </nav>
         {langSwitch}
-        <Link prefetch={false} href={home} className={styles.open}>
-          {shop ? t("Mon bureau", "My desk") : t("Ouvrir mon bureau", "Open my desk")} ▶
-        </Link>
+        {shop ? (
+          <Link prefetch={false} href={desk ?? home} rel={desk ? "nofollow" : undefined} className={`${styles.open} ${styles.join}`}>
+            {/* one span: in the inline-flex button, each bare text run would be its own flex item and lose its spaces */}
+            <span>
+              {t("Suivre mes cartes", "Track my cards")}
+              <span className={styles.free}>{t(" · gratuit", " · free")}</span> ▶
+            </span>
+          </Link>
+        ) : (
+          <Link prefetch={false} href={home} className={styles.open}>
+            {t("Ouvrir mon bureau", "Open my desk")} ▶
+          </Link>
+        )}
       </header>
       {shop && (
         <nav className={styles.tabs} aria-label="Pages">

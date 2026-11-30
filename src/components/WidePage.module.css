@@ -228,6 +228,39 @@
   background: rgba(239, 227, 200, 0.1);
 }
 
+/* « Suivre mes cartes »: the way in for a newcomer, filled in the desk's green (the hero's yellow stays the biggest) */
+.shopPage .bar .join {
+  border-color: var(--ink);
+  background: #8fdc7a;
+  color: var(--ink);
+  box-shadow: 0 0 0 2px rgba(143, 220, 122, 0.35);
+}
+
+.shopPage .bar .join:hover {
+  background: #a5e893;
+}
+
+.shopPage .bar .join:focus-visible {
+  outline: 2px solid #ffd35a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .free {
+    display: none;
+  }
+
+  /* only the other language's letters: the page's own is the one being read (room for the green button) */
+  .lang .langOn {
+    display: none;
+  }
+
+  .lang > a:is(:first-child, :last-child) {
+    border-left: 2px solid rgba(239, 227, 200, 0.45);
+    border-radius: 10px;
+  }
+}
+
 /* « FR | EN »: the twin page in the other language, by « Mon bureau » (same line, same height, a thumb's width each) */
 .lang {
   flex: none;
