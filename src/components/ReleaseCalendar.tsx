@@ -271,6 +271,7 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
       alt={{ href: CALENDAR_PATH[fr ? "en" : "fr"], label: fr ? "the Pokémon TCG release calendar in English" : "le calendrier des sorties en français" }}
       crumbs={[{ href: CALENDAR_PATH[lang], label: t("Calendrier des sorties", "Release calendar") }]}
       hero={hero}
+      desk={deskSet ? `${fr ? "/" : "/en"}?classeur=${encodeURIComponent(keyOf(lang, deskSet.setId!))}` : undefined}
     >
       {ld({
         "@context": "https://schema.org",

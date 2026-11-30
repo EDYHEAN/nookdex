@@ -246,6 +246,7 @@ export async function SetPageView({ lang, slug }: { lang: PageLang; slug: string
       alt={p.other && { href: p.other.path, label: fr ? `${p.other.name}: the English cards and their TCGplayer prices` : `${p.other.name} : les cartes françaises et leurs prix Cardmarket` }}
       crumbs={[{ href: root, label: t("Extensions", "Sets") }, { href: p.path, label: name }]}
       hero={hero}
+      desk={deskHref}
     >
       {ld({
         "@context": "https://schema.org",

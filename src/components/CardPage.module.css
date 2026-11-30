@@ -258,8 +258,9 @@ a.chip {
     grid-template-columns: 1fr;
   }
 
+  /* small enough that the price shows in the first screen of a phone (it held the whole screen: 31 visitors, 0 profile) */
   .scan {
-    max-width: 300px;
+    max-width: min(230px, 30vh);
     margin: 0 auto;
   }
 
