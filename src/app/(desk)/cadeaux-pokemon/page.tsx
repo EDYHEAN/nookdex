@@ -192,7 +192,7 @@ export default function CadeauxPokemon() {
 
       {/* the desk, green: their new cards, ticked in a binder */}
       <div className={s.app}>
-        <p>Offre-lui aussi son classeur NookDex : il coche ses nouvelles cartes et voit leur cote du jour. Gratuit.</p>
+        <p>Offre aussi un classeur NookDex : on y coche ses nouvelles cartes et on voit leur cote du jour. Gratuit.</p>
         <Link prefetch={false} href="/" className={`${s.btn} ${s.green}`}>
           Ouvrir mon bureau ▶
         </Link>
