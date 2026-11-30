@@ -10,7 +10,11 @@
         { "asin": "B0GZLFCR67", "kind": "tripack", "name": "Tripack Nuit Noire Opermine", "pic": "Tripack ME05 Opermine", "for": "Il ouvre tout", "why": "3 boosters d'une extension récente et une carte promo brillante." },
         { "asin": "B0GGJ11H9Y", "kind": "tripack", "name": "Tripack Équilibre Parfait Germignon", "pic": "Tripack ME03 Germignon", "for": "Il ouvre tout", "why": "3 boosters et une carte promo brillante." },
         { "asin": "B0GPDRG5RK", "kind": "binder", "name": "Portfolio 9 cases Héros Transcendants", "pic": "shop:ultrapro.com/mega-evolution-ascended-heroes-9-pocket-portfolio-for-the-pokemon-trading-card-game", "buy": "now", "for": "Il débute", "why": "Un premier classeur, aux couleurs de l'extension." },
-        { "asin": "B0DTQBPDMC", "kind": "sleeves", "name": "Pochettes Ultra PRO Pikachu (65)", "pic": "shop:ultrapro.com/pikachu-65ct-deck-protector-sleeves-for-pokemon-2025", "buy": "now", "for": "Il collectionne", "why": "Pour protéger ses plus belles cartes, sous licence Pokémon." }
+        { "asin": "B0DTQBPDMC", "kind": "sleeves", "name": "Pochettes Ultra PRO Pikachu (65)", "pic": "shop:ultrapro.com/pikachu-65ct-deck-protector-sleeves-for-pokemon-2025", "buy": "now", "for": "Il collectionne", "why": "Pour protéger ses plus belles cartes, sous licence Pokémon." },
+        { "asin": "B0GSSW2HQJ", "kind": "tripack", "name": "Tripack Chaos Ascendant Reptincel", "pic": "Tripack ME04 Reptincel", "for": "Il ouvre tout", "why": "3 boosters et une carte promo brillante." },
+        { "asin": "B0G4NRBTVC", "kind": "tripack", "name": "Tripack Autocollant Fantominus", "pic": "Collection autocollant réajustable Méga-Évolution Héros Transcendants Fantominus", "for": "Il débute", "why": "3 boosters, une carte promo et des autocollants à recoller." },
+        { "asin": "B00095M5C2", "kind": "toploader", "name": "Toploaders Ultra PRO (25)", "pic": "shop:ultrapro.com/3-inch-x-4-inch-clear-regular-toploaders-25ct-for-standard-size-cards", "for": "Il collectionne", "why": "Des étuis rigides pour ses cartes de valeur, comme chez les pros." },
+        { "asin": "B000WBNRES", "kind": "magnetic", "name": "Étui magnétique One-Touch anti-UV", "pic": "shop:ultrapro.com/35pt-uv-one-touch-magnetic-holder", "for": "Il collectionne", "why": "Pour exposer sa plus belle carte, à l'abri du soleil." }
       ]
     },
     {
@@ -22,7 +26,13 @@
         { "asin": "B0G7HTRNP1", "kind": "box", "name": "Coffret Méga-Méganium-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Méganium-ex", "for": "Il collectionne", "why": "Des boosters, une promo et une grande carte lenticulaire." },
         { "asin": "B09CLS5XNB", "kind": "binder", "name": "Classeur Elite Pikachu à zip", "pic": "shop:ultrapro.com/elite-series-pikachu-9-pocket-zippered-pro-binder-for-pokemon", "buy": "now", "for": "Il collectionne", "why": "Le beau classeur : fermeture zip, couverture gravée." },
         { "asin": "B0D14S9SPW", "kind": "starter", "name": "Académie de Combat 2024", "pic": "Académie de Combat (2024)", "buy": "now", "for": "Il débute", "why": "3 decks, un tapis et les règles : pour apprendre à jouer à deux." },
-        { "asin": "B0GVK1THSV", "kind": "deck", "name": "Deck Combat de Ligue Méga-Lucario-ex", "pic": "Deck Combat de Ligue Méga-Lucario-ex", "buy": "now", "for": "Il joue", "why": "Un deck de 60 cartes prêt à jouer en tournoi." }
+        { "asin": "B0GVK1THSV", "kind": "deck", "name": "Deck Combat de Ligue Méga-Lucario-ex", "pic": "Deck Combat de Ligue Méga-Lucario-ex", "buy": "now", "for": "Il joue", "why": "Un deck de 60 cartes prêt à jouer en tournoi." },
+        { "asin": "B0H5KMLT3F", "kind": "pokebox", "name": "Pokébox Méga-Dracolosse-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Dracolosse-ex.png", "for": "Il ouvre tout", "why": "4 boosters et une carte promo brillante, dans une boîte métal." },
+        { "asin": "B0H5KKZDQC", "kind": "pokebox", "name": "Pokébox Méga-Zeraora-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Zeraora-ex.png", "for": "Il ouvre tout", "why": "4 boosters et une carte promo brillante, dans une boîte métal." },
+        { "asin": "B0G7HH545R", "kind": "box", "name": "Coffret Méga-Aligatueur-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Aligatueur-ex", "for": "Il collectionne", "why": "Des boosters, une promo et une grande carte lenticulaire." },
+        { "asin": "B0GZLGG7JN", "kind": "collection", "name": "Collection Illustration Premiers Partenaires Série 2", "pic": "Collection Illustration Premiers Partenaires Série 2", "for": "Il collectionne", "why": "Des boosters et les cartes illustrées des Pokémon de départ." },
+        { "asin": "B0H3PRH89L", "kind": "collection", "name": "Collection Illustration Premiers Partenaires Série 3", "pic": "Collection Illustration Premiers Partenaires Série 3", "for": "Il collectionne", "why": "Des boosters et les cartes illustrées des Pokémon de départ." },
+        { "asin": "B071V91LGC", "kind": "binder", "name": "Classeur Vault X Exo-Tec à zip (360 cartes)", "pic": "shop:www.vaultx.com/9-pocket-exo-tec-zip-binder", "for": "Il collectionne", "why": "Le classeur que les collectionneurs recommandent : zip, pages à chargement latéral." }
       ]
     }
   ]
