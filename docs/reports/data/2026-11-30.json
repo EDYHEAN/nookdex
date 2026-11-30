@@ -1,0 +1,1370 @@
+{
+  "date": "2026-11-30",
+  "funnel": {
+    "week": [
+      {
+        "source": "chatgpt.com",
+        "devices": 48,
+        "profile": 4,
+        "binder": 3,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "bing",
+        "devices": 38,
+        "profile": 2,
+        "binder": 2,
+        "cards10": 2,
+        "account": 1,
+        "game": 1,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "duckduckgo",
+        "devices": 34,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "google",
+        "devices": 24,
+        "profile": 1,
+        "binder": 1,
+        "cards10": 1,
+        "account": 1,
+        "game": 0,
+        "share": 0,
+        "returned": 1
+      },
+      {
+        "source": "direct",
+        "devices": 19,
+        "profile": 12,
+        "binder": 8,
+        "cards10": 3,
+        "account": 1,
+        "game": 2,
+        "share": 0,
+        "returned": 1
+      },
+      {
+        "source": "ecosia.org",
+        "devices": 6,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "search.yahoo.com",
+        "devices": 5,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "qwant.com",
+        "devices": 2,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "teams.public.onecdn.static.microsoft",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "nz.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "search.lilo.org",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "fr.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      }
+    ],
+    "all": [
+      {
+        "source": "direct",
+        "devices": 483,
+        "profile": 45,
+        "binder": 38,
+        "cards10": 18,
+        "account": 11,
+        "game": 8,
+        "share": 0,
+        "returned": 20
+      },
+      {
+        "source": "chatgpt.com",
+        "devices": 341,
+        "profile": 21,
+        "binder": 18,
+        "cards10": 4,
+        "account": 2,
+        "game": 1,
+        "share": 1,
+        "returned": 9
+      },
+      {
+        "source": "bing",
+        "devices": 157,
+        "profile": 13,
+        "binder": 13,
+        "cards10": 10,
+        "account": 4,
+        "game": 6,
+        "share": 1,
+        "returned": 6
+      },
+      {
+        "source": "google",
+        "devices": 151,
+        "profile": 24,
+        "binder": 23,
+        "cards10": 14,
+        "account": 8,
+        "game": 6,
+        "share": 2,
+        "returned": 12
+      },
+      {
+        "source": "duckduckgo",
+        "devices": 146,
+        "profile": 6,
+        "binder": 6,
+        "cards10": 2,
+        "account": 1,
+        "game": 3,
+        "share": 0,
+        "returned": 5
+      },
+      {
+        "source": "existing",
+        "devices": 29,
+        "profile": 29,
+        "binder": 28,
+        "cards10": 18,
+        "account": 20,
+        "game": 17,
+        "share": 2,
+        "returned": 15
+      },
+      {
+        "source": "ecosia.org",
+        "devices": 22,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 1
+      },
+      {
+        "source": "search.yahoo.com",
+        "devices": 21,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "ig",
+        "devices": 10,
+        "profile": 2,
+        "binder": 2,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "facebook",
+        "devices": 9,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "qwant.com",
+        "devices": 5,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "linkedin",
+        "devices": 4,
+        "profile": 3,
+        "binder": 3,
+        "cards10": 2,
+        "account": 2,
+        "game": 2,
+        "share": 0,
+        "returned": 1
+      },
+      {
+        "source": "sg.search.yahoo.com",
+        "devices": 3,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "nz.search.yahoo.com",
+        "devices": 2,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "ca.search.yahoo.com",
+        "devices": 2,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "teams.public.onecdn.static.microsoft",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "search.lilo.org",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "fr.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "nl.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "at.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "search.brave.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "au.search.yahoo.com",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      },
+      {
+        "source": "instagram-story",
+        "devices": 1,
+        "profile": 0,
+        "binder": 0,
+        "cards10": 0,
+        "account": 0,
+        "game": 0,
+        "share": 0,
+        "returned": 0
+      }
+    ]
+  },
+  "landings": [
+    {
+      "source": "duckduckgo",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 27,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "bing",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 26,
+      "profile": 2,
+      "cards10": 2,
+      "account": 1
+    },
+    {
+      "source": "google",
+      "kind": "carte",
+      "example": "/en/sets/heartgold-soulsilver/staryu-84",
+      "devices": 18,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 17,
+      "profile": 1,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "autre",
+      "example": "/en/amazon-invites",
+      "devices": 15,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "extension",
+      "example": "/extensions/faille-paradoxe",
+      "devices": 12,
+      "profile": 2,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "direct",
+      "kind": "accueil",
+      "example": "/",
+      "devices": 12,
+      "profile": 12,
+      "cards10": 3,
+      "account": 1
+    },
+    {
+      "source": "bing",
+      "kind": "carte",
+      "example": "/en/sets/chaos-rising/mareep-027",
+      "devices": 8,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "ecosia.org",
+      "kind": "calendrier",
+      "example": "/calendrier-des-sorties",
+      "devices": 6,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "google",
+      "kind": "accueil",
+      "example": "/",
+      "devices": 6,
+      "profile": 1,
+      "cards10": 1,
+      "account": 1
+    },
+    {
+      "source": "duckduckgo",
+      "kind": "carte",
+      "example": "/en/sets/30th-celebration/lapras-131",
+      "devices": 5,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "search.yahoo.com",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 4,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "direct",
+      "kind": "extension",
+      "example": "/en/sets/xy-trainer-kit-pikachu-libre",
+      "devices": 3,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "bing",
+      "kind": "blog",
+      "example": "/blog/regne-delta-guide-avant-sortie-me06",
+      "devices": 2,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "bing",
+      "kind": "extension",
+      "example": "/en/sets/crown-zenith",
+      "devices": 2,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "carte",
+      "example": "/en/sets/delta-reign/pincurchin-109",
+      "devices": 2,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "direct",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 2,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "duckduckgo",
+      "kind": "extension",
+      "example": "/extensions/heros-transcendants",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "duckduckgo",
+      "kind": "marche",
+      "example": "/en/market",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "direct",
+      "kind": "carte",
+      "example": "/en/sets/delta-reign/zinnia-s-trust-140",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "fr.search.yahoo.com",
+      "kind": "carte",
+      "example": "/extensions/zenith-supreme/metamorph-107",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "direct",
+      "kind": "autre",
+      "example": "/en/amazon-invites",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "blog",
+      "example": "/blog/delta-reign-most-valuable-cards-november-2026",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "nz.search.yahoo.com",
+      "kind": "carte",
+      "example": "/en/sets/aquapolis/kingdra-148",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "qwant.com",
+      "kind": "blog",
+      "example": "/blog/delta-reign-set-guide-before-release-me06",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "qwant.com",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "search.lilo.org",
+      "kind": "calendrier",
+      "example": "/calendrier-des-sorties",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "chatgpt.com",
+      "kind": "a-propos",
+      "example": "/a-propos",
+      "devices": 1,
+      "profile": 1,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "search.yahoo.com",
+      "kind": "carte",
+      "example": "/en/sets/delta-reign/eevee-078",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    },
+    {
+      "source": "teams.public.onecdn.static.microsoft",
+      "kind": "calendrier",
+      "example": "/en/release-calendar",
+      "devices": 1,
+      "profile": 0,
+      "cards10": 0,
+      "account": 0
+    }
+  ],
+  "steps": [
+    {
+      "kind": "accueil",
+      "step": "profile",
+      "devices": 43
+    },
+    {
+      "kind": "accueil",
+      "step": "binder",
+      "devices": 38
+    },
+    {
+      "kind": "accueil",
+      "step": "tour_done",
+      "devices": 28
+    },
+    {
+      "kind": "accueil",
+      "step": "cards10",
+      "devices": 23
+    },
+    {
+      "kind": "accueil",
+      "step": "card1",
+      "devices": 21
+    },
+    {
+      "kind": "accueil",
+      "step": "cards5",
+      "devices": 15
+    },
+    {
+      "kind": "accueil",
+      "step": "account",
+      "devices": 14
+    },
+    {
+      "kind": "accueil",
+      "step": "game",
+      "devices": 7
+    },
+    {
+      "kind": "accueil",
+      "step": "courrier",
+      "devices": 5
+    },
+    {
+      "kind": "accueil",
+      "step": "market",
+      "devices": 4
+    },
+    {
+      "kind": "accueil",
+      "step": "shop",
+      "devices": 2
+    },
+    {
+      "kind": "accueil",
+      "step": "desk",
+      "devices": 1
+    },
+    {
+      "kind": "accueil",
+      "step": "share",
+      "devices": 1
+    },
+    {
+      "kind": "autre",
+      "step": "tour_done",
+      "devices": 1
+    },
+    {
+      "kind": "autre",
+      "step": "binder",
+      "devices": 1
+    },
+    {
+      "kind": "autre",
+      "step": "card1",
+      "devices": 1
+    },
+    {
+      "kind": "autre",
+      "step": "profile",
+      "devices": 1
+    },
+    {
+      "kind": "blog",
+      "step": "profile",
+      "devices": 1
+    },
+    {
+      "kind": "calendrier",
+      "step": "binder",
+      "devices": 7
+    },
+    {
+      "kind": "calendrier",
+      "step": "profile",
+      "devices": 7
+    },
+    {
+      "kind": "calendrier",
+      "step": "tour_done",
+      "devices": 7
+    },
+    {
+      "kind": "calendrier",
+      "step": "desk",
+      "devices": 6
+    },
+    {
+      "kind": "calendrier",
+      "step": "card1",
+      "devices": 4
+    },
+    {
+      "kind": "calendrier",
+      "step": "cards10",
+      "devices": 3
+    },
+    {
+      "kind": "calendrier",
+      "step": "cards5",
+      "devices": 3
+    },
+    {
+      "kind": "calendrier",
+      "step": "account",
+      "devices": 1
+    },
+    {
+      "kind": "calendrier",
+      "step": "game",
+      "devices": 1
+    },
+    {
+      "kind": "carte",
+      "step": "desk",
+      "devices": 4
+    },
+    {
+      "kind": "carte",
+      "step": "card1",
+      "devices": 3
+    },
+    {
+      "kind": "carte",
+      "step": "tour_done",
+      "devices": 3
+    },
+    {
+      "kind": "carte",
+      "step": "profile",
+      "devices": 3
+    },
+    {
+      "kind": "carte",
+      "step": "binder",
+      "devices": 3
+    },
+    {
+      "kind": "carte",
+      "step": "share",
+      "devices": 1
+    },
+    {
+      "kind": "carte",
+      "step": "cards5",
+      "devices": 1
+    },
+    {
+      "kind": "carte",
+      "step": "cards10",
+      "devices": 1
+    },
+    {
+      "kind": "extension",
+      "step": "desk",
+      "devices": 7
+    },
+    {
+      "kind": "extension",
+      "step": "profile",
+      "devices": 4
+    },
+    {
+      "kind": "extension",
+      "step": "binder",
+      "devices": 3
+    },
+    {
+      "kind": "extension",
+      "step": "tour_done",
+      "devices": 3
+    },
+    {
+      "kind": "extension",
+      "step": "card1",
+      "devices": 1
+    }
+  ],
+  "accounts": {
+    "byDay": [
+      {
+        "day": "2026-10-01",
+        "accounts": 2,
+        "saves": 2,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-05",
+        "accounts": 3,
+        "saves": 2,
+        "returned": 0
+      },
+      {
+        "day": "2026-10-06",
+        "accounts": 69,
+        "saves": 58,
+        "returned": 4
+      },
+      {
+        "day": "2026-10-07",
+        "accounts": 8,
+        "saves": 6,
+        "returned": 0
+      },
+      {
+        "day": "2026-10-08",
+        "accounts": 7,
+        "saves": 7,
+        "returned": 2
+      },
+      {
+        "day": "2026-10-09",
+        "accounts": 4,
+        "saves": 4,
+        "returned": 3
+      },
+      {
+        "day": "2026-10-10",
+        "accounts": 3,
+        "saves": 3,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-12",
+        "accounts": 2,
+        "saves": 2,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-13",
+        "accounts": 5,
+        "saves": 4,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-14",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 0
+      },
+      {
+        "day": "2026-10-19",
+        "accounts": 2,
+        "saves": 2,
+        "returned": 2
+      },
+      {
+        "day": "2026-10-20",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 0
+      },
+      {
+        "day": "2026-10-23",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-26",
+        "accounts": 2,
+        "saves": 1,
+        "returned": 0
+      },
+      {
+        "day": "2026-10-27",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-10-30",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-11-01",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-11-02",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-11-05",
+        "accounts": 2,
+        "saves": 2,
+        "returned": 0
+      },
+      {
+        "day": "2026-11-08",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 0
+      },
+      {
+        "day": "2026-11-09",
+        "accounts": 2,
+        "saves": 2,
+        "returned": 2
+      },
+      {
+        "day": "2026-11-10",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 0
+      },
+      {
+        "day": "2026-11-15",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 1
+      },
+      {
+        "day": "2026-11-25",
+        "accounts": 1,
+        "saves": 1,
+        "returned": 0
+      }
+    ],
+    "totals": [
+      {
+        "accounts": 124,
+        "saves": 108,
+        "active_7d": 7,
+        "active_30d": 21
+      }
+    ]
+  },
+  "amazon": {
+    "week": [
+      {
+        "place": "invit-us",
+        "clicks": 42
+      },
+      {
+        "place": "calendrier-us",
+        "clicks": 38
+      },
+      {
+        "place": "calendrier",
+        "clicks": 3
+      },
+      {
+        "place": "carte-us",
+        "clicks": 2
+      },
+      {
+        "place": "extension",
+        "clicks": 2
+      },
+      {
+        "place": "extension-us",
+        "clicks": 1
+      }
+    ],
+    "all": [
+      {
+        "place": "invit-us",
+        "clicks": 195
+      },
+      {
+        "place": "calendrier-us",
+        "clicks": 100
+      },
+      {
+        "place": "invit",
+        "clicks": 57
+      },
+      {
+        "place": "invitations-amazon",
+        "clicks": 48
+      },
+      {
+        "place": "extension",
+        "clicks": 7
+      },
+      {
+        "place": "calendrier",
+        "clicks": 7
+      },
+      {
+        "place": "extension-us",
+        "clicks": 4
+      },
+      {
+        "place": "carte-us",
+        "clicks": 4
+      },
+      {
+        "place": "extension-bar",
+        "clicks": 3
+      },
+      {
+        "place": "blog",
+        "clicks": 2
+      },
+      {
+        "place": "extensions",
+        "clicks": 2
+      },
+      {
+        "place": "calendrier-bar-us",
+        "clicks": 1
+      },
+      {
+        "place": "invit-bar-us",
+        "clicks": 1
+      },
+      {
+        "place": "extension-bar-us",
+        "clicks": 1
+      }
+    ],
+    "places": [
+      {
+        "place": "invit",
+        "store": "amazon.com",
+        "week": 42,
+        "before": 64,
+        "all": 196
+      },
+      {
+        "place": "calendrier",
+        "store": "amazon.com",
+        "week": 38,
+        "before": 14,
+        "all": 101
+      },
+      {
+        "place": "calendrier",
+        "store": "amazon.fr",
+        "week": 3,
+        "before": 2,
+        "all": 7
+      },
+      {
+        "place": "extension",
+        "store": "amazon.fr",
+        "week": 2,
+        "before": 3,
+        "all": 12
+      },
+      {
+        "place": "carte",
+        "store": "amazon.com",
+        "week": 2,
+        "before": 1,
+        "all": 4
+      },
+      {
+        "place": "extension",
+        "store": "amazon.com",
+        "week": 1,
+        "before": 1,
+        "all": 5
+      },
+      {
+        "place": "invit",
+        "store": "amazon.fr",
+        "week": 0,
+        "before": 0,
+        "all": 105
+      },
+      {
+        "place": "blog",
+        "store": "amazon.fr",
+        "week": 0,
+        "before": 1,
+        "all": 2
+      }
+    ],
+    "totals": {
+      "amazon.fr": {
+        "week": 5,
+        "before": 6,
+        "all": 126
+      },
+      "amazon.com": {
+        "week": 83,
+        "before": 80,
+        "all": 306
+      }
+    }
+  },
+  "amazonSources": [
+    {
+      "place": "invit-us",
+      "source": "chatgpt.com",
+      "clicks": 42
+    },
+    {
+      "place": "calendrier-us",
+      "source": "duckduckgo",
+      "clicks": 12
+    },
+    {
+      "place": "calendrier-us",
+      "source": "bing",
+      "clicks": 12
+    },
+    {
+      "place": "calendrier-us",
+      "source": "chatgpt.com",
+      "clicks": 11
+    },
+    {
+      "place": "calendrier-us",
+      "source": "search.yahoo.com",
+      "clicks": 2
+    },
+    {
+      "place": "calendrier",
+      "source": "bing",
+      "clicks": 2
+    },
+    {
+      "place": "extension",
+      "source": "duckduckgo",
+      "clicks": 2
+    },
+    {
+      "place": "carte-us",
+      "source": "bing",
+      "clicks": 1
+    },
+    {
+      "place": "calendrier-us",
+      "source": "direct",
+      "clicks": 1
+    },
+    {
+      "place": "calendrier",
+      "source": "duckduckgo",
+      "clicks": 1
+    },
+    {
+      "place": "carte-us",
+      "source": "chatgpt.com",
+      "clicks": 1
+    },
+    {
+      "place": "extension-us",
+      "source": "chatgpt.com",
+      "clicks": 1
+    }
+  ],
+  "shares": [
+    {
+      "lists": 12,
+      "updated_7d": 3,
+      "with_account": 4,
+      "views": 155
+    }
+  ],
+  "search": {
+    "week": {
+      "start": "2026-11-21",
+      "end": "2026-11-27"
+    },
+    "before": {
+      "start": "2026-11-14",
+      "end": "2026-11-20"
+    },
+    "byDay": [
+      {
+        "key": "2026-11-14",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-15",
+        "clicks": 1,
+        "impressions": 5,
+        "position": 1.2
+      },
+      {
+        "key": "2026-11-16",
+        "clicks": 1,
+        "impressions": 3,
+        "position": 3
+      },
+      {
+        "key": "2026-11-17",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 6
+      },
+      {
+        "key": "2026-11-18",
+        "clicks": 3,
+        "impressions": 4,
+        "position": 7.5
+      },
+      {
+        "key": "2026-11-19",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-20",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-21",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-22",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-23",
+        "clicks": 1,
+        "impressions": 2,
+        "position": 1.5
+      },
+      {
+        "key": "2026-11-24",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-25",
+        "clicks": 0,
+        "impressions": 0,
+        "position": 0
+      },
+      {
+        "key": "2026-11-26",
+        "clicks": 1,
+        "impressions": 3,
+        "position": 7
+      },
+      {
+        "key": "2026-11-27",
+        "clicks": 2,
+        "impressions": 3,
+        "position": 2.7
+      }
+    ],
+    "queries": [
+      {
+        "key": "nookdex",
+        "clicks": 4,
+        "impressions": 5,
+        "position": 2
+      }
+    ],
+    "queriesBefore": [
+      {
+        "key": "nookdex",
+        "clicks": 5,
+        "impressions": 7,
+        "position": 1.9
+      }
+    ],
+    "pages": [
+      {
+        "key": "https://nookdex.com/",
+        "clicks": 4,
+        "impressions": 8,
+        "position": 4
+      }
+    ]
+  }
+}
