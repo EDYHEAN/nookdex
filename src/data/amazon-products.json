@@ -66,9 +66,9 @@
       "name": "Pokébox Méga Forces",
       "pic": "Fichier:Booster Méga-Évolution Nuit Noire Méga-Darkrai.png",
       "products": [
-        { "asin": "B0H5KMLT3F", "kind": "pokebox", "name": "Pokébox Méga-Dracolosse-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Dracolosse-ex.png" },
-        { "asin": "B0H5K8QGTL", "kind": "pokebox", "name": "Pokébox Méga-Darkrai-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Darkrai-ex.png" },
-        { "asin": "B0H5KKZDQC", "kind": "pokebox", "name": "Pokébox Méga-Zeraora-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Zeraora-ex.png" }
+        { "asin": "B0H5KMLT3F", "kind": "pokebox", "name": "Pokébox Méga-Dracolosse-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Dracolosse-ex.png", "buy": "invite" },
+        { "asin": "B0H5K8QGTL", "kind": "pokebox", "name": "Pokébox Méga-Darkrai-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Darkrai-ex.png", "buy": "invite" },
+        { "asin": "B0H5KKZDQC", "kind": "pokebox", "name": "Pokébox Méga-Zeraora-ex", "pic": "Fichier:Boîte Méga Puissances Méga-Zeraora-ex.png", "buy": "invite" }
       ]
     },
     {
@@ -82,7 +82,7 @@
         { "asin": "B0GZL4L9DS", "kind": "etb", "name": "Coffret Dresseur d'élite", "pic": "Fichier:Coffret Dresseur d'élite Méga-Évolution Nuit Noire.png", "buy": "invite" },
         { "asin": "B0GZL2NT3Q", "kind": "display", "name": "Display 18 boosters", "buy": "invite" },
         { "asin": "B0GZL5Y3P6", "kind": "bundle", "name": "Bundle 6 boosters", "pic": "Fichier:Booster Méga-Évolution Nuit Noire Méga-Zeraora.png", "buy": "invite" },
-        { "asin": "B0GZLFCR67", "kind": "tripack", "name": "Tripack Opermine", "pic": "Tripack ME05 Opermine" }
+        { "asin": "B0GZLFCR67", "kind": "tripack", "name": "Tripack Opermine", "pic": "Tripack ME05 Opermine", "buy": "invite" }
       ]
     },
     {
@@ -96,7 +96,7 @@
         { "asin": "B0GSST5GW1", "kind": "etb", "name": "Coffret Dresseur d'élite", "pic": "Fichier:Coffret Dresseur d'élite Méga-Évolution Chaos Ascendant.png", "buy": "invite" },
         { "asin": "B0GSSCWMTV", "kind": "display", "name": "Demi-display 18 boosters", "buy": "invite" },
         { "asin": "B0GSSH754N", "kind": "bundle", "name": "Bundle 6 boosters", "pic": "Fichier:Booster Méga-Évolution Chaos Ascendant Méga-Floette.png", "buy": "invite" },
-        { "asin": "B0GSSW2HQJ", "kind": "tripack", "name": "Tripack Reptincel", "pic": "Tripack ME04 Reptincel" }
+        { "asin": "B0GSSW2HQJ", "kind": "tripack", "name": "Tripack Reptincel", "pic": "Tripack ME04 Reptincel", "buy": "invite" }
       ]
     },
     {
@@ -119,7 +119,7 @@
       "code": "FP",
       "pic": "Collection Illustration Premiers Partenaires Série 3",
       "products": [
-        { "asin": "B0GZLGG7JN", "kind": "collection", "name": "Collection Illustration Série 2", "pic": "Collection Illustration Premiers Partenaires Série 2" },
+        { "asin": "B0GZLGG7JN", "kind": "collection", "name": "Collection Illustration Série 2", "pic": "Collection Illustration Premiers Partenaires Série 2", "buy": "invite" },
         { "asin": "B0H3PRH89L", "kind": "collection", "name": "Collection Illustration Série 3", "pic": "Collection Illustration Premiers Partenaires Série 3" }
       ]
     },
@@ -134,9 +134,9 @@
         { "asin": "B0G3YH3QN4", "kind": "etb", "name": "Coffret Dresseur d'élite", "pic": "Fichier:Coffret Dresseur d'élite Méga-Évolution Héros Transcendants.png", "buy": "invite" },
         { "asin": "B0G4NRRK4H", "kind": "bundle", "name": "Bundle 6 boosters", "buy": "invite" },
         { "asin": "B0FX1C7CCY", "kind": "collection", "name": "Collection Poster Premium Méga-Gardevoir", "pic": "Collection poster Premium Méga-Évolution Héros Transcendants Méga-Gardevoir", "buy": "invite" },
-        { "asin": "B0G7HTRNP1", "kind": "box", "name": "Coffret Méga-Méganium-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Méganium-ex" },
-        { "asin": "B0G7HH545R", "kind": "box", "name": "Coffret Méga-Aligatueur-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Aligatueur-ex" },
-        { "asin": "B0G4NRBTVC", "kind": "tripack", "name": "Tripack Autocollant Fantominus", "pic": "Collection autocollant réajustable Méga-Évolution Héros Transcendants Fantominus" },
+        { "asin": "B0G7HTRNP1", "kind": "box", "name": "Coffret Méga-Méganium-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Méganium-ex", "buy": "invite" },
+        { "asin": "B0G7HH545R", "kind": "box", "name": "Coffret Méga-Aligatueur-ex", "pic": "Coffret Méga-Évolution Héros Transcendants Méga-Aligatueur-ex", "buy": "invite" },
+        { "asin": "B0G4NRBTVC", "kind": "tripack", "name": "Tripack Autocollant Fantominus", "pic": "Collection autocollant réajustable Méga-Évolution Héros Transcendants Fantominus", "buy": "invite" },
         { "asin": "B0G7HM82GS", "kind": "tripack", "name": "Tripack Autocollant Dodoala", "pic": "Collection autocollant réajustable Méga-Évolution Héros Transcendants Dodoala" }
       ]
     },
