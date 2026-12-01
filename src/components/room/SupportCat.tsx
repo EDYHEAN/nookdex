@@ -82,8 +82,10 @@ export function SupportCat({ compact, calm }: { compact: boolean; calm: boolean 
 
   const eligible = calm && owned >= MIN_CARDS && (pathname === "/" || pathname === "/en") && !asked;
 
-  // the last of the order: it holds nobody back, it only says it's there (lib/calm)
-  useWantAsk("cat", eligible);
+  // ready only when it may ask today: a snoozed cat said it wanted the room all visit and held back the Advent calendar,
+  // which comes after it in lib/calm's order (2026-12-01: no box for the players with 10 cards or more)
+  const [due] = useState(() => Date.now() >= nextShow());
+  useWantAsk("cat", eligible && due);
   const free = useAskFree("cat");
   useEffect(() => {
     if (!since.current) since.current = Date.now();
