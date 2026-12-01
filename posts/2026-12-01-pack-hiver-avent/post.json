@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-01",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "feature",
+  "format": "post",
+  "title": "L'hiver sur le bureau : le calendrier de l'Avent et le pack d'hiver",
+  "note": "Fait à la main le 1er décembre (pas posté le 30/11). Le code NOEL20 n'est pas écrit exprès : il est dans la case 1, ça fait venir ouvrir le calendrier. Un son de Noël lofi si tu le mets en Reel.",
+  "prices": false,
+  "caption": "L'hiver est arrivé sur le bureau ❄️🎄\n\nLe calendrier de l'Avent est ouvert : une case par jour jusqu'au 24, gratuite pour tout le monde. Ta première case fait pousser un sapin dans ta chambre, puis une boule par jour, des posters d'hiver, Warwick déguisé, la neige…\n\nEt le pack d'hiver est en boutique jusqu'au 6 janvier : guirlandes, chocolat chaud, Warwick en pull, radio Noël lofi. Ta première case cache un code −20 %.\n\nTu as ouvert ta case du jour ? 👇\n\nnookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #calendrieravent #cozydesk #pixelart",
+  "slides": [
+    { "type": "cover", "kicker": "NOUVEAU SUR NOOKDEX", "title": "L'hiver<br>est là", "size": 110, "asset": "hiver-room.jpg", "banner": "CALENDRIER DE L'AVENT" },
+    {
+      "type": "paper",
+      "kicker": "1 · LE CALENDRIER DE L'AVENT",
+      "title": "Une case par jour,",
+      "em": "jusqu'au 24",
+      "list": ["un sapin qui se décore dans ta chambre", "posters d'hiver, Warwick déguisé, la neige dehors", "gratuit, pour tout le monde"],
+      "asset": "advent.jpg"
+    },
+    {
+      "type": "paper",
+      "kicker": "2 · LE PACK D'HIVER",
+      "title": "Guirlandes,",
+      "em": "chocolat chaud",
+      "list": ["Warwick en pull, la couronne de houx", "la neige à la fenêtre, la radio Noël lofi", "5,99 € le pack, à essayer avant d'acheter", "un code −20 % dans ta première case"],
+      "asset": "hiver-desk.jpg"
+    },
+    { "type": "end", "kicker": "EDITION LIMITEE", "title": "Jusqu'au<br>6 janvier", "lead": "Tu as ouvert ta case du jour ?" }
+  ]
+}

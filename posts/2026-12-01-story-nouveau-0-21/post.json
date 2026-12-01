@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "feature",
+  "format": "story",
+  "title": "Story : Nouveau 0.21, l'hiver",
+  "note": "À la une Nouveau : ajoute-la, retire la story 0.18. highlights.json mis à jour.",
+  "prices": false,
+  "caption": "",
+  "slides": [
+    { "type": "cover", "kicker": "NOUVEAU · 0.21", "title": "L'hiver", "size": 120, "asset": "hiver-room.jpg", "banner": "CALENDRIER DE L'AVENT" }
+  ]
+}
