@@ -13,6 +13,17 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: "0.21",
+    date: "2026-12-01",
+    title: { fr: "L'hiver", en: "Winter" },
+    items: [
+      { fr: "🎄 Le calendrier de l'Avent : une case par jour jusqu'au 24, un sapin qui se décore dans ta chambre.", en: "🎄 The Advent calendar: a door a day until the 24th, a tree that fills up in your room." },
+      { fr: "Un cadeau chaque jour : posters d'hiver, Warwick déguisé, la neige dehors, un traîneau, une carte de vœux.", en: "A present every day: winter posters, Warwick dressed up, snow outside, a sleigh, a greeting card." },
+      { fr: "🛍️ Le pack d'hiver jusqu'au 6 janvier : guirlandes, chocolat chaud, Warwick en pull, radio Noël lofi.", en: "🛍️ The winter pack until January 6th: garlands, hot chocolate, Warwick's jumper, lofi Christmas radio." },
+      { fr: "−20 % sur le pack d'hiver avec le code de ta première case.", en: "−20% on the winter pack with the code from your first door." },
+    ],
+  },
+  {
     version: "0.20",
     date: "2026-11-16",
     title: { fr: "La boutique rouvre", en: "The shop is back" },
