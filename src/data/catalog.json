@@ -90,17 +90,6 @@
   "subs": []
  },
  {
-  "id": "sv10.5b",
-  "serie": "sv",
-  "serieName": "Écarlate et Violet",
-  "name": "Foudre Noire",
-  "code": "BLK",
-  "logo": "/logos/sv10.5b",
-  "releaseDate": "2025-07-17",
-  "total": 172,
-  "subs": []
- },
- {
   "id": "sv10.5w",
   "serie": "sv",
   "serieName": "Écarlate et Violet",
@@ -109,6 +98,17 @@
   "logo": "/logos/sv10.5w",
   "releaseDate": "2025-07-17",
   "total": 173,
+  "subs": []
+ },
+ {
+  "id": "sv10.5b",
+  "serie": "sv",
+  "serieName": "Écarlate et Violet",
+  "name": "Foudre Noire",
+  "code": "BLK",
+  "logo": "/logos/sv10.5b",
+  "releaseDate": "2025-07-17",
+  "total": 172,
   "subs": []
  },
  {
@@ -985,11 +985,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-p",
+  "id": "tk-xy-su",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Pikachu Libre)",
-  "code": "TK9P",
+  "name": "XY Kit du dresseur (Suicune)",
+  "code": "TK9S",
   "logo": null,
   "releaseDate": "2016-04-27",
   "total": 30,
@@ -997,11 +997,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-su",
+  "id": "tk-xy-p",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Suicune)",
-  "code": "TK9S",
+  "name": "XY Kit du dresseur (Pikachu Libre)",
+  "code": "TK9P",
   "logo": null,
   "releaseDate": "2016-04-27",
   "total": 30,
@@ -1081,11 +1081,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-latia",
+  "id": "tk-xy-latio",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Latias)",
-  "code": "TK8A",
+  "name": "XY Kit du dresseur (Latios)",
+  "code": "TK8O",
   "logo": null,
   "releaseDate": "2015-04-29",
   "total": 30,
@@ -1093,11 +1093,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-latio",
+  "id": "tk-xy-latia",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Latios)",
-  "code": "TK8O",
+  "name": "XY Kit du dresseur (Latias)",
+  "code": "TK8A",
   "logo": null,
   "releaseDate": "2015-04-29",
   "total": 30,
@@ -1141,11 +1141,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-w",
+  "id": "tk-xy-b",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Grodoudou)",
-  "code": "TK7B",
+  "name": "XY Kit du dresseur (Scalproie)",
+  "code": "TK7A",
   "logo": null,
   "releaseDate": "2014-11-01",
   "total": 30,
@@ -1153,11 +1153,11 @@
   "extra": true
  },
  {
-  "id": "tk-xy-b",
+  "id": "tk-xy-w",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "XY Kit du dresseur (Scalproie)",
-  "code": "TK7A",
+  "name": "XY Kit du dresseur (Grodoudou)",
+  "code": "TK7B",
   "logo": null,
   "releaseDate": "2014-11-01",
   "total": 30,
@@ -1381,11 +1381,11 @@
   "extra": true
  },
  {
-  "id": "tk-bw-e",
+  "id": "tk-bw-z",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "BW Kit du dresseur (Minitaupe)",
-  "code": "TK5E",
+  "name": "BW Kit du dresseur (Zoroark)",
+  "code": "TK5Z",
   "logo": null,
   "releaseDate": "2011-09-01",
   "total": 30,
@@ -1393,11 +1393,11 @@
   "extra": true
  },
  {
-  "id": "tk-bw-z",
+  "id": "tk-bw-e",
   "serie": "tk",
   "serieName": "Kits du dresseur",
-  "name": "BW Kit du dresseur (Zoroark)",
-  "code": "TK5Z",
+  "name": "BW Kit du dresseur (Minitaupe)",
+  "code": "TK5E",
   "logo": null,
   "releaseDate": "2011-09-01",
   "total": 30,
@@ -1669,18 +1669,6 @@
   "extra": true
  },
  {
-  "id": "tk-dp-m",
-  "serie": "tk",
-  "serieName": "Kits du dresseur",
-  "name": "DP Kit dresseur (Manaphy)",
-  "code": "TK3M",
-  "logo": null,
-  "releaseDate": "2007-09-01",
-  "total": 12,
-  "subs": [],
-  "extra": true
- },
- {
   "id": "tk-dp-l",
   "serie": "tk",
   "serieName": "Kits du dresseur",
@@ -1689,6 +1677,18 @@
   "logo": null,
   "releaseDate": "2007-09-01",
   "total": 11,
+  "subs": [],
+  "extra": true
+ },
+ {
+  "id": "tk-dp-m",
+  "serie": "tk",
+  "serieName": "Kits du dresseur",
+  "name": "DP Kit dresseur (Manaphy)",
+  "code": "TK3M",
+  "logo": null,
+  "releaseDate": "2007-09-01",
+  "total": 12,
   "subs": [],
   "extra": true
  },
@@ -1705,18 +1705,6 @@
   "extra": true
  },
  {
-  "id": "dpp",
-  "serie": "dp",
-  "serieName": "Diamant & Perle",
-  "name": "Promo DP",
-  "code": "DPP",
-  "logo": null,
-  "releaseDate": "2007-05-01",
-  "total": 42,
-  "subs": [],
-  "extra": true
- },
- {
   "id": "dp1",
   "serie": "dp",
   "serieName": "Diamant & Perle",
@@ -1725,6 +1713,18 @@
   "logo": "https://assets.tcgdex.net/fr/dp/dp1/logo",
   "releaseDate": "2007-05-01",
   "total": 130,
+  "subs": [],
+  "extra": true
+ },
+ {
+  "id": "dpp",
+  "serie": "dp",
+  "serieName": "Diamant & Perle",
+  "name": "Promo DP",
+  "code": "DPP",
+  "logo": null,
+  "releaseDate": "2007-05-01",
+  "total": 42,
   "subs": [],
   "extra": true
  },

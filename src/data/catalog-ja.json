@@ -77,14 +77,14 @@
   "subs": []
  },
  {
-  "id": "M1L",
+  "id": "MBG",
   "serie": "M",
   "serieName": "ポケモンカードゲーム MEGA",
-  "name": "メガブレイブ",
-  "code": "M1L",
+  "name": "スターターセットMEGA メガゲンガーex",
+  "code": "MBG",
   "logo": null,
-  "releaseDate": "2025-08-01",
-  "total": 92,
+  "releaseDate": "2025-09-05",
+  "total": 22,
   "subs": []
  },
  {
@@ -99,14 +99,14 @@
   "subs": []
  },
  {
-  "id": "SV11W",
-  "serie": "SV",
-  "serieName": "ポケモンカードゲーム スカーレット&バイオレット",
-  "name": "ホワイトフレア",
-  "code": "SV11W",
+  "id": "M1L",
+  "serie": "M",
+  "serieName": "ポケモンカードゲーム MEGA",
+  "name": "メガブレイブ",
+  "code": "M1L",
   "logo": null,
-  "releaseDate": "2025-06-06",
-  "total": 174,
+  "releaseDate": "2025-08-01",
+  "total": 92,
   "subs": []
  },
  {
@@ -115,6 +115,17 @@
   "serieName": "ポケモンカードゲーム スカーレット&バイオレット",
   "name": "ブラックボルト",
   "code": "SV11B",
+  "logo": null,
+  "releaseDate": "2025-06-06",
+  "total": 174,
+  "subs": []
+ },
+ {
+  "id": "SV11W",
+  "serie": "SV",
+  "serieName": "ポケモンカードゲーム スカーレット&バイオレット",
+  "name": "ホワイトフレア",
+  "code": "SV11W",
   "logo": null,
   "releaseDate": "2025-06-06",
   "total": 174,
@@ -231,22 +242,22 @@
   "subs": []
  },
  {
-  "id": "SV5K",
+  "id": "SV5M",
   "serie": "SV",
   "serieName": "ポケモンカードゲーム スカーレット&バイオレット",
-  "name": "ワイルドフォース",
-  "code": "SV5K",
+  "name": "サイバージャッジ",
+  "code": "SV5M",
   "logo": null,
   "releaseDate": "2024-01-26",
   "total": 100,
   "subs": []
  },
  {
-  "id": "SV5M",
+  "id": "SV5K",
   "serie": "SV",
   "serieName": "ポケモンカードゲーム スカーレット&バイオレット",
-  "name": "サイバージャッジ",
-  "code": "SV5M",
+  "name": "ワイルドフォース",
+  "code": "SV5K",
   "logo": null,
   "releaseDate": "2024-01-26",
   "total": 100,
@@ -260,7 +271,7 @@
   "code": "SV4a",
   "logo": null,
   "releaseDate": "2023-12-01",
-  "total": 320,
+  "total": 360,
   "subs": []
  },
  {
@@ -440,6 +451,17 @@
   "subs": []
  },
  {
+  "id": "S10D",
+  "serie": "S",
+  "serieName": "剣と盾",
+  "name": "タイムゲイザー",
+  "code": "S10D",
+  "logo": null,
+  "releaseDate": "2022-04-08",
+  "total": 88,
+  "subs": []
+ },
+ {
   "id": "S10P",
   "serie": "S",
   "serieName": "剣と盾",
@@ -528,22 +550,22 @@
   "subs": []
  },
  {
-  "id": "S5R",
+  "id": "S5I",
   "serie": "S",
   "serieName": "剣と盾",
-  "name": "連撃マスター",
-  "code": "S5R",
+  "name": "一撃マスター",
+  "code": "S5I",
   "logo": null,
   "releaseDate": "2021-01-22",
   "total": 91,
   "subs": []
  },
  {
-  "id": "S5I",
+  "id": "S5R",
   "serie": "S",
   "serieName": "剣と盾",
-  "name": "一撃マスター",
-  "code": "S5I",
+  "name": "連撃マスター",
+  "code": "S5R",
   "logo": null,
   "releaseDate": "2021-01-22",
   "total": 91,
@@ -766,18 +788,6 @@
   "extra": true
  },
  {
-  "id": "SM8a",
-  "serie": "SM",
-  "serieName": "サン＆ムーン",
-  "name": "ダークオーダー",
-  "code": "SM8a",
-  "logo": null,
-  "releaseDate": "2018-10-05",
-  "total": 65,
-  "subs": [],
-  "extra": true
- },
- {
   "id": "SM8b",
   "serie": "SM",
   "serieName": "サン＆ムーン",
@@ -786,6 +796,18 @@
   "logo": null,
   "releaseDate": "2018-10-05",
   "total": 250,
+  "subs": [],
+  "extra": true
+ },
+ {
+  "id": "SM8a",
+  "serie": "SM",
+  "serieName": "サン＆ムーン",
+  "name": "ダークオーダー",
+  "code": "SM8a",
+  "logo": null,
+  "releaseDate": "2018-10-05",
+  "total": 65,
   "subs": [],
   "extra": true
  },
@@ -802,18 +824,6 @@
   "extra": true
  },
  {
-  "id": "SM7b",
-  "serie": "SM",
-  "serieName": "サン＆ムーン",
-  "name": "フェアリーライズ",
-  "code": "SM7b",
-  "logo": null,
-  "releaseDate": "2018-08-03",
-  "total": 63,
-  "subs": [],
-  "extra": true
- },
- {
   "id": "SM7a",
   "serie": "SM",
   "serieName": "サン＆ムーン",
@@ -822,6 +832,18 @@
   "logo": null,
   "releaseDate": "2018-08-03",
   "total": 73,
+  "subs": [],
+  "extra": true
+ },
+ {
+  "id": "SM7b",
+  "serie": "SM",
+  "serieName": "サン＆ムーン",
+  "name": "フェアリーライズ",
+  "code": "SM7b",
+  "logo": null,
+  "releaseDate": "2018-08-03",
+  "total": 63,
   "subs": [],
   "extra": true
  },
@@ -922,18 +944,6 @@
   "extra": true
  },
  {
-  "id": "SM3H",
-  "serie": "SM",
-  "serieName": "サン＆ムーン",
-  "name": "闘う虹を見たか",
-  "code": "SM3H",
-  "logo": null,
-  "releaseDate": "2017-06-16",
-  "total": 64,
-  "subs": [],
-  "extra": true
- },
- {
   "id": "SM3N",
   "serie": "SM",
   "serieName": "サン＆ムーン",
@@ -946,14 +956,14 @@
   "extra": true
  },
  {
-  "id": "SM2K",
+  "id": "SM3H",
   "serie": "SM",
   "serieName": "サン＆ムーン",
-  "name": "キミを待つ島々",
-  "code": "SM2K",
+  "name": "闘う虹を見たか",
+  "code": "SM3H",
   "logo": null,
-  "releaseDate": "2017-03-17",
-  "total": 61,
+  "releaseDate": "2017-06-16",
+  "total": 64,
   "subs": [],
   "extra": true
  },
@@ -970,14 +980,14 @@
   "extra": true
  },
  {
-  "id": "SM1S",
+  "id": "SM2K",
   "serie": "SM",
   "serieName": "サン＆ムーン",
-  "name": "コレクションサン",
-  "code": "SM1S",
+  "name": "キミを待つ島々",
+  "code": "SM2K",
   "logo": null,
-  "releaseDate": "2016-12-09",
-  "total": 73,
+  "releaseDate": "2017-03-17",
+  "total": 61,
   "subs": [],
   "extra": true
  },
@@ -987,6 +997,18 @@
   "serieName": "サン＆ムーン",
   "name": "コレクションムーン",
   "code": "SM1M",
+  "logo": null,
+  "releaseDate": "2016-12-09",
+  "total": 73,
+  "subs": [],
+  "extra": true
+ },
+ {
+  "id": "SM1S",
+  "serie": "SM",
+  "serieName": "サン＆ムーン",
+  "name": "コレクションサン",
+  "code": "SM1S",
   "logo": null,
   "releaseDate": "2016-12-09",
   "total": 73,
