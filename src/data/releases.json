@@ -1,6 +1,6 @@
 {
   "_": "Upcoming Pokémon TCG releases for the calendar page (lib/releases.ts). Only what an official source confirmed, with that source. Released sets come from the catalogs by themselves: an entry can go once its set is in the catalog. Kept up to date by the blog routine (docs/blog.md).",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "items": [
     {
       "date": "2026-11-06",
@@ -24,6 +24,26 @@
       "noteFr": "Annoncée aux États-Unis à 59,99 $ : 4 promos (Zekrom-ex, Reshiram-ex, Victini, Zoroark), une promo oversize, 6 boosters Black Bolt et 6 boosters White Flare. Pas de date française confirmée.",
       "noteEn": "$59.99: four foil promos (Zekrom ex, Reshiram ex, Victini, Zoroark), an oversize promo, six Black Bolt and six White Flare packs, and a Pokémon TCG Live code.",
       "source": "https://icv2.com/print/article/63405"
+    },
+    {
+      "date": "2026-12-04",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Tin 30 ans ex (Sylveon-ex ou Greninja-ex)",
+      "en": "30th Celebration ex Tin",
+      "noteFr": "Une promo holo au choix (Sylveon-ex ou Greninja-ex) et des boosters 30ᵉ Anniversaire. Annoncé sur le site américain de Pokémon : pas de date française confirmée.",
+      "noteEn": "A choice of one foil promo, Sylveon ex or Greninja ex, plus 30th Celebration booster packs.",
+      "source": "https://www.pokemon.com/us/news/check-out-every-pokemon-tcg-product-release-for-december-2026"
+    },
+    {
+      "date": "2026-12-11",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Deck de combat Méga-Greninja-ex (League Battle Deck, version américaine)",
+      "en": "Mega Greninja ex League Battle Deck",
+      "noteFr": "Un deck de 60 cartes prêt à jouer avec dés, pièce, marqueurs et boîte à deck. Annoncé aux États-Unis : pas de date française confirmée.",
+      "noteEn": "A ready-to-play 60-card deck with damage-counter dice, a coin-flip die, condition markers, a deck box and a strategy sheet.",
+      "source": "https://www.pokemon.com/us/news/check-out-every-pokemon-tcg-product-release-for-december-2026"
     },
     {
       "date": "2027-01-23",
@@ -58,6 +78,5 @@
       "setId": "me07",
       "post": { "fr": "sorties-pokemon-decembre-2026", "en": "pokemon-tcg-releases-december-2026" }
     }
-
   ]
 }
