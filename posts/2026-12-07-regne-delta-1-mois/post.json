@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fact",
+  "format": "post",
+  "title": "Règne Delta, 1 mois après",
+  "note": "Courbes depuis la sortie (6 nov.), redessinées la veille et le jour même : vérifie que les deux Méga-Rayquaza-ex et Raikou-ex sont toujours en baisse et Groudon en hausse, comme le dit la légende.",
+  "prices": true,
+  "caption": "Règne Delta, un mois après sa sortie 📉\nLes deux Méga-Rayquaza-ex et Raikou-ex ont perdu de leur éclat depuis le 6 novembre, pendant que Groudon tient bon. Les courbes, jour après jour, prix tendance Cardmarket.\n\nTu as gardé ou revendu ton jackpot ? 👇\nSuis la cote de tes cartes sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #regnedelta #megarayquaza #pokemonfr",
+  "slides": [
+    { "type": "cover", "kicker": "1 MOIS APRES", "title": "Règne Delta<br>les cotes", "size": 100, "cards": ["me06-141", "me06-138", "me06-136"] },
+    { "type": "curve", "card": "me06-138" },
+    { "type": "curve", "card": "me06-141" },
+    { "type": "curve", "card": "me06-136" },
+    { "type": "curve", "card": "me06-137" },
+    { "type": "curve", "card": "me06-111" },
+    { "type": "end", "kicker": "ET TOI ?", "title": "Tu vends ou<br>tu gardes ?", "lead": "Suis la cote de tes cartes, chaque jour" }
+  ]
+}

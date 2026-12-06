@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fact",
+  "format": "post",
+  "title": "TikTok : les 5 Lugia les plus chers",
+  "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même (liste de top.mjs du 6/12). Vérifie que le n°1 Aquapolis reste très loin devant, et que le n°3 (L'appel des Légendes) et le n°4 (Tempête Argentée) n'ont pas échangé leurs places (7 % d'écart).",
+  "prices": true,
+  "caption": "Les 5 Lugia les plus chers 🌊 Le premier vaut plus de 5 fois le deuxième.\n\nTu en as un ? 👇\n\n#pokemontcg #lugia #cartespokemon #pokemonfr #pokemon",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5", "title": "Lugia", "size": 100, "cards": ["ex10-105", "ecard2-149", "col1-15"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "neo1-9", "rank": 5, "name": "NEO GENESIS · 2000" },
+    { "type": "price", "card": "swsh12-186", "rank": 4, "name": "TEMPETE ARGENTEE · 2022" },
+    { "type": "price", "card": "col1-15", "rank": 3, "name": "L'APPEL DES LEGENDES · 2011" },
+    { "type": "price", "card": "ex10-105", "rank": 2, "name": "EX FORCES CACHEES · 2005" },
+    { "type": "price", "card": "ecard2-149", "rank": 1, "name": "AQUAPOLIS · 2003" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le n°1 vaut plus de", "em": "5 fois le n°2", "lead": "Le Lugia d'Aquapolis, sorti en 2003, écrase tout le reste.", "cards": ["ecard2-149"] },
+    { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
+  ]
+}
