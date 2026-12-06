@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:51:04.845Z",
+ "updated": "2026-12-06T06:14:54.171Z",
  "posts": [
   {
    "id": "2026-10-08-bienvenue",
@@ -1315,6 +1315,80 @@
    "tiktokAs": "video",
    "video": null,
    "tiktok": "2026-12-05-tiktok-celebi/tiktok.mp4"
+  },
+  {
+   "id": "2026-12-07-regne-delta-1-mois",
+   "date": "2026-12-07",
+   "time": "18:30",
+   "platforms": [
+    "instagram"
+   ],
+   "kind": "fact",
+   "format": "post",
+   "title": "Règne Delta, 1 mois après",
+   "note": "Courbes depuis la sortie (6 nov.), redessinées la veille et le jour même : vérifie que les deux Méga-Rayquaza-ex et Raikou-ex sont toujours en baisse et Groudon en hausse, comme le dit la légende.",
+   "caption": "Règne Delta, un mois après sa sortie 📉\nLes deux Méga-Rayquaza-ex et Raikou-ex ont perdu de leur éclat depuis le 6 novembre, pendant que Groudon tient bon. Les courbes, jour après jour, prix tendance Cardmarket.\n\nTu as gardé ou revendu ton jackpot ? 👇\nSuis la cote de tes cartes sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #regnedelta #megarayquaza #pokemonfr",
+   "captionTiktok": null,
+   "prices": true,
+   "slides": [
+    "2026-12-07-regne-delta-1-mois/slide-01.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-02.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-03.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-04.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-05.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-06.jpg",
+    "2026-12-07-regne-delta-1-mois/slide-07.jpg"
+   ],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": null
+  },
+  {
+   "id": "2026-12-10-devine-le-prix-pokemon",
+   "date": "2026-12-10",
+   "time": "18:30",
+   "platforms": [
+    "instagram"
+   ],
+   "kind": "fun",
+   "format": "post",
+   "title": "Jeu : un Pokémon, deux cartes",
+   "note": "Prix redessinés la veille et le jour même : la dernière slide suit les prix du jour. Manche 3 : les deux Pikachu-ex se tiennent (284 € contre 228 €), vérifie la réponse.",
+   "caption": "Petit jeu : un Pokémon, deux cartes 💸\n\n3 manches, à chaque fois le même Pokémon en deux versions. A ou B, laquelle vaut le plus ?\nLa solution est sur la dernière slide.\n\nDis-nous ton score en commentaire 👇 (3/3 = expert certifié)\nPrix tendance Cardmarket du 4 décembre, ceux de toutes tes cartes sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #quiz #pokemonfr #pikachu",
+   "captionTiktok": null,
+   "prices": true,
+   "slides": [
+    "2026-12-10-devine-le-prix-pokemon/slide-01.jpg",
+    "2026-12-10-devine-le-prix-pokemon/slide-02.jpg",
+    "2026-12-10-devine-le-prix-pokemon/slide-03.jpg",
+    "2026-12-10-devine-le-prix-pokemon/slide-04.jpg"
+   ],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": null
+  },
+  {
+   "id": "2026-12-12-tiktok-lugia",
+   "date": "2026-12-12",
+   "time": "18:30",
+   "platforms": [
+    "tiktok",
+    "reels"
+   ],
+   "kind": "fact",
+   "format": "post",
+   "title": "TikTok : les 5 Lugia les plus chers",
+   "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même (liste de top.mjs du 6/12). Vérifie que le n°1 Aquapolis reste très loin devant, et que le n°3 (L'appel des Légendes) et le n°4 (Tempête Argentée) n'ont pas échangé leurs places (7 % d'écart).",
+   "caption": "Les 5 Lugia les plus chers 🌊 Le premier vaut plus de 5 fois le deuxième.\n\nTu en as un ? 👇\n\n#pokemontcg #lugia #cartespokemon #pokemonfr #pokemon",
+   "captionTiktok": null,
+   "prices": true,
+   "slides": [],
+   "photos": [],
+   "tiktokAs": "video",
+   "video": null,
+   "tiktok": "2026-12-12-tiktok-lugia/tiktok.mp4"
   }
  ]
 }
