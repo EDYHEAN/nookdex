@@ -1,0 +1,139 @@
+<!doctype html>
+<!--
+  The weekly report's e-mail (the routine fills it in, saves it as docs/reports/<YYYY-MM-DD>.html; report-mail.yml sends
+  it to contact@nookdex.com through Brevo). E-mail HTML: tables and inline styles only, no script, no external CSS, 600px.
+  Fill in every double-brace field; repeat the marked rows as many times as needed; drop a block that has nothing to say.
+  The <title> is the e-mail's subject.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NookDex · la semaine du 7 décembre 2026</title>
+</head>
+<body style="margin:0;padding:0;background:#2b2230;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#2b2230;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff6e6;border-radius:14px;font-family:Verdana,Geneva,sans-serif;color:#3a2a2e;">
+
+  <!-- header -->
+  <tr><td style="padding:22px 26px 6px;">
+    <div style="font-size:12px;letter-spacing:2px;color:#9b82d0;text-transform:uppercase;">Rapport de la semaine</div>
+    <div style="font-size:26px;font-weight:bold;margin-top:4px;">NookDex · 7 décembre 2026</div>
+    <div style="font-size:14px;color:#6b5560;margin-top:6px;">Moins de monde cette semaine (124 nouveaux), mais les deux seuls venus d'Instagram et de LinkedIn sont allés jusqu'au compte.</div>
+  </td></tr>
+
+  <!-- 3 big numbers: delta short ("▲ +12", "▼ −4", "= 0") in green (#3d8b2f) when it goes up, red (#c0392b) when down, grey (#8a7a82) when flat -->
+  <tr><td style="padding:14px 20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td width="33%" style="padding:6px;"><div style="background:#ffd35a;border-radius:10px;padding:14px 10px;text-align:center;">
+        <div style="font-size:30px;font-weight:bold;">124</div>
+        <div style="font-size:12px;">nouveaux visiteurs</div>
+        <div style="font-size:12px;font-weight:bold;color:#c0392b;margin-top:4px;">▼ −56</div>
+      </div></td>
+      <td width="33%" style="padding:6px;"><div style="background:#9de07a;border-radius:10px;padding:14px 10px;text-align:center;">
+        <div style="font-size:30px;font-weight:bold;">9</div>
+        <div style="font-size:12px;">joueurs actifs (7 j)</div>
+        <div style="font-size:12px;font-weight:bold;color:#3d8b2f;margin-top:4px;">▲ +2</div>
+      </div></td>
+      <td width="33%" style="padding:6px;"><div style="background:#c9b6f0;border-radius:10px;padding:14px 10px;text-align:center;">
+        <div style="font-size:30px;font-weight:bold;">4</div>
+        <div style="font-size:12px;">clics Google</div>
+        <div style="font-size:12px;font-weight:bold;color:#8a7a82;margin-top:4px;">= 0</div>
+      </div></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- en bref -->
+  <tr><td style="padding:6px 26px;">
+    <div style="font-size:16px;font-weight:bold;margin:8px 0;">📌 En bref</div>
+    <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.5;">
+      <li>124 nouveaux visiteurs (180 avant) : 5 profils, 4 qui arrivent à 10 cartes, 2 comptes. Instagram et LinkedIn : 1 visiteur chacun, tous deux jusqu'au compte et au Game Boy.</li>
+      <li>Le calendrier amène 70 visiteurs pour 1 seul profil ; les fiches carte (surtout Google) 21 pour aucun.</li>
+      <li>Google : 4 clics, comme la semaine d'avant. Comptes : 126 (+2), 9 joueurs actifs sur 7 jours (7 avant).</li>
+    </ul>
+  </td></tr>
+
+  <!-- the funnel: new devices of the week by first source (not "existing"), each step as a count -->
+  <tr><td style="padding:12px 26px;">
+    <div style="font-size:16px;font-weight:bold;margin:8px 0;">🧭 D'où viennent les nouveaux, et jusqu'où ils vont</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border-collapse:collapse;">
+      <tr style="background:#3a2a2e;color:#fff6e6;">
+        <td style="padding:6px 8px;">Source</td><td align="center">Arrivés</td><td align="center">Classeur</td><td align="center">10 cartes</td><td align="center">Compte</td><td align="center">Revenus</td>
+      </tr>
+      <tr style="background:#fdeccd;">
+        <td style="padding:6px 8px;font-weight:bold;">ChatGPT</td><td align="center">38</td><td align="center">1</td><td align="center">1</td><td align="center">0</td><td align="center">0</td>
+      </tr>
+      <tr style="background:#fff6e6;">
+        <td style="padding:6px 8px;font-weight:bold;">Bing</td><td align="center">26</td><td align="center">1</td><td align="center">0</td><td align="center">0</td><td align="center">0</td>
+      </tr>
+      <tr style="background:#fdeccd;">
+        <td style="padding:6px 8px;font-weight:bold;">DuckDuckGo</td><td align="center">21</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">0</td>
+      </tr>
+      <tr style="background:#fff6e6;">
+        <td style="padding:6px 8px;font-weight:bold;">Google</td><td align="center">21</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">0</td>
+      </tr>
+      <tr style="background:#fdeccd;">
+        <td style="padding:6px 8px;font-weight:bold;">Direct</td><td align="center">9</td><td align="center">1</td><td align="center">1</td><td align="center">0</td><td align="center">1</td>
+      </tr>
+      <tr style="background:#fff6e6;">
+        <td style="padding:6px 8px;font-weight:bold;">Instagram</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">0</td>
+      </tr>
+      <tr style="background:#fdeccd;">
+        <td style="padding:6px 8px;font-weight:bold;">LinkedIn</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">1</td>
+      </tr>
+      <tr style="background:#fff6e6;">
+        <td style="padding:6px 8px;font-weight:bold;">Autres</td><td align="center">7</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">0</td>
+      </tr>
+    </table>
+    <div style="font-size:12px;color:#8a7a82;margin-top:6px;">4 appareils sur 124 ont rempli 10 cartes (3,2 %). Les chiffres par source sont très petits : à lire comme des indices.</div>
+  </td></tr>
+
+  <!-- google -->
+  <tr><td style="padding:12px 26px;">
+    <div style="font-size:16px;font-weight:bold;margin:8px 0;">🔎 Google</div>
+    <div style="font-size:14px;line-height:1.5;">4 clics et 9 affichages du 28 nov. au 4 déc. (4 et 8 la semaine d'avant) : presque rien, et aucune recherche hors « nookdex » n'a donné de clic.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;margin-top:8px;border-collapse:collapse;">
+      <tr style="background:#3a2a2e;color:#fff6e6;"><td style="padding:6px 8px;">Recherche (hors « nookdex »)</td><td align="center">Affichages</td><td align="center">Clics</td><td align="center">Position</td></tr>
+      <tr style="background:#fdeccd;">
+        <td style="padding:6px 8px;">card dex</td><td align="center">1</td><td align="center">0</td><td align="center">81</td>
+      </tr>
+      <tr style="background:#fff6e6;">
+        <td style="padding:6px 8px;">whismur 116/168</td><td align="center">1</td><td align="center">0</td><td align="center">55</td>
+      </tr>
+    </table>
+  </td></tr>
+
+  <!-- actions -->
+  <tr><td style="padding:12px 26px 6px;">
+    <div style="font-size:16px;font-weight:bold;margin:8px 0;">🚀 À faire cette semaine</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr><td style="padding:4px 0;">
+        <div style="background:#ffffff;border:2px solid #3a2a2e;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;">
+          <b>Le calendrier amène du monde, pas de joueurs</b><br>70 visiteurs arrivés sur le calendrier (Bing, ChatGPT, DuckDuckGo) pour 1 seul profil, deux semaines de suite. Mettre « Ajouter à ma collection » juste sous le compte à rebours de /en/release-calendar, puis relire le chiffre lundi prochain.
+        </div>
+      </td></tr>
+      <tr><td style="padding:4px 0;">
+        <div style="background:#ffffff;border:2px solid #3a2a2e;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;">
+          <b>Les fiches carte de Google ne convertissent pas</b><br>16 visiteurs Google sont arrivés sur une fiche carte (ex. Mega Rayquaza ex), 0 profil. Tester un bouton « Je l'ai ! » directement sur la fiche, avec l'accueil en repli.
+        </div>
+      </td></tr>
+      <tr><td style="padding:4px 0;">
+        <div style="background:#ffffff;border:2px solid #3a2a2e;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;">
+          <b>Refaire un post Instagram / LinkedIn</b><br>Seulement 2 visiteurs, mais les 2 sont allés jusqu'au compte et au Game Boy (0 sur 21 pour Google). Un post avec un lien court (/instagram, /linkedin) cette semaine, pour voir si ça se répète.
+        </div>
+      </td></tr>
+    </table>
+  </td></tr>
+
+  <!-- footer -->
+  <tr><td style="padding:16px 26px 22px;font-size:12px;color:#8a7a82;">
+    Le rapport complet : <a href="https://github.com/EDYHEAN/nookdex/blob/main/docs/reports/2026-12-07.md" style="color:#9b82d0;">docs/reports/2026-12-07.md</a><br>
+    Envoyé chaque lundi par la routine NookDex.
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
