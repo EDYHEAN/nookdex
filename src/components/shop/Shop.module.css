@@ -2058,6 +2058,29 @@
   text-decoration-color: #8fdc7a !important;
 }
 
+/* the calendar hero's way to the desk, under the countdown: NookDex's green, a pill smaller than the Amazon button */
+.deskJump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 2px solid #8fdc7a;
+  border-radius: 999px;
+  background: rgba(143, 220, 122, 0.14);
+  color: #e4f7dc !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none !important;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.deskJump:hover {
+  background: rgba(143, 220, 122, 0.28);
+  transform: translateY(-1px);
+}
+
 /* ---------- UX pass 2026-11-10: content sections ---------- */
 .hero .aff,
 .ev .aff {
