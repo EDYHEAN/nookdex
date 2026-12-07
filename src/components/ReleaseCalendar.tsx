@@ -182,6 +182,7 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
   // out, never a coming one: ?classeur= ignores a set not in the catalog yet
   const deskSet = past.find((r) => r.out && r.kind === "set" && r.region === "intl" && r.setId);
   const deskName = deskSet ? shortSetName(deskSet.name) : "";
+  const deskHref = deskSet ? `${fr ? "/" : "/en"}?classeur=${encodeURIComponent(keyOf(lang, deskSet.setId!))}` : undefined;
 
   const hero = heroSet && (
     <ShopHero
@@ -198,6 +199,13 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
             {heroSet.code && ` · ${heroSet.code}`} · <b>{longDay(heroSet.date)}</b>
           </p>
           {coming && days > 0 && <Countdown day={heroSet.date} days={daysLeft(heroSet.date)} lang={lang} />}
+          {/* the desk, under the date the visitor came for (weekly report 2026-12-07: 70 arrivals here, 1 profile, two weeks in
+              a row; the green block under the hero sat below a phone's fold). A quiet green line: the yellow stays the hero's */}
+          {deskHref && (
+            <Link prefetch={false} rel="nofollow" href={deskHref} className={s.deskJump}>
+              {t(`${deskName} ouvert ? Coche tes cartes`, `Opened ${deskName}? Tick your cards`)} ▶
+            </Link>
+          )}
         </>
       }
       stage={
@@ -271,7 +279,7 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
       alt={{ href: CALENDAR_PATH[fr ? "en" : "fr"], label: fr ? "the Pokémon TCG release calendar in English" : "le calendrier des sorties en français" }}
       crumbs={[{ href: CALENDAR_PATH[lang], label: t("Calendrier des sorties", "Release calendar") }]}
       hero={hero}
-      desk={deskSet ? `${fr ? "/" : "/en"}?classeur=${encodeURIComponent(keyOf(lang, deskSet.setId!))}` : undefined}
+      desk={deskHref}
     >
       {ld({
         "@context": "https://schema.org",
@@ -290,16 +298,6 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
         })}
       {/* no hero (nothing coming, nothing out this year): the page's title on the paper */}
       {!hero && <h1>{t("Calendrier des sorties du JCC Pokémon", "Pokémon TCG release calendar")}</h1>}
-
-      {/* green, under the hero: never in an Amazon hero */}
-      {deskSet && (
-        <div className={s.app}>
-          <p>{t(`Tes boosters ouverts ? Coche tes cartes de ${deskName} et suis leur cote chaque jour.`, `Opened your packs? Tick your ${deskName} cards and follow their value every day.`)}</p>
-          <Link prefetch={false} rel="nofollow" href={`${fr ? "/" : "/en"}?classeur=${encodeURIComponent(keyOf(lang, deskSet.setId!))}`} className={`${s.btn} ${s.green}`}>
-            {t("Ouvrir mon classeur ▶", "Open my binder ▶")}
-          </Link>
-        </div>
-      )}
 
       {/* what the page is, before the shop's rail (it read like a stray line between the products and the alert) */}
       <p>

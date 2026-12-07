@@ -5,14 +5,14 @@
     {
       "id": "me07",
       "setId": "me07",
-      "name": "Méga-Évolution Flowing Fists",
+      "name": "Méga-Évolution Poings Fluides",
       "code": "ME07",
       "date": "2027-02-06",
       "products": [
-        { "kind": "etb", "name": "Coffret Dresseur d'élite", "q": "Pokémon Méga-Évolution Flowing Fists Coffret Dresseur d'élite", "buy": "invite" },
-        { "kind": "display", "name": "Display 36 boosters", "q": "Pokémon Méga-Évolution Flowing Fists Display 36 boosters", "buy": "invite" },
-        { "kind": "bundle", "name": "Bundle 6 boosters", "q": "Pokémon Méga-Évolution Flowing Fists Bundle 6 boosters", "buy": "invite" },
-        { "kind": "tripack", "name": "Tripack", "q": "Pokémon Méga-Évolution Flowing Fists Tripack" }
+        { "kind": "etb", "name": "Coffret Dresseur d'élite", "q": "Pokémon Méga-Évolution Poings Fluides Coffret Dresseur d'élite", "buy": "invite" },
+        { "kind": "display", "name": "Display 36 boosters", "q": "Pokémon Méga-Évolution Poings Fluides Display 36 boosters", "buy": "invite" },
+        { "kind": "bundle", "name": "Bundle 6 boosters", "q": "Pokémon Méga-Évolution Poings Fluides Bundle 6 boosters", "buy": "invite" },
+        { "kind": "tripack", "name": "Tripack", "q": "Pokémon Méga-Évolution Poings Fluides Tripack" }
       ]
     },
     {
