@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-19",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fact",
+  "format": "post",
+  "title": "TikTok : les 5 Tortank les plus chers",
+  "note": "Vidéo TikTok + Reel. Liste de top.mjs du 13/12, prix redessinés la veille et le jour même. Le n°1 (Tempête Plasma) et le n°2 (Éclipse Cosmique) ne sont qu'à 2 % : vérifie leur ordre. Le twist (Tortank du Set de Base, 6e) dépend de son écart avec le n°5 (138 € contre 188 €).",
+  "prices": true,
+  "caption": "Les 5 Tortank les plus chers 🌊 Et celui du Set de Base n'est même pas dedans.\n\nTu en as un ? 👇\n\n#pokemontcg #tortank #cartespokemon #pokemonfr #pokemon",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5", "title": "Tortank", "size": 100, "cards": ["sm12-215", "bw8-137", "ex6-104"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "base5-3", "rank": 5, "name": "TEAM ROCKET · 2000" },
+    { "type": "price", "card": "ecard1-4", "rank": 4, "name": "EXPEDITION · 2002" },
+    { "type": "price", "card": "ex6-104", "rank": 3, "name": "EX ROUGE FEU ET VERT FEUILLE · 2004" },
+    { "type": "price", "card": "sm12-215", "rank": 2, "name": "ECLIPSE COSMIQUE · 2019" },
+    { "type": "price", "card": "bw8-137", "rank": 1, "name": "TEMPETE PLASMA · 2013" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le Tortank du", "em": "Set de Base", "lead": "Celui de 1999 n'est même pas dans le top 5 : il arrive 6e.", "cards": ["base1-2"] },
+    { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
+  ]
+}
