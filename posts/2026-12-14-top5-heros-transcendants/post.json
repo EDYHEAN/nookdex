@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fact",
+  "format": "post",
+  "title": "Top 5 Héros Transcendants",
+  "note": "Liste de top.mjs du 13/12. Prix redessinés la veille et le jour même : vérifie que Pikachu-ex 276 reste devant Méga-Ectoplasma-ex (5 % d'écart) et que les deux Pikachu-ex (n°5) et Méga-Dracolosse-ex 295 (n°6, 4 % derrière) n'ont pas échangé leurs places.",
+  "prices": true,
+  "caption": "Héros Transcendants (ME02.5) : les 5 cartes les plus chères 🔥\n\n1. Pikachu-ex 276 · {price:me02.5-276}\n2. Méga-Ectoplasma-ex 284 · {price:me02.5-284}\n3. Méga-Dracaufeu Y-ex 294 · {price:me02.5-294}\n4. Méga-Dracolosse-ex 290 · {price:me02.5-290}\n5. Pikachu-ex 277 · {price:me02.5-277}\n\nUne carte de chaque : {total:me02.5}.\nTu en as une sous le sapin ? 👇\n\nPrix tendance Cardmarket du {day:me02.5}, à suivre chaque jour sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #herostranscendants #pikachu #pokemonfr",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5 · ME02.5", "title": "Héros<br>Transcendants", "size": 100, "cards": ["me02.5-284", "me02.5-276", "me02.5-294"], "banner": "LES 5 CARTES LES PLUS CHERES" },
+    { "type": "price", "card": "me02.5-277", "rank": 5 },
+    { "type": "price", "card": "me02.5-290", "rank": 4 },
+    { "type": "price", "card": "me02.5-294", "rank": 3 },
+    { "type": "price", "card": "me02.5-284", "rank": 2 },
+    { "type": "price", "card": "me02.5-276", "rank": 1 },
+    { "type": "total", "set": "me02.5", "kicker": "UNE DE CHAQUE" }
+  ]
+}
