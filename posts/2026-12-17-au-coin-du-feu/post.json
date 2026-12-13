@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fun",
+  "format": "post",
+  "title": "La page au coin du feu",
+  "note": "Page de classeur : 9 illustrations de Pokémon de feu, sets récents, pour la semaine de Noël. Cartes choisies par nom et rareté (illustration rare et spéciale), pas vues à l'œil.",
+  "prices": false,
+  "caption": "La page de classeur au coin du feu 🔥\n\nSalamèche, Goupix, Feunard, Chochodile, Flâmigator-ex, Simiabraz, Pyroli-ex, Dracaufeu-ex et Ho-Oh-ex : 9 illustrations bien chaudes pour l'hiver.\n\nTu te réchauffes avec laquelle ? 👇\nnookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #dracaufeu #pokemonfr #noel",
+  "slides": [
+    { "type": "grid", "label": "AU COIN DU FEU", "cards": ["sv03.5-168", "me01-138", "sv03-199", "sv02-201", "sv02-258", "sv06-173", "sv08.5-146", "sv03.5-199", "sv10-230"] },
+    { "type": "end", "title": "Tu te<br>réchauffes avec<br>laquelle ?", "lead": "Dis-le en commentaire" }
+  ]
+}
