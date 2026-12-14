@@ -615,12 +615,15 @@ doesn't show.
   by crawlers on the ~45,000 card pages, not by players (~40). #201 (2026-10-26): the pages whose address says their
   language are cached a day on Vercel's CDN (next.config `headers`), SEO pages don't prefetch, robots.txt turns away SEO
   tools and scrapers (search engines and AI answer engines stay). AI training crawlers (ClaudeBot, GPTBot,
-  meta-externalagent, CCBot) are kept off the card pages only (2026-11-15: ~120k requests in 12 days, no visitor).
+  meta-externalagent, CCBot) are kept off the card pages only (2026-11-15: ~120k requests in 12 days, no visitor),
+  and ShapBot (Parallel's search API, on Google Cloud IPs) since 2026-12-14 (~10k requests on 12-02 and again on 12-14, two Vercel « Function
+  Invocations » alerts by mail). Query by `bot_name` first: a named bot gets a robots.txt line, a nameless script the firewall.
 - Vercel Firewall (project → Firewall, readable and editable from the Vercel MCP: `get_firewall_config`,
   `update_firewall_config`), custom rules: « Challenge OVH scrapers » (AS16276, 2026-10-26), then the same scraper on
   Hetzner (2026-10-28: one IP, 46.4.94.214, made 46k of the day's 88k requests, HTTP/1.1, a script): « Deny Hetzner scraper
   IP » and « Challenge Hetzner scrapers » (AS24940), then « Challenge Oracle Cloud scrapers » (AS31898, 2026-11-13: 3 IPs,
-  37k requests in a night, card pages and the `/?carte=` links they hold). A challenge stops a script and lets a person on
+  37k requests in a night, card pages and the `/?carte=` links they hold), and since 2026-12-04 « Challenge Alibaba Cloud
+  scrapers » (AS45102) and « Challenge China bots » (country CN, headless browsers; deny if they pass). A challenge stops a script and lets a person on
   a VPN through. Since then robots.txt disallows `/*?carte=` and `/*?classeur=`, and the desk buttons of card, set and
   calendar pages are `rel="nofollow"`. The observability query (`create_observability_query`, `vercel.request.count` grouped by `asn`,
   `client_ip`, `ja4_digest`, `route`, `request_path`) finds them without the dashboard.
