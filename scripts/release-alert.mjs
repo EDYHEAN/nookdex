@@ -2,8 +2,10 @@
 // Action « Alerte sorties » (.github/workflows/release-alert.yml); each mail goes once per set, kind and language, as a
 // Brevo campaign named alerte-<set>-<kind>-<lang> (a campaign of that name already there: skipped, so a re-run sends
 // nothing twice).
-//   - « preorder »: a coming set (src/data/releases.json, worldwide) whose Amazon products have an ASIN (the release watch
-//     adds them as the pages open), its first day of pre-orders;
+//   - « preorder »: a coming set (src/data/releases.json, worldwide) whose Amazon products ALL have an ASIN (the release
+//     watch adds them as the pages open): the mail goes once, so it waits until every box it shows has its page (Johan,
+//     2026-12-14), or until DEADLINE days before the release: then it goes with the boxes listed by then, if any. Each
+//     language by its own Amazon (amazon.fr's pages for the French mail, amazon.com's for the English one);
 //   - « out »: the set's release day.
 // Amazon's rules forbid its affiliate links in e-mails: the mail links to our pages (/invitations-amazon, the set's page),
 // which carry them. The unsubscribe link is Brevo's ({{ unsubscribe }}).
@@ -20,6 +22,8 @@ const API = "https://api.brevo.com/v3";
 const FROM = { name: "NookDex", email: "contact@nookdex.com" };
 const LISTS = { fr: "NookDex · Alerte sorties FR", en: "NookDex · Release alert EN" };
 const UTM = "utm_source=alerte&utm_medium=email";
+/** days before a release: the pre-order mail stops waiting for the boxes still without a page (a US bundle often never has one) */
+const DEADLINE = 14;
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -62,16 +66,31 @@ async function brevo(path, init = {}) {
   return r.status === 204 ? null : r.json().catch(() => null);
 }
 
-/** the mails due today: [{ release, kind }] */
+/** a set's products on that language's Amazon */
+const productsOf = (release, lang) => shops[lang].filter((g) => g.setId === release.setId).flatMap((g) => g.products);
+
+/** the mails due today: [{ release, kind, langs }] */
 function due() {
   const sets = releases.filter((r) => r.region === "intl" && r.kind === "set" && r.setId && (!onlySet || r.setId === onlySet));
-  if (onlySet) return sets.map((release) => ({ release, kind: onlyKind === "preorder" ? "preorder" : "out" }));
+  if (onlySet)
+    return sets.map((release) => {
+      const kind = onlyKind === "preorder" ? "preorder" : "out";
+      // by hand too, no pre-order mail in a language with nothing listed
+      return { release, kind, langs: ["fr", "en"].filter((lang) => kind === "out" || productsOf(release, lang).some((p) => p.asin)) };
+    });
   const out = [];
   for (const release of sets) {
-    if (release.date === today) out.push({ release, kind: "out" });
-    // pre-orders: a coming set with a listed product (the campaign's name keeps it to once)
-    const listed = shops.fr.concat(shops.en).some((g) => g.setId === release.setId && g.products.some((p) => p.asin));
-    if (release.date > today && listed) out.push({ release, kind: "preorder" });
+    if (release.date === today) out.push({ release, kind: "out", langs: ["fr", "en"] });
+    // pre-orders: a coming set with every product listed, or what's listed at the deadline (the campaign's name keeps it to once)
+    if (release.date <= today) continue;
+    const late = (Date.parse(release.date) - Date.parse(today)) / 86_400_000 <= DEADLINE;
+    const langs = ["fr", "en"].filter((lang) => {
+      const products = productsOf(release, lang);
+      const missing = products.filter((p) => !p.asin);
+      if (missing.length) console.log(late ? "deadline" : "waiting", release.setId, lang, "· no Amazon page yet:", missing.map((p) => p.name).join(", "));
+      return late ? products.some((p) => p.asin) : products.length > 0 && !missing.length;
+    });
+    if (langs.length) out.push({ release, kind: "preorder", langs });
   }
   return out;
 }
@@ -83,7 +102,10 @@ function mailOf(release, kind, lang) {
   const out = kind === "out";
   const name = short(fr ? release.fr : release.en);
   const group = shops[lang].find((g) => g.setId === release.setId);
-  const products = group ? [...group.products].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).slice(0, 4) : [];
+  // pre-orders: only the boxes with a page of their own; `partial`: some have none, the mail doesn't say "every"
+  const shown = group ? group.products.filter((p) => out || p.asin) : [];
+  const partial = !!group && shown.length < group.products.length;
+  const products = shown.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)).slice(0, 4);
   const utm = `${UTM}&utm_campaign=${encodeURIComponent(`${release.setId}-${kind}`)}`;
   const shopUrl = `${SITE}${fr ? "/invitations-amazon" : "/en/amazon-invites"}?${utm}${group ? `#${group.id}` : ""}`;
   const set = catalogs[lang].find((s) => s.id === release.setId);
@@ -100,7 +122,9 @@ function mailOf(release, kind, lang) {
         `${kinds || "Les coffrets"} : sur Amazon, ils partent sur invitation. Demande-la tôt.`,
         `${kinds || "Every box"}: the Amazon listings for today's release, in one place.`,
       )
-    : t(`Sortie le ${day}. ${kinds ? `${kinds} : les` : "Les"} fiches Amazon sont en ligne.`, `Out ${day}. ${kinds ? `${kinds}: the` : "The"} first Amazon listings are up.`);
+    : partial
+      ? t(`Sortie le ${day}. Sur Amazon : ${kinds}.`, `Out ${day}. On Amazon: ${kinds}.`)
+      : t(`Sortie le ${day}. ${kinds ? `${kinds} : toutes` : "Toutes"} les fiches Amazon sont en ligne.`, `Out ${day}. ${kinds ? `${kinds}: every` : "Every"} Amazon listing is up.`);
   const kicker = out ? t("Sortie aujourd'hui", "Out today") : t(`Sortie le ${day}`, `Out ${day}`);
   const title = out ? t("Demande ton invitation", "The boxes to grab today") : t("Les précommandes sont ouvertes", "Pre-orders are open");
   const lead = out
@@ -108,9 +132,14 @@ function mailOf(release, kind, lang) {
         `Sur Amazon, les coffrets de ${name} partent sur invitation. C'est gratuit et sans engagement : le plus tôt est le mieux.`,
         `Every Amazon listing for ${name}, in one place. Some sell by invitation (it's free): ask early.`,
       )
-    : t(
-        `Les premières fiches Amazon de ${name} sont en ligne : précommande, ou demande ton invitation dès maintenant.`,
-        `The first Amazon listings for ${name} are up: pre-order before release day.`,
+    : partial
+      ? t(
+          `Voici ce qui a déjà sa fiche Amazon pour ${name} : précommande, ou demande ton invitation dès maintenant.`,
+          `Here's what Amazon already lists for ${name}: pre-order before release day.`,
+        )
+      : t(
+        `Toutes les fiches Amazon de ${name} sont en ligne : précommande, ou demande ton invitation dès maintenant.`,
+        `Every Amazon listing for ${name} is up: pre-order before release day.`,
       );
   const go = out ? t("Voir les invitations", "See the boxes") : t("Voir les précommandes", "See the pre-orders");
   const arrow = "&#9654;&#65038;"; // ▶ kept as text: iOS draws a bare ▶ as an emoji
@@ -122,7 +151,7 @@ function mailOf(release, kind, lang) {
   // a French box without its picture: the English set's same box (lib/amazonShop twinPic)
   const twin = (p) => shops.en.find((g) => g.setId === release.setId)?.products.find((x) => x.kind === p.kind && x.pic && pics[x.pic])?.pic;
   /** a product: its picture fitted in one box (a tall booster and a wide box stand on the same shelf line), its name */
-  const cell = (p) => {
+  const cell = (p, alone = false) => {
     const pic = (p.pic && pics[p.pic]) || (lang === "fr" && pics[twin(p)]);
     const scale = pic ? Math.min(120 / pic.w, 110 / pic.h) : 0;
     const img = pic
@@ -134,7 +163,7 @@ function mailOf(release, kind, lang) {
     const k = KIND[lang][p.kind];
     const tag = k && !p.name.toLowerCase().includes(k.toLowerCase()) ? `<span style="font-size:12px;font-weight:normal;color:#ffd35a">${esc(k)}</span><br>` : "";
     // the colour on the cell itself: the two cells of a row share one height, so the tiles line up whatever the names
-    return `<td width="48%" valign="top" bgcolor="#231a33" style="background:#231a33;border-radius:12px;padding:14px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    return `<td ${alone ? 'colspan="3"' : 'width="48%"'} valign="top" bgcolor="#231a33" style="background:#231a33;border-radius:12px;padding:14px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td height="110" align="center" valign="bottom" style="height:110px"><a href="${esc(shopUrl)}" style="text-decoration:none">${img}</a></td></tr>
 <tr><td align="center" style="padding-top:10px;${font};font-size:14px;line-height:1.3;font-weight:bold"><a href="${esc(shopUrl)}" style="color:#fffaf0;text-decoration:none">${tag}${esc(p.name)}</a></td></tr>
 </table></td>`;
@@ -143,7 +172,7 @@ function mailOf(release, kind, lang) {
   const rows = [];
   for (let i = 0; i < products.length; i += 2) {
     if (i) rows.push(`<tr>${gap('colspan="3" height="12"')}</tr>`);
-    rows.push(`<tr>${cell(products[i])}${gap('width="4%"')}${products[i + 1] ? cell(products[i + 1]) : '<td width="48%"></td>'}</tr>`);
+    rows.push(products[i + 1] ? `<tr>${cell(products[i])}${gap('width="4%"')}${cell(products[i + 1])}</tr>` : `<tr>${cell(products[i], true)}</tr>`);
   }
   const home = esc(`${SITE}${fr ? "/" : "/en"}?${utm}`);
   const binder = release.setId ? `${SITE}${fr ? "/" : "/en"}?classeur=${encodeURIComponent(fr ? release.setId : `en:${release.setId}`)}&${utm}` : null;
@@ -215,8 +244,8 @@ async function campaignNamed(name) {
 
 const jobs = due();
 if (!jobs.length) console.log("nothing due today");
-for (const { release, kind } of jobs) {
-  for (const lang of ["fr", "en"]) {
+for (const { release, kind, langs } of jobs) {
+  for (const lang of langs) {
     const name = `alerte-${release.setId}-${kind}-${lang}`;
     const { subject, html } = mailOf(release, kind, lang);
     if (dry) {
@@ -241,10 +270,11 @@ for (const { release, kind } of jobs) {
         console.log("nobody on", LISTS[lang], "·", name, "not sent");
         continue;
       }
-      // a draft left by a send that failed half-way: sent now, not made twice
+      // a draft left by a send that failed half-way: sent now, not made twice. No `tag`: Brevo's free plan refuses the
+      // whole campaign for it (405, 2026-12-12)
       const id =
         made?.id ??
-        (await brevo("/emailCampaigns", { method: "POST", body: { name, subject, sender: FROM, htmlContent: html, recipients: { listIds: [list.id] }, tag: "release-alert" } })).id;
+        (await brevo("/emailCampaigns", { method: "POST", body: { name, subject, sender: FROM, htmlContent: html, recipients: { listIds: [list.id] } } })).id;
       await brevo(`/emailCampaigns/${id}/sendNow`, { method: "POST" });
       console.log("sent", name, "campaign", id, "to", list.uniqueSubscribers);
     } catch (e) {

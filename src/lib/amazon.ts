@@ -65,9 +65,16 @@ export const amazonSearch = (q: string, place?: AmazonPlace, lang: "fr" | "en" =
   return `https://www.amazon.fr/s?k=${encodeURIComponent(words)}&tag=${tagOf(place)}`;
 };
 
+/**
+ * On an amazon.com product: stay on it. The US program (OneLink) sends a visitor from abroad to the "closest" product of
+ * their own Amazon: from France, the Flowing Fists box opened Phantasmal Flames' (Johan, 2026-12-14). Amazon's own
+ * redirect carries this parameter on its way back; it isn't in their help pages. The searches keep the redirect.
+ */
+const STAY = "creatorsDisableRedirect";
+
 /** a product's page on amazon.fr (English pages: amazon.com) */
 export const amazonProduct = (asin: string, place?: AmazonPlace, lang: "fr" | "en" = "fr") =>
-  lang === "en" ? `https://www.amazon.com/dp/${asin}?tag=${usTagOf(place)}` : `https://www.amazon.fr/dp/${asin}?tag=${tagOf(place)}`;
+  lang === "en" ? `https://www.amazon.com/dp/${asin}?tag=${usTagOf(place)}&${STAY}=true` : `https://www.amazon.fr/dp/${asin}?tag=${tagOf(place)}`;
 
 /** a set still in the shops: out within the last two years */
 export const inShops = (releaseDate?: string | null) => !!releaseDate && Date.now() - Date.parse(releaseDate) < 730 * 86_400_000;
@@ -89,6 +96,7 @@ export function tagAmazonLinks(html: string) {
   return html.replace(/<a href="(https:\/\/(?:www\.)?amazon\.(?:fr|com)\/[^"]*)"/g, (_, href: string) => {
     const u = new URL(href.replace(/&amp;/g, "&"));
     u.searchParams.set("tag", u.hostname.endsWith("amazon.com") ? AMAZON_US_TAGS.blog : AMAZON_TAGS.blog);
+    if (u.hostname.endsWith("amazon.com") && /\/(dp|gp\/product)\//.test(u.pathname)) u.searchParams.set(STAY, "true");
     return `<a href="${u.toString().replace(/&/g, "&amp;")}" target="_blank" rel="sponsored noopener" data-amazon-place="blog"`;
   });
 }

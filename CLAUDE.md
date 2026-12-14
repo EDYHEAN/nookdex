@@ -362,7 +362,8 @@ doesn't show.
   `nookdex-20` (`AMAZON_US_TAG`, `amazonOn(lang)`): « See pre-orders on Amazon » on the English calendar, a line on the English
   set pages of sets out within two years (amazon.com searches, no product cards: those are amazon.fr's), per-place US ids in
   `AMAZON_US_TAGS` (nookdex-cal-20, -set-20, -card-20, -blog-20, created 2026-11-01); an amazon.com link in an English post gets the tag. Same 3 sales
-  in 180 days (from 2026-10-31). OneLink (UK, Canada… sent to their own Amazon) is set in that account, not in the code.
+  in 180 days (from 2026-10-31). OneLink (UK, Canada… sent to their own Amazon) is set in that account; amazon.com product links opt out of it
+  (`creatorsDisableRedirect`, 2026-12-14: from France the Flowing Fists box opened Phantasmal Flames', its "closest" product), searches keep it.
 - The products (Johan, 2026-10-19: put them forward, a call to action wherever they show): `src/data/amazon-products.json`
   (a group per set, `setId` = its FR id; a product = `asin` -> amazon.fr/dp, else a search), `lib/amazonShop`, cards drawn by
   `ProductRail` / `ProductCard` (components/shop: official picture, kind, name, a big yellow button: « Demander l'invitation », Amazon sells sealed Pokémon
@@ -419,8 +420,10 @@ doesn't show.
   (Brevo transactional, a link signed with an HMAC of the Brevo key, nothing stored), `/api/alert/confirm` adds the address to
   the Brevo list « NookDex · Alerte sorties FR » / « NookDex · Release alert EN » (made by name on the first sign-up, folder
   NookDex, `lib/releaseAlert`). The Action « Alerte sorties » (daily 06:30 UTC, `scripts/release-alert.mjs`) sends a Brevo
-  campaign per set, kind and language, once (its name `alerte-<set>-<kind>-<lang>`): « preorder » as soon as a coming set's
-  products have an ASIN, « out » on release day. **Never an Amazon link in a mail** (the program forbids it): our pages.
+  campaign per set, kind and language, once (its name `alerte-<set>-<kind>-<lang>`): « preorder » once every product of
+  a coming set has its ASIN in that language's file (Johan, 2026-12-14: one mail per set, so it waits for all;
+  14 days before the release it goes with what's listed), « out » on release day.
+  No `tag` on the campaign: the free plan refuses it. **Never an Amazon link in a mail** (the program forbids it): our pages.
   Brevo is on the free plan (300 mails a day, shared with the auth and contact mails).
 - « Sous la lampe » (Johan, 2026-10-31): `/invitations-amazon`, the calendar, the set pages with their index, the card
   pages, the market (`/marche`, `/en/market`: the week's top riser under the lamp), the blog and the text pages (FR, EN) are shop

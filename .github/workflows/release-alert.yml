@@ -1,6 +1,6 @@
 # L'alerte sorties (lib/releaseAlert) : chaque matin, les e-mails du jour aux inscrits (listes Brevo « NookDex · Alerte
-# sorties FR » et « NookDex · Release alert EN », faites à la première inscription). « Précommandes ouvertes » dès qu'un set
-# à venir a un produit Amazon avec son ASIN, « C'est sorti » le jour J ; chacun une seule fois (une campagne Brevo par set,
+# sorties FR » et « NookDex · Release alert EN », faites à la première inscription). « Précommandes ouvertes » quand tous
+# les produits Amazon d'un set à venir ont leur ASIN (chaque langue selon son Amazon) ou, 14 jours avant la sortie, avec ceux qui l'ont, « C'est sorti » le jour J ; chacun une seule fois (une campagne Brevo par set,
 # type et langue). Secret : BREVO_API_KEY.
 # À la main : « Run workflow », un set (ex. me07) et un type (out ou preorder) ; « test » = une adresse, rien aux inscrits.
 name: Alerte sorties
