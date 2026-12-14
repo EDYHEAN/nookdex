@@ -7,7 +7,8 @@ set's pre-orders and Amazon invites show on nookdex.com the day they open (Johan
 The Action « Alerte sorties » (06:30 UTC, scripts/release-alert.mjs) reads what this routine wrote: once every
 product of a coming set has its ASIN, the « pre-orders are open » mail goes to the release alert's list (French by
 amazon-products.json, English by amazon-products-us.json, each on its own; Johan, 2026-12-14). An ASIN is therefore a
-promise to people's inboxes: only a real, official listing. And a product added without one holds the mail back.
+promise to people's inboxes: only a real, official listing. And a product added without one holds the mail back,
+until 14 days before the release: it then goes with what's listed.
 
 ## Each run
 
