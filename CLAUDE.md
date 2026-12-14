@@ -131,7 +131,8 @@ doesn't show.
   (tap, click, key, wheel; 2026-10-26: robots in a plain Chrome were ~95 % of "direct"): "direct" drops from then on. Vercel Analytics' referrers (Johan's dashboard,
   no API) give the visits; this gives what they do.
 - Weekly report (2026-10-17): Sundays 20:17 UTC (GitHub delays scheduled runs by hours: on Mondays at 02:17 it once ran after the routine) the Action « Chiffres de la semaine » (`scripts/analytics.mjs`: funnel_stats,
-  growth_stats, activity_stats, Search Console with the `GSC_SERVICE_ACCOUNT` secret) writes `docs/reports/data/<date>.json`; the
+  growth_stats, activity_stats, Search Console with the `GSC_SERVICE_ACCOUNT` secret) writes `docs/reports/data/<date>.json`
+  (robots posing as Google visitors on the card pages are taken out of the week, `robots` in the file: docs/reports/README.md, read it before writing the report); the
   Claude routine « Rapport de la semaine NookDex » writes `docs/reports/<date>.md` and its e-mail `<date>.html` (from
   `docs/reports/mail-template.html`); « Mail du rapport » sends that to contact@nookdex.com via Brevo (`BREVO_API_KEY` secret).
   That e-mail gets the shop's sales and the tips (Buy Me a Coffee's own Stripe account) only as it's sent
@@ -385,7 +386,9 @@ doesn't show.
   of their white by fetch-amazon-pics. The buttons promise no invitation (not every amazon.com listing has one).
   The calendar's hero, while the next set has no ASIN (2026-11-28, US report: its searches 206 clicks, 0 sales; the Delta
   Reign ETB's product page 80 clicks, 6 orders): the latest set's box first, « Available now » (`nowBox` in ReleaseCalendar;
-  on the French page only a `buy: "now"` box), the pre-orders second; the sticky bar follows it.
+  on the French page only a `buy: "now"` box), the pre-orders second; the sticky bar follows it. On the English calendar and /en/amazon-invites a
+  page online isn't enough (2026-12-14: the Flowing Fists box listed 8 weeks early, « currently unavailable »): the latest set stays first until the
+  coming one's Elite Trainer Box has `buy: "now"` in amazon-products-us.json (`openUs`), set by hand once amazon.com really takes its pre-orders.
 - A box still without its official picture (Poképédia uploads an Elite Trainer Box weeks late, displays never; pokemon.com
   turns scripts away: never get round its bot wall) shows the English set's same box (`twinPic` in lib/amazonShop, TCGplayer's
   picture, the English logo on it: Johan 2026-11-10, « les EN plutôt qu'un placeholder »; the alert mails too), then

@@ -27,7 +27,8 @@ export interface ShopProduct {
    * how amazon.fr sells it (Johan, 2026-11-22: « Demander l'invitation » made 134 clicks and no sale, the invited buy days
    * later from Amazon's own mail, out of our 24 h cookie; the links to what can be bought at once sold like the US's):
    * "now" in the cart straight away, "invite" by invitation only; unknown: neither promised. Kept up to date by the
-   * release-watch routine (docs/release-watch.md).
+   * release-watch routine (docs/release-watch.md). On amazon.com, only on a coming set's box: "now" once its page really
+   * takes pre-orders (`openUs`).
    */
   buy?: "now" | "invite";
 }
@@ -187,5 +188,11 @@ export const shortSetName = (name: string) =>
  */
 const ORDER: ShopKind[] = ["etb", "display", "bundle", "box", "collection", "pokebox", "tripack", "tin", "blister"];
 export const byInterest = (ps: ShopProduct[]) => [...ps].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+/**
+ * An amazon.com box that can be ordered: its set is out, or its pre-orders are really open (`buy: "now"`, set by hand). A page
+ * online isn't enough: Flowing Fists' box had one 8 weeks early, « currently unavailable », and took the heroes from Delta
+ * Reign's, half of the US sales (Johan, 2026-12-14).
+ */
+export const openUs = (p: ShopProduct | undefined, soon: boolean) => !!p?.asin && (!soon || p.buy === "now");
 /** the first of a set's products sold at once (amazon.fr), the most looked-for first */
 export const firstNow = (ps: ShopProduct[]) => byInterest(ps).find((p) => p.buy === "now" && p.asin);
