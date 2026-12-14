@@ -3,7 +3,8 @@
 // Brevo campaign named alerte-<set>-<kind>-<lang> (a campaign of that name already there: skipped, so a re-run sends
 // nothing twice).
 //   - « preorder »: a coming set (src/data/releases.json, worldwide) whose Amazon products have an ASIN (the release watch
-//     adds them as the pages open), its first day of pre-orders;
+//     adds them as the pages open), its first day of pre-orders; each language waits for its own Amazon (amazon.fr's pages
+//     for the French mail, amazon.com's for the English one: they can open weeks apart);
 //   - « out »: the set's release day.
 // Amazon's rules forbid its affiliate links in e-mails: the mail links to our pages (/invitations-amazon, the set's page),
 // which carry them. The unsubscribe link is Brevo's ({{ unsubscribe }}).
@@ -62,16 +63,16 @@ async function brevo(path, init = {}) {
   return r.status === 204 ? null : r.json().catch(() => null);
 }
 
-/** the mails due today: [{ release, kind }] */
+/** the mails due today: [{ release, kind, langs }] */
 function due() {
   const sets = releases.filter((r) => r.region === "intl" && r.kind === "set" && r.setId && (!onlySet || r.setId === onlySet));
-  if (onlySet) return sets.map((release) => ({ release, kind: onlyKind === "preorder" ? "preorder" : "out" }));
+  if (onlySet) return sets.map((release) => ({ release, kind: onlyKind === "preorder" ? "preorder" : "out", langs: ["fr", "en"] }));
   const out = [];
   for (const release of sets) {
-    if (release.date === today) out.push({ release, kind: "out" });
+    if (release.date === today) out.push({ release, kind: "out", langs: ["fr", "en"] });
     // pre-orders: a coming set with a listed product (the campaign's name keeps it to once)
-    const listed = shops.fr.concat(shops.en).some((g) => g.setId === release.setId && g.products.some((p) => p.asin));
-    if (release.date > today && listed) out.push({ release, kind: "preorder" });
+    const langs = ["fr", "en"].filter((lang) => shops[lang].some((g) => g.setId === release.setId && g.products.some((p) => p.asin)));
+    if (release.date > today && langs.length) out.push({ release, kind: "preorder", langs });
   }
   return out;
 }
@@ -215,8 +216,8 @@ async function campaignNamed(name) {
 
 const jobs = due();
 if (!jobs.length) console.log("nothing due today");
-for (const { release, kind } of jobs) {
-  for (const lang of ["fr", "en"]) {
+for (const { release, kind, langs } of jobs) {
+  for (const lang of langs) {
     const name = `alerte-${release.setId}-${kind}-${lang}`;
     const { subject, html } = mailOf(release, kind, lang);
     if (dry) {
@@ -241,10 +242,11 @@ for (const { release, kind } of jobs) {
         console.log("nobody on", LISTS[lang], "·", name, "not sent");
         continue;
       }
-      // a draft left by a send that failed half-way: sent now, not made twice
+      // a draft left by a send that failed half-way: sent now, not made twice. No `tag`: Brevo's free plan refuses the
+      // whole campaign for it (405, 2026-12-12)
       const id =
         made?.id ??
-        (await brevo("/emailCampaigns", { method: "POST", body: { name, subject, sender: FROM, htmlContent: html, recipients: { listIds: [list.id] }, tag: "release-alert" } })).id;
+        (await brevo("/emailCampaigns", { method: "POST", body: { name, subject, sender: FROM, htmlContent: html, recipients: { listIds: [list.id] } } })).id;
       await brevo(`/emailCampaigns/${id}/sendNow`, { method: "POST" });
       console.log("sent", name, "campaign", id, "to", list.uniqueSubscribers);
     } catch (e) {
