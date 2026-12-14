@@ -2,9 +2,9 @@
 // Action « Alerte sorties » (.github/workflows/release-alert.yml); each mail goes once per set, kind and language, as a
 // Brevo campaign named alerte-<set>-<kind>-<lang> (a campaign of that name already there: skipped, so a re-run sends
 // nothing twice).
-//   - « preorder »: a coming set (src/data/releases.json, worldwide) whose Amazon products have an ASIN (the release watch
-//     adds them as the pages open), its first day of pre-orders; each language waits for its own Amazon (amazon.fr's pages
-//     for the French mail, amazon.com's for the English one: they can open weeks apart);
+//   - « preorder »: a coming set (src/data/releases.json, worldwide) whose Amazon products ALL have an ASIN (the release
+//     watch adds them as the pages open): the mail goes once, so it waits until every box it shows has its page (Johan,
+//     2026-12-14). Each language by its own Amazon (amazon.fr's pages for the French mail, amazon.com's for the English one);
 //   - « out »: the set's release day.
 // Amazon's rules forbid its affiliate links in e-mails: the mail links to our pages (/invitations-amazon, the set's page),
 // which carry them. The unsubscribe link is Brevo's ({{ unsubscribe }}).
@@ -70,9 +70,15 @@ function due() {
   const out = [];
   for (const release of sets) {
     if (release.date === today) out.push({ release, kind: "out", langs: ["fr", "en"] });
-    // pre-orders: a coming set with a listed product (the campaign's name keeps it to once)
-    const langs = ["fr", "en"].filter((lang) => shops[lang].some((g) => g.setId === release.setId && g.products.some((p) => p.asin)));
-    if (release.date > today && langs.length) out.push({ release, kind: "preorder", langs });
+    // pre-orders: a coming set with every product listed (the campaign's name keeps it to once)
+    if (release.date <= today) continue;
+    const langs = ["fr", "en"].filter((lang) => {
+      const products = shops[lang].filter((g) => g.setId === release.setId).flatMap((g) => g.products);
+      const missing = products.filter((p) => !p.asin);
+      if (missing.length) console.log("waiting", release.setId, lang, "· no Amazon page yet:", missing.map((p) => p.name).join(", "));
+      return products.length > 0 && !missing.length;
+    });
+    if (langs.length) out.push({ release, kind: "preorder", langs });
   }
   return out;
 }
@@ -101,7 +107,7 @@ function mailOf(release, kind, lang) {
         `${kinds || "Les coffrets"} : sur Amazon, ils partent sur invitation. Demande-la tôt.`,
         `${kinds || "Every box"}: the Amazon listings for today's release, in one place.`,
       )
-    : t(`Sortie le ${day}. ${kinds ? `${kinds} : les` : "Les"} fiches Amazon sont en ligne.`, `Out ${day}. ${kinds ? `${kinds}: the` : "The"} first Amazon listings are up.`);
+    : t(`Sortie le ${day}. ${kinds ? `${kinds} : toutes` : "Toutes"} les fiches Amazon sont en ligne.`, `Out ${day}. ${kinds ? `${kinds}: every` : "Every"} Amazon listing is up.`);
   const kicker = out ? t("Sortie aujourd'hui", "Out today") : t(`Sortie le ${day}`, `Out ${day}`);
   const title = out ? t("Demande ton invitation", "The boxes to grab today") : t("Les précommandes sont ouvertes", "Pre-orders are open");
   const lead = out
@@ -110,8 +116,8 @@ function mailOf(release, kind, lang) {
         `Every Amazon listing for ${name}, in one place. Some sell by invitation (it's free): ask early.`,
       )
     : t(
-        `Les premières fiches Amazon de ${name} sont en ligne : précommande, ou demande ton invitation dès maintenant.`,
-        `The first Amazon listings for ${name} are up: pre-order before release day.`,
+        `Toutes les fiches Amazon de ${name} sont en ligne : précommande, ou demande ton invitation dès maintenant.`,
+        `Every Amazon listing for ${name} is up: pre-order before release day.`,
       );
   const go = out ? t("Voir les invitations", "See the boxes") : t("Voir les précommandes", "See the pre-orders");
   const arrow = "&#9654;&#65038;"; // ▶ kept as text: iOS draws a bare ▶ as an emoji

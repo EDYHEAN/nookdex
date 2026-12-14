@@ -419,8 +419,9 @@ doesn't show.
   (Brevo transactional, a link signed with an HMAC of the Brevo key, nothing stored), `/api/alert/confirm` adds the address to
   the Brevo list « NookDex · Alerte sorties FR » / « NookDex · Release alert EN » (made by name on the first sign-up, folder
   NookDex, `lib/releaseAlert`). The Action « Alerte sorties » (daily 06:30 UTC, `scripts/release-alert.mjs`) sends a Brevo
-  campaign per set, kind and language, once (its name `alerte-<set>-<kind>-<lang>`): « preorder » as soon as a coming set's
-  products have an ASIN, « out » on release day. **Never an Amazon link in a mail** (the program forbids it): our pages.
+  campaign per set, kind and language, once (its name `alerte-<set>-<kind>-<lang>`): « preorder » once every product of
+  a coming set has its ASIN in that language's file (Johan, 2026-12-14: one mail per set, so it waits for all), « out » on release day.
+  No `tag` on the campaign: the free plan refuses it. **Never an Amazon link in a mail** (the program forbids it): our pages.
   Brevo is on the free plan (300 mails a day, shared with the auth and contact mails).
 - « Sous la lampe » (Johan, 2026-10-31): `/invitations-amazon`, the calendar, the set pages with their index, the card
   pages, the market (`/marche`, `/en/market`: the week's top riser under the lamp), the blog and the text pages (FR, EN) are shop
