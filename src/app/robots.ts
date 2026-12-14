@@ -26,8 +26,9 @@ const UNWANTED = [
  * AI training crawlers (not the answer engines: OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot stay
  * everywhere): kept off the ~41,000 card pages only, the blog, the calendar and the set pages stay open to them. Business
  * review of 2026-11-14: ClaudeBot, GPTBot and Meta made ~120,000 requests in 12 days there and sent no visitor.
+ * ShapBot too (Parallel's index for its search API): ~10,500 requests on 2026-12-02 and again on 12-14 (two Vercel alerts).
  */
-const TRAINING = ["ClaudeBot", "GPTBot", "meta-externalagent", "CCBot"];
+const TRAINING = ["ClaudeBot", "GPTBot", "meta-externalagent", "CCBot", "ShapBot"];
 /** the desk with a binder to open (see below), barred for everyone */
 const DESK_LINKS = ["/*?carte=", "/*?classeur="];
 
