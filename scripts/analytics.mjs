@@ -66,6 +66,30 @@ async function search() {
     queries: await gsc(token, week.start, week.end, ["query"]),
     queriesBefore: await gsc(token, before.start, before.end, ["query"]),
     pages: await gsc(token, week.start, week.end, ["page"]),
+    // every card page's clicks, against the "google" visits the funnel counts there (withoutRobots)
+    cardClicks: (await gsc(token, week.start, week.end, ["page"], 5000))
+      .filter((p) => /\/(extensions|en\/sets)\/[^/]+\/[^/]+/.test(p.key))
+      .reduce((n, p) => n + p.clicks, 0),
+  };
+}
+
+/**
+ * Robots say they come from Google (2026-12-14: a week of 20 "google" devices on card pages, French ones included, nearly all
+ * from US addresses, one page each, no profile ever, while Search Console had no click there). The "google" devices on card
+ * pages past Search Console's clicks, the ones with a profile always kept, leave the week's funnel and landings; `robots` says
+ * how many. The day Google sends people there again, its clicks keep them in by themselves.
+ */
+function withoutRobots(report) {
+  const card = Array.isArray(report.landings) && report.landings.find((l) => l.source === "google" && l.kind === "carte");
+  const google = Array.isArray(report.funnel.week) && report.funnel.week.find((r) => r.source === "google");
+  const clicks = report.search.cardClicks;
+  if (!card || !google || clicks === undefined) return { removed: 0 };
+  const removed = Math.max(0, Number(card.devices) - Math.max(Number(card.profile), clicks));
+  card.devices = Number(card.devices) - removed;
+  google.devices = Math.max(0, Number(google.devices) - removed);
+  return {
+    removed,
+    note: "Robots se disant venus de Google sur les fiches cartes : déjà retirés de funnel.week et de landings. Pas de funnel.all ni de steps, ni des semaines d'avant le 14/12/2026 : retirer leur ligne landings google/carte avant de comparer.",
   };
 }
 
@@ -123,6 +147,8 @@ const report = {
   shares: await rpc("share_stats").catch((e) => ({ error: String(e) })),
   search: await search().catch((e) => ({ error: String(e) })),
 };
+
+report.robots = withoutRobots(report);
 
 fs.mkdirSync("docs/reports/data", { recursive: true });
 fs.writeFileSync(`docs/reports/data/${today}.json`, JSON.stringify(report, null, 2) + "\n");

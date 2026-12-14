@@ -36,7 +36,8 @@ until 14 days before the release: it then goes with what's listed.
 
 `"invite"` (by invitation) or `"now"` (in the cart at once) drives the buttons and what stands under the lamp (CLAUDE.md
 « What a click leads to »). A search result doesn't show Amazon's button: a new Elite Trainer Box, display or bundle gets
-`"buy": "invite"`, anything else no `buy` at all. **Never set `"now"`**: only Johan's check on the product's page does.
+`"buy": "invite"`, anything else no `buy` at all. **Never set `"now"`**: only Johan's check on the product's page does. Same on amazon.com, where a coming set's
+`"now"` puts it first on the English pages (`openUs`).
 
 ## What not to do
 

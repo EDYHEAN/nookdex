@@ -8,7 +8,7 @@ import { ShopHero } from "@/components/shop/ShopHero";
 import { StickyBuy } from "@/components/shop/StickyBuy";
 import s from "@/components/shop/Shop.module.css";
 import { SetValue } from "@/components/shop/SetValue";
-import { SHOP_PATH, SHOP_PATH_EN, byInterest, goLabel, kindLabel, productArt, productHref, productPic, shopGroupsUs, shopUpdatedUs } from "@/lib/amazonShop";
+import { SHOP_PATH, SHOP_PATH_EN, byInterest, goLabel, kindLabel, openUs, productArt, productHref, productPic, shopGroupsUs, shopUpdatedUs } from "@/lib/amazonShop";
 import { formatDate } from "@/lib/blog";
 import { kindArt } from "@/lib/kindArt";
 import { nextSetName } from "@/lib/releases";
@@ -60,7 +60,12 @@ const longDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en
 export default function AmazonInvites() {
   const count = groups.reduce((n, g) => n + g.products.length, 0);
   const today = new Date().toISOString().slice(0, 10);
-  const [first, ...rest] = groups;
+  // a coming set whose pre-orders aren't open yet: the latest set out stands first, the coming one second (openUs)
+  const ahead = groups.filter((g) => !!g.date && g.date > today && !openUs(byInterest(g.products)[0], true));
+  const [first, ...others] = [...groups.filter((g) => !ahead.includes(g)), ...ahead];
+  const next = ahead.at(-1);
+  const rest = others.filter((g) => g !== next);
+  const nextPage = next?.setId ? setPagePath("en", next.setId) : null;
   const top = byInterest(first.products)[0];
   const pic = productPic(top, first);
   const heroHref = productHref(top, "invit", "en");
@@ -75,7 +80,7 @@ export default function AmazonInvites() {
           <h1 className={s.title}>
             <span className={s.rest}>Pokémon on Amazon:</span>
             <span className={s.big}>{first.name}</span>
-            <span className={s.rest}>{second ? `and ${second.name} invites` : "invites"}</span>
+            <span className={s.rest}>{next || second ? `and ${(next ?? second).name} invites` : "invites"}</span>
           </h1>
           {first.date && (
             <p className={s.when}>
@@ -96,17 +101,23 @@ export default function AmazonInvites() {
             <AmazonButton id="hero-cta" href={heroHref} place="invit" size="lg" nudge>
               {goLabel(top, soon, "en")}
             </AmazonButton>
-            {page && (
-              <Link prefetch={false} href={page} className={`${s.btn} ${s.alt}`}>
-                The cards and their prices
-              </Link>
+            {next ? (
+              <AmazonButton href={productHref(byInterest(next.products)[0], "invit", "en")} place="invit" alt>
+                {next.name} pre-orders
+              </AmazonButton>
+            ) : (
+              page && (
+                <Link prefetch={false} href={page} className={`${s.btn} ${s.alt}`}>
+                  The cards and their prices
+                </Link>
+              )
             )}
           </div>
           <ul className={s.reassure}>
             <li>Requesting an invite is free</li>
             <li>Check “Ships from and sold by Amazon”</li>
           </ul>
-          <Affiliate lang="en" />
+          <Affiliate lang="en" many={!!next} />
           <a href="#alerte" className={s.alertJump}>
             ✉ Tell me when the next set is out ↓
           </a>
@@ -179,6 +190,23 @@ export default function AmazonInvites() {
           </p>
         )}
         <ProductRail group={first} place="invit" lang="en" />
+      </section>
+
+      {next && (
+        <section id={next.id}>
+          <h2>
+            {next.name}
+            {next.code ? ` (${next.code})` : ""}
+          </h2>
+          <p>
+            Out {formatDate(next.date!, "en")}.{" "}
+            {nextPage && <Link prefetch={false} href={nextPage}>The set&apos;s cards and their prices →</Link>}
+          </p>
+          <ProductRail group={next} place="invit" lang="en" />
+        </section>
+      )}
+
+      <section>
         <ReleaseAlert lang="en" next={nextSetName("en")} />
         <ul className={s.chips}>
           {rest.map((o) => (

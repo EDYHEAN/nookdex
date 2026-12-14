@@ -14,6 +14,12 @@ appareils arrivent (accueil, carte, extension, blog, calendrier, invitations, ma
 exemple, et combien vont jusqu'au profil, aux 10 cartes, au compte. Dans le rapport : pour les sources qui comptent
 (ChatGPT, Google, Bing), dire où les gens arrivent et quelle page d'arrivée retient mal, pour que l'action vise la bonne page.
 
+`robots` (depuis le 14 décembre 2026) : les appareils « google » arrivés sur une fiche carte au-delà des clics que compte la
+Search Console sont des robots (États-Unis, une page, jamais de profil). `robots.removed` : combien, déjà retirés de
+`funnel.week` et de `landings`. Les semaines d'avant ne sont pas nettoyées : pour comparer, retirer leur ligne `landings`
+google/carte (celles sans profil). Ne jamais en tirer une action (« les fiches cartes ne convertissent pas ») : le bouton « Ajouter
+à ma collection » y est déjà. Dans le rapport, une courte mention suffit.
+
 Le mail ajoute aussi, à l'envoi, un bloc « Amazon : ce qui manque aux sorties proches » (scripts/report-amazon.mjs) : les
 produits des sorties proches qui mènent encore à une recherche Amazon ou attendent leur photo.
 

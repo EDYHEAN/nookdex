@@ -10,6 +10,7 @@ import {
   giftSeason,
   goLabel,
   kindLabel,
+  openUs,
   productHref,
   productPic,
   setBoxPic,
@@ -171,9 +172,10 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
    * The next set without a product page on Amazon yet (weeks before its ASINs): its searches sold nothing (Amazon US report,
    * 2026-11-28: the calendar's 206 clicks, 0 sales; the Delta Reign Elite Trainer Box's product page, 80 clicks, 6 orders).
    * The latest set's box then comes first, « Disponible maintenant », the pre-orders second. French page: only a box sold at
-   * once (`buy: "now"`): an invitation is bought days later, out of our cookie. Gone the day the next set has an ASIN.
+   * once (`buy: "now"`): an invitation is bought days later, out of our cookie. Gone the day the next set has an ASIN; on
+   * the English page, the day its pre-orders are really open (`openUs`).
    */
-  const nowGroup = coming && amazonOn(lang) && !top?.asin && lastSet?.setId ? shopFor(lastSet.setId, lang) : undefined;
+  const nowGroup = coming && amazonOn(lang) && !(fr ? top?.asin : openUs(top, true)) && lastSet?.setId ? shopFor(lastSet.setId, lang) : undefined;
   const nowBox = nowGroup ? (fr ? firstNow(nowGroup.products) : byInterest(nowGroup.products).find((p) => p.asin)) : undefined;
   const nowHref = nowBox ? productHref(nowBox, "calendrier", lang) : null;
   const nowPic = nowBox && nowGroup ? productPic(nowBox, nowGroup) : null;
