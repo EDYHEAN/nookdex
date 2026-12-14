@@ -15,7 +15,7 @@
       },
       {
         "source": "google",
-        "devices": 32,
+        "devices": 12,
         "profile": 3,
         "binder": 3,
         "cards10": 2,
@@ -396,7 +396,7 @@
       "source": "google",
       "kind": "carte",
       "example": "/en/sets/delta-reign/mega-rayquaza-ex-084",
-      "devices": 20,
+      "devices": 0,
       "profile": 0,
       "cards10": 0,
       "account": 0
@@ -890,7 +890,7 @@
     "week": [
       {
         "place": "invit-us",
-        "clicks": 28
+        "clicks": 34
       },
       {
         "place": "calendrier-us",
@@ -904,7 +904,7 @@
     "all": [
       {
         "place": "invit-us",
-        "clicks": 239
+        "clicks": 245
       },
       {
         "place": "calendrier-us",
@@ -971,9 +971,9 @@
       {
         "place": "invit",
         "store": "amazon.com",
-        "week": 28,
+        "week": 34,
         "before": 16,
-        "all": 240
+        "all": 246
       },
       {
         "place": "calendrier",
@@ -1046,9 +1046,9 @@
         "all": 128
       },
       "amazon.com": {
-        "week": 42,
+        "week": 48,
         "before": 50,
-        "all": 395
+        "all": 401
       }
     }
   },
@@ -1057,6 +1057,11 @@
       "place": "invit-us",
       "source": "chatgpt.com",
       "clicks": 27
+    },
+    {
+      "place": "invit-us",
+      "source": "existing",
+      "clicks": 6
     },
     {
       "place": "calendrier-us",
@@ -1069,23 +1074,23 @@
       "clicks": 3
     },
     {
-      "place": "calendrier-us",
-      "source": "chatgpt.com",
-      "clicks": 2
-    },
-    {
       "place": "extension-us",
       "source": "chatgpt.com",
       "clicks": 2
     },
     {
       "place": "calendrier-us",
-      "source": "ecosia.org",
-      "clicks": 1
+      "source": "chatgpt.com",
+      "clicks": 2
     },
     {
       "place": "extension-us",
       "source": "bing",
+      "clicks": 1
+    },
+    {
+      "place": "calendrier-us",
+      "source": "ecosia.org",
       "clicks": 1
     },
     {
@@ -1238,6 +1243,11 @@
         "impressions": 1,
         "position": 2
       }
-    ]
+    ],
+    "cardClicks": 0
+  },
+  "robots": {
+    "removed": 20,
+    "note": "Robots se disant venus de Google sur les fiches cartes : déjà retirés de funnel.week et de landings. Pas de funnel.all ni de steps, ni des semaines d'avant le 14/12/2026 : retirer leur ligne landings google/carte avant de comparer."
   }
 }
