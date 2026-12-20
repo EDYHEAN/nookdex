@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fact",
+  "format": "post",
+  "title": "Qui monte, qui chute : depuis le 6 décembre",
+  "note": "Courbes depuis le 6 décembre, redessinées la veille et le jour même : vérifie que Giratina V et le Dracaufeu obscur sont toujours en hausse, Électhor et le Dracaufeu d'Expedition toujours en baisse, comme le dit la légende. Ces vieilles cartes bougent par paliers (peu d'annonces sur Cardmarket) : c'est normal.",
+  "prices": true,
+  "caption": "Ce qui a bougé depuis le 6 décembre 📈📉\nGiratina V (Origine Perdue) et le Dracaufeu obscur (Team Rocket) grimpent, pendant que l'Électhor d'Aquapolis et le Dracaufeu d'Expedition lâchent la moitié de leur valeur. Les courbes, jour après jour, prix tendance Cardmarket.\n\nTu as une de ces cartes dans ton classeur ? 👇\nSuis la cote de ta collec sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #dracaufeu #giratina #pokemonfr",
+  "slides": [
+    { "type": "cover", "kicker": "DEPUIS LE 6 DEC", "title": "Qui monte,<br>qui chute", "size": 100, "cards": ["base5-21", "swsh11-186", "ecard2-44"] },
+    { "type": "curve", "card": "swsh11-186", "from": "2026-12-06" },
+    { "type": "curve", "card": "base5-21", "from": "2026-12-06" },
+    { "type": "curve", "card": "ecard2-44", "from": "2026-12-06" },
+    { "type": "curve", "card": "ecard1-39", "from": "2026-12-06" },
+    { "type": "end", "kicker": "ET TOI ?", "title": "Tu vends ou<br>tu gardes ?", "lead": "Suis la cote de tes cartes, chaque jour" }
+  ]
+}

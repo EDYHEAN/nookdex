@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-22",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fact",
+  "format": "post",
+  "title": "TikTok : les 5 Mewtwo les plus chers",
+  "note": "Vidéo TikTok + Reel. Liste de top.mjs du 20/12, prix redessinés la veille et le jour même. Le n°1 (Légendes Brillantes) et le n°2 (Neo Destiny) ne sont qu'à 4 % : vérifie leur ordre. Le twist (Mewtwo du Set de Base, 23e, 32 €) est à vérifier sur la dernière slide.",
+  "prices": true,
+  "caption": "Les 5 Mewtwo les plus chers 🔮 Et celui du Set de Base est loin, très loin du podium.\n\nTu en as un ? 👇\n\n#pokemontcg #mewtwo #cartespokemon #pokemonfr #pokemon",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5", "title": "Mewtwo", "size": 100, "cards": ["neo4-109", "sm3.5-78", "sv10-231"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "ecard1-20", "rank": 5, "name": "EXPEDITION · 2002" },
+    { "type": "price", "card": "sm11-222", "rank": 4, "name": "HARMONIE DES ESPRITS · 2019" },
+    { "type": "price", "card": "sv10-231", "rank": 3, "name": "RIVALITES DESTINEES · 2025" },
+    { "type": "price", "card": "neo4-109", "rank": 2, "name": "NEO DESTINY · 2002" },
+    { "type": "price", "card": "sm3.5-78", "rank": 1, "name": "LEGENDES BRILLANTES · 2017" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le Mewtwo du", "em": "Set de Base", "lead": "Celui de 1999 n'est même pas dans le top 20 : il arrive 23e.", "cards": ["base1-10"] },
+    { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
+  ]
+}

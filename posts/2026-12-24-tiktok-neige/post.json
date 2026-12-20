@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "time": "18:30",
+  "platforms": ["tiktok"],
+  "tiktok": "photos",
+  "kind": "fun",
+  "format": "post",
+  "title": "TikTok : la page de neige",
+  "note": "Carrousel photo TikTok (mode photo), veille de Noël. Un son tendance. Dernière photo : Givrali-ex (Évolutions Prismatiques), vérifie son prix du jour.",
+  "prices": true,
+  "caption": "La page de neige ❄️ Les Pokémon de glace pour la veille de Noël.\n\nTu prends laquelle ? 👇\n\n#pokemontcg #cartespokemon #givrali #pokemonfr #noel",
+  "slides": [
+    { "type": "cover", "kicker": "LA NEIGE", "title": "La page<br>de neige", "size": 110, "cards": ["sv10.5w-113", "sv08.5-150", "me02.5-275"], "banner": "TU PRENDS LAQUELLE ?" },
+    { "type": "grid", "label": "9 CARTES DE NEIGE", "cards": ["sv08.5-150", "sv10.5b-165", "me02.5-275", "sv10.5w-113", "sv10.5w-111", "sv10.5b-109", "sv10.5b-111", "sv09-161", "me01-140"] },
+    { "type": "price", "card": "sv08.5-150", "name": "ET CELLE-CI VAUT…" },
+    { "type": "end", "title": "Tu prends<br>laquelle ?", "lead": "Fais-en ta wishlist sur NookDex" }
+  ]
+}

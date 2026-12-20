@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fun",
+  "format": "post",
+  "title": "Jeu : laquelle vaut le plus ?",
+  "note": "Prix redessinés la veille et le jour même : la dernière slide suit les prix du jour. Manche 1 : Mew ex de 2006 contre Mew-ex de 151 (écart ×10). Manche 3 : même set, même Pokémon, deux versions (125 € contre 7 €). Vérifie les réponses.",
+  "prices": true,
+  "caption": "Petit jeu avant Noël 🎄 même Pokémon, deux cartes. A ou B, laquelle vaut le plus ?\n\n3 manches, la solution est sur la dernière slide.\nDis-nous ton score en commentaire 👇 (3/3 = tu mérites un Dracaufeu sous le sapin)\nPrix tendance Cardmarket du {day:ex13}, ceux de toutes tes cartes sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #quiz #pokemonfr #noel",
+  "slides": [
+    { "type": "duel", "label": "LAQUELLE VAUT LE PLUS · 1/3", "a": "ex13-100", "b": "sv03.5-193" },
+    { "type": "duel", "label": "LAQUELLE VAUT LE PLUS · 2/3", "a": "sv10-194", "b": "ex1-99" },
+    { "type": "duel", "label": "LAQUELLE VAUT LE PLUS · 3/3", "a": "sv08.5-167", "b": "sv08.5-075" },
+    { "type": "duelAnswers", "rounds": [["ex13-100", "sv03.5-193"], ["sv10-194", "ex1-99"], ["sv08.5-167", "sv08.5-075"]] }
+  ]
+}
