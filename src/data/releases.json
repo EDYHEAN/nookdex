@@ -1,6 +1,6 @@
 {
   "_": "Upcoming Pokémon TCG releases for the calendar page (lib/releases.ts). Only what an official source confirmed, with that source. Released sets come from the catalogs by themselves: an entry can go once its set is in the catalog. Kept up to date by the blog routine (docs/blog.md).",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "items": [
     {
       "date": "2026-12-04",
@@ -31,6 +31,16 @@
       "noteFr": "Un deck de 60 cartes prêt à jouer avec dés, pièce, marqueurs et boîte à deck. Annoncé aux États-Unis : pas de date française confirmée.",
       "noteEn": "A ready-to-play 60-card deck with damage-counter dice, a coin-flip die, condition markers, a deck box and a strategy sheet.",
       "source": "https://www.pokemon.com/us/news/check-out-every-pokemon-tcg-product-release-for-december-2026"
+    },
+    {
+      "date": "2027-01-15",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Boîte de la Saint-Valentin (version américaine)",
+      "en": "Valentine's Box",
+      "noteFr": "Annoncée aux États-Unis à 14,99 $ : 20 boosters « Collect & Share » dans une boîte qui devient une boîte aux lettres. Pas de date française confirmée.",
+      "noteEn": "$14.99: 20 Collect & Share booster packs in a box that turns into a mailbox.",
+      "source": "https://icv2.com/articles/news/view/63755/the-pokemon-company-already-gearing-up-valentines-day"
     },
     {
       "date": "2027-01-23",
