@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-03",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fun",
+  "format": "post",
+  "title": "TikTok : quel Rayquaza vaut le plus ?",
+  "note": "Vidéo TikTok + Reel. Prix redessinés la veille et le jour même. Les cotes des Rayquaza bougent beaucoup d'un mois à l'autre : vérifie les 3 réponses (27/12 : manche 1 POP 308 € contre GX 126 € ; manche 2 EX Dragon 273 € contre Méga 152 € ; manche 3 Dragons Éxaltés 520 € contre V 316 €).",
+  "prices": true,
+  "caption": "Quel Rayquaza vaut le plus ? 🐉 3 manches, la réponse arrive.\n\nTon score en commentaire 👇 (3/3 = dresseur confirmé)\n\n#pokemontcg #rayquaza #cartespokemon #pokemonfr #quiz",
+  "slides": [
+    { "type": "duel", "label": "QUEL RAYQUAZA ? · 1/3", "a": "pop1-3", "b": "sm7-160" },
+    { "type": "duel", "label": "QUEL RAYQUAZA ? · 2/3", "a": "ex3-97", "b": "me06-141" },
+    { "type": "duel", "label": "QUEL RAYQUAZA ? · 3/3", "a": "bw6-128", "b": "swsh7-194" },
+    { "type": "duelAnswers", "rounds": [["pop1-3", "sm7-160"], ["ex3-97", "me06-141"], ["bw6-128", "swsh7-194"]] }
+  ]
+}
