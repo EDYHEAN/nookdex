@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fun",
+  "format": "post",
+  "title": "Jeu : Dresseur ou Pokémon ?",
+  "note": "Prix redessinés la veille et le jour même : la dernière slide suit les prix du jour. Manche 1 : Aventure de Luth 36 € contre Ho-Oh-ex 25 € ; manche 2 : Crocorible 37 € contre Ludvina 24 € ; manche 3 : Margie 21 € contre Méga-Lucario-ex 11 € (prix du 27/12). Vérifie les réponses.",
+  "prices": true,
+  "caption": "Petit jeu : Dresseur ou Pokémon ? 🃏\n\n3 manches, A ou B : laquelle vaut le plus ? Les cartes de Dresseur en illustration spéciale cachent parfois de grosses surprises.\nLa solution est sur la dernière slide.\n\nDis-nous ton score en commentaire 👇 (3/3 = expert certifié)\nPrix tendance Cardmarket du {day:sv10}, ceux de toutes tes cartes sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #quiz #pokemonfr #devinelaprix",
+  "slides": [
+    { "type": "duel", "label": "DRESSEUR OU POKEMON ? · 1/3", "a": "sv10-236", "b": "sv10-239" },
+    { "type": "duel", "label": "DRESSEUR OU POKEMON ? · 2/3", "a": "sv10.5b-137", "b": "sv10.5w-171" },
+    { "type": "duel", "label": "DRESSEUR OU POKEMON ? · 3/3", "a": "me01-183", "b": "me01-160" },
+    { "type": "duelAnswers", "rounds": [["sv10-236", "sv10-239"], ["sv10.5b-137", "sv10.5w-171"], ["me01-183", "me01-160"]] }
+  ]
+}
