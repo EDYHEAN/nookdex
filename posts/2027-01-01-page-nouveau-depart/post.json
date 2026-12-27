@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-01",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fun",
+  "format": "post",
+  "title": "La page du nouveau départ",
+  "note": "Page de classeur : 9 illustrations de starters de plusieurs régions, sets récents, pour le 1er janvier. Cartes choisies par nom et rareté (illustration rare), pas vues à l'œil.",
+  "prices": false,
+  "caption": "Bonne année ! 🎆 La page de classeur du nouveau départ : un starter par région.\n\nBulbizarre, Salamèche, Carapuce, Tiplouf, Vipélierre, Gruikui, Moustillon, Flamiaou et Poussacha : 9 illustrations pour commencer 2027.\n\nTu repars avec lequel ? 👇\nnookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #bonneannee #starters #pokemonfr",
+  "slides": [
+    { "type": "grid", "label": "LE NOUVEAU DEPART", "cards": ["sv03.5-166", "sv03.5-168", "sv03.5-170", "me02-098", "sv10.5b-087", "sv10.5w-096", "sv10.5w-105", "sv05-167", "me06-105"] },
+    { "type": "end", "title": "Tu repars<br>avec lequel ?", "lead": "Dis-le en commentaire" }
+  ]
+}
