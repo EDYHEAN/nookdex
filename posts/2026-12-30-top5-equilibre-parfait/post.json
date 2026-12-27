@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-30",
+  "time": "18:30",
+  "platforms": ["instagram"],
+  "kind": "fact",
+  "format": "post",
+  "title": "Top 5 Équilibre Parfait",
+  "note": "Liste de top.mjs du 27/12 (set me03). Les rangs 3-4-5 sont serrés (35 €, 33 €, 31 €, deux « à moins de 5 % ») : vérifie l'ordre après le redessin. Dernière slide : prix du jour.",
+  "prices": true,
+  "caption": "Équilibre Parfait (ME03) : les 5 cartes les plus chères 🐱\n\n1. Méga-Zygarde-ex 124 · {price:me03-124}\n2. Miaouss-ex 121 · {price:me03-121}\n3. Méga-Mélodelfe-ex 119 · {price:me03-119}\n4. Méga-Zygarde-ex 120 · {price:me03-120}\n5. Encouragement d'Écho 123 · {price:me03-123}\n\nUne carte de chaque : {total:me03}.\nLaquelle tu veux dans ton classeur pour 2027 ? 👇\n\nPrix tendance Cardmarket du {day:me03}, à suivre chaque jour sur nookdex.com (lien en bio)\n\n#pokemontcg #cartespokemon #equilibreparfait #miaouss #pokemonfr",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5 · ME03", "title": "Équilibre<br>Parfait", "size": 100, "cards": ["me03-121", "me03-124", "me03-119"], "banner": "LES 5 CARTES LES PLUS CHERES" },
+    { "type": "price", "card": "me03-123", "rank": 5 },
+    { "type": "price", "card": "me03-120", "rank": 4 },
+    { "type": "price", "card": "me03-119", "rank": 3 },
+    { "type": "price", "card": "me03-121", "rank": 2 },
+    { "type": "price", "card": "me03-124", "rank": 1 },
+    { "type": "total", "set": "me03", "kicker": "UNE DE CHAQUE" }
+  ]
+}
