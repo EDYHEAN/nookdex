@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "time": "18:30",
+  "platforms": ["tiktok", "reels"],
+  "kind": "fact",
+  "format": "post",
+  "title": "TikTok : les 5 Pikachu les plus chers",
+  "note": "Vidéo TikTok + Reel. Liste de top.mjs du 27/12, prix redessinés la veille et le jour même. Le n°2 (244 €) et le n°3 (222 €) sont proches : vérifie leur ordre. Le twist (Pikachu du Set de Base, 45e, 26 €) est à vérifier sur la dernière slide.",
+  "prices": true,
+  "caption": "Les 5 Pikachu les plus chers ⚡ Et celui du Set de Base est loin du podium.\n\nTu en as un ? 👇\n\n#pokemontcg #pikachu #cartespokemon #pokemonfr #pokemon",
+  "slides": [
+    { "type": "cover", "kicker": "TOP 5", "title": "Pikachu", "size": 100, "cards": ["sv08-238", "me02.5-276", "me02.5-277"], "banner": "LES 5 PLUS CHERS" },
+    { "type": "price", "card": "swsh4-188", "rank": 5, "name": "VOLTAGE ECLATANT · 2020" },
+    { "type": "price", "card": "smp-SM98", "rank": 4, "name": "PROMO SM · 2017" },
+    { "type": "price", "card": "sv08-238", "rank": 3, "name": "ETINCELLES DEFERLANTES · 2024" },
+    { "type": "price", "card": "me02.5-277", "rank": 2, "name": "HEROS TRANSCENDANTS · 2026" },
+    { "type": "price", "card": "me02.5-276", "rank": 1, "name": "HEROS TRANSCENDANTS · 2026" },
+    { "type": "paper", "kicker": "LE TWIST", "title": "Le Pikachu du", "em": "Set de Base", "lead": "Celui de 1999 n'arrive que 45e.", "cards": ["base1-58"] },
+    { "type": "end", "title": "Tu le<br>savais ?", "lead": "La cote de tes cartes, chaque jour" }
+  ]
+}
