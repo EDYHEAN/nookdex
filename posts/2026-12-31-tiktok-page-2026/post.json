@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "time": "18:30",
+  "platforms": ["tiktok"],
+  "tiktok": "photos",
+  "kind": "fun",
+  "format": "post",
+  "title": "TikTok : la page de 2026",
+  "note": "Carrousel photo TikTok (mode photo), réveillon. Un son tendance. 9 illustrations spéciales parues en 2026, les plus chères (données du 27/12). La dernière photo : Pikachu-ex de Héros Transcendants, vérifie son prix du jour.",
+  "prices": true,
+  "caption": "La page de 2026 ✨ Les 9 illustrations spéciales de l'année qui valent le plus.\n\nLaquelle tu prends pour 2027 ? 👇\n\n#pokemontcg #cartespokemon #bonneannee #pokemonfr #2026",
+  "slides": [
+    { "type": "cover", "kicker": "2026", "title": "La page<br>de l'année", "size": 100, "cards": ["me02.5-290", "me02.5-276", "me06-138"], "banner": "TU PRENDS LAQUELLE ?" },
+    { "type": "grid", "label": "LES PLUS BELLES DE 2026", "cards": ["me02.5-284", "me02.5-276", "me02.5-290", "me02.5-277", "me06-138", "me02.5-281", "me05-116", "me02.5-286", "me04-116"] },
+    { "type": "price", "card": "me02.5-276", "name": "ET CELLE-CI VAUT…" },
+    { "type": "end", "title": "Tu prends<br>laquelle ?", "lead": "Fais-en ta wishlist sur NookDex" }
+  ]
+}
