@@ -397,6 +397,10 @@ doesn't show.
   on the French page only a `buy: "now"` box), the pre-orders second; the sticky bar follows it. On the English calendar and /en/amazon-invites a
   page online isn't enough (2026-12-14: the Flowing Fists box listed 8 weeks early, « currently unavailable »): the latest set stays first until the
   coming one's Elite Trainer Box has `buy: "now"` in amazon-products-us.json (`openUs`), set by hand once amazon.com really takes its pre-orders.
+- **A product's page, not a search** (2026-12-28; US report, 30 days to 12-20: the Delta Reign box's page 94 clicks, 11 items, the searches 316 clicks, 7): the
+  calendars' past sets open their box's page (`boxOfSet`), the English calendar shows the latest set's four products under « In short » while the next one isn't
+  open, and nothing says « pre-order » of an amazon.com page that takes none (« Coming soon », `openUs`). `/llms.txt` lists the Amazon and gear pages (ChatGPT
+  sends 9 visitors in 10 of /en/amazon-invites). A new set: look for its bundle's and blister's ASIN too, not only the box's.
 - A box still without its official picture (Poképédia uploads an Elite Trainer Box weeks late, displays never; pokemon.com
   turns scripts away: never get round its bot wall) shows the English set's same box (`twinPic` in lib/amazonShop, TCGplayer's
   picture, the English logo on it: Johan 2026-11-10, « les EN plutôt qu'un placeholder »; the alert mails too), then

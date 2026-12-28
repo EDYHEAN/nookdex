@@ -5,6 +5,7 @@ import {
   byInterest,
   goLabel,
   kindLabel,
+  openUs,
   productArt,
   productHref,
   productPic,
@@ -91,7 +92,7 @@ export function ProductCard({
   const counted = place === "invit" && lang === "fr" && p.buy === "now" ? "invit-achat" : place;
   return (
     <a className={s.pcard} href={productHref(p, place, lang)} target="_blank" rel="sponsored noopener" data-amazon-place={counted}>
-      {soon && <span className={s.ribbon}>{lang === "fr" ? "Précommande" : "Pre-order"}</span>}
+      {soon && <span className={s.ribbon}>{lang === "fr" ? "Précommande" : p.asin && !openUs(p, true) ? "Coming soon" : "Pre-order"}</span>}
       <BuyChip p={p} soon={soon} lang={lang} />
       <span className={s.pic}>
         <ProductArt pic={productPic(p, group)} kind={p.kind} art={productArt(p, group, lang)} alt={`${kindLabel(p.kind, lang)} ${group.name}`} />
