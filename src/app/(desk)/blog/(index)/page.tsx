@@ -5,6 +5,7 @@ import { WidePage } from "@/components/WidePage";
 import { ShopHero } from "@/components/shop/ShopHero";
 import s from "@/components/shop/Shop.module.css";
 import { formatDate, postsIn } from "@/lib/blog";
+import { NO_GOOGLE } from "@/lib/googleIndex";
 import { serverLang } from "@/lib/serverLang";
 import { SITE_NAME } from "@/lib/site";
 import blog from "@/components/Blog.module.css";
@@ -18,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
+    robots: NO_GOOGLE,
     alternates: { canonical: "/blog", types: { "application/rss+xml": en ? "/blog/rss-en.xml" : "/blog/rss.xml" } },
     // its own title and address, with the site's painted desk as the picture
     openGraph: {

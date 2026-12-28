@@ -294,8 +294,8 @@ doesn't show.
   time (next.config traces `content/blog`, `public/sets`, the fonts and the share picture).
   Also: `BlogPosting` + breadcrumb JSON-LD, a share image per post (`/blog/<slug>/og.png`, pixel fonts from
   `src/assets/fonts`), related posts, sitemap entries, RSS (`/blog/rss.xml`, `/blog/rss-en.xml`), `/llms.txt`.
-- Written by a scheduled Claude routine, twice a week, straight to `main`, following `docs/blog.md` (subjects, data,
-  format, tone). Change the editorial line there, not in the routine's prompt.
+- Written by a scheduled Claude routine (it runs twice a week, but writes two posts a month at most since 2026-12-28, tied to a
+  release), straight to `main`, following `docs/blog.md` (subjects, data, format, tone). Change the editorial line there, not in the routine's prompt.
 
 ## Set pages and addresses with a language (SEO)
 
@@ -324,6 +324,14 @@ doesn't show.
   Amazon pages and the calendar the latest set's value (`shop/SetValue`); the blog posts only with our own figures
   (docs/blog.md). Recovery shows at a core update, not in days. The Search Console service account
   (`~/.config/gsc/nookdex-gsc.json`) has full access: it can inspect URLs and add or remove sitemaps through the API.
+- **Google's short list** (2026-12-28, Johan: neither the November nor the December core update brought a page back): Google may
+  only index the home, the calendar, the Amazon pages, the market, the gear, the gifts, the text pages and the sets of the last
+  two years (`lib/googleIndex`, ~45 pages, `/google/sitemap.xml`, submitted in Search Console, not in robots.txt). Card pages, older
+  sets and the blog answer `<meta name="googlebot" content="noindex, follow">`: Googlebot only, Bing and ChatGPT (the visitors) keep
+  them. Why it's the content, not a fault: Googlebot only ever got 200s and redirects, no mail nor manual action, Johan's two other
+  sites on the same host grew over the same weeks. The likely trigger: ~45,000 card pages online at once (2026-10-17) on a three-week-old
+  domain; Googlebot's requests fell from ~1,300 a day to 75 on 10-27/28, the index followed on 11-08. Judge at the core updates
+  (January 2027 is announced), by the short list's rate in Search Console; open more pages only once it's indexed.
 - **Real 404s** (2026-11-28): under a `loading.tsx` a page streams a 200 before its own `notFound()` (a soft 404 for
   Google). The set, card and post pages check their address in a layout above their loading boundary
   (`lib/pageGuards`: a real 404, and a renamed card's old address a 308 to its new one, matched by its number); the index
