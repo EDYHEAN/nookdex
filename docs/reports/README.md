@@ -37,6 +37,8 @@ gains ne sont que dans les tableaux de bord Amazon : si Johan en colle les chiff
 - **Google** : presque tout le site est sorti de l'index le 8 novembre 2026 (seul l'accueil y était au contrôle du 28 décembre,
   5 pages testées), sans action manuelle. Corrigé le 28 novembre ; le retour se jugera après une grosse mise à jour de
   Google (core update). Quelques clics sur « nookdex » en plus ou en moins ne sont pas une nouvelle panne : une ligne suffit,
-  sauf si l'accueil sort de l'index ou si des requêtes hors marque reviennent.
+  sauf si l'accueil sort de l'index ou si des requêtes hors marque reviennent. Depuis le 28 décembre 2026, Google n'a plus droit
+  qu'à ~45 pages (`lib/googleIndex`, `/google/sitemap.xml`) : fiches cartes, vieux sets et blog lui répondent noindex, exprès. Ne pas
+  proposer de les rouvrir ni d'écrire plus d'articles (deux par mois au plus, docs/blog.md).
 
 Avant de reprendre une action du rapport précédent, vérifier dans le code et `git log` qu'elle n'est pas déjà faite.

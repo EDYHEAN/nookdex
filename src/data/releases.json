@@ -1,6 +1,6 @@
 {
   "_": "Upcoming Pokémon TCG releases for the calendar page (lib/releases.ts). Only what an official source confirmed, with that source. Released sets come from the catalogs by themselves: an entry can go once its set is in the catalog. Kept up to date by the blog routine (docs/blog.md).",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "items": [
     {
       "date": "2026-12-04",
@@ -46,9 +46,9 @@
       "date": "2027-01-23",
       "region": "intl",
       "kind": "event",
-      "fr": "Avant-premières Flowing Fists",
+      "fr": "Avant-premières Poings Fluides",
       "en": "Flowing Fists prerelease events",
-      "noteFr": "Tournois d'avant-première chez les détaillants indépendants Play! Pokémon, deux semaines avant la sortie.",
+      "noteFr": "Dans les Play! Pokémon Stores participants, dès le 23 janvier : le Boîtier Stratégies et Combats, un deck de 40 cartes, 4 boosters et une promo brillante parmi quatre (Tortank, Mackogneur, Hexadron ou Persian).",
       "noteEn": "Prerelease tournaments at independent Play! Pokémon retailers, two weeks before the release.",
       "source": "https://www.pokemon.com/us/news/the-pokemon-tcg-mega-evolution-flowing-fists-expansion-arrives-february-6-2027"
     },

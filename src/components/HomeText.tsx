@@ -42,7 +42,8 @@ export async function HomeText({ en }: { en: boolean }) {
               your wanted list.
             </p>
             <nav>
-              <Link prefetch={false} href="/a-propos">About</Link> · <Link prefetch={false} href="/en/sets">Sets: card lists and prices</Link> · <Link prefetch={false} href="/en/release-calendar">Release calendar</Link> · <Link prefetch={false} href="/en/amazon-invites">Pokémon on Amazon</Link> · <Link prefetch={false} href="/blog">Blog</Link> ·{" "}
+              <Link prefetch={false} href="/a-propos">About</Link> · <Link prefetch={false} href="/en/sets">Sets: card lists and prices</Link> · <Link prefetch={false} href="/en/release-calendar">Release calendar</Link> · <Link prefetch={false} href="/en/amazon-invites">Pokémon on Amazon</Link> ·{" "}
+              <Link prefetch={false} href="/en/market">This week&apos;s market</Link> · <Link prefetch={false} href="/en/card-accessories">Binders, sleeves, toploaders</Link> · <Link prefetch={false} href="/blog">Blog</Link> ·{" "}
               <Link prefetch={false} href="/confidentialite">Privacy policy</Link> · <Link prefetch={false} href="/conditions">Terms of use</Link> · <Link prefetch={false} href="/contact">Contact</Link> ·{" "}
               <Link prefetch={false} href="/mentions-legales">Legal notice</Link> ·{" "}
               <Link prefetch={false} href="/" hrefLang="fr">
@@ -68,6 +69,8 @@ export async function HomeText({ en }: { en: boolean }) {
               <Link prefetch={false} href="/a-propos">À propos</Link> · <Link prefetch={false} href="/extensions">Extensions : listes des cartes et prix</Link> ·{" "}
               <Link prefetch={false} href="/calendrier-des-sorties">Calendrier des sorties</Link> ·{" "}
               <Link prefetch={false} href="/invitations-amazon">Invitations Amazon Pokémon</Link> ·{" "}
+              <Link prefetch={false} href="/marche">Le marché de la semaine</Link> ·{" "}
+              <Link prefetch={false} href="/accessoires-pokemon">Classeurs, sleeves, toploaders</Link> ·{" "}
               <Link prefetch={false} href="/blog">Blog</Link> · <Link prefetch={false} href="/confidentialite">Règles de confidentialité</Link> ·{" "}
               <Link prefetch={false} href="/conditions">Conditions d&apos;utilisation</Link> · <Link prefetch={false} href="/contact">Contact</Link> ·{" "}
               <Link prefetch={false} href="/mentions-legales">Mentions légales</Link> ·{" "}

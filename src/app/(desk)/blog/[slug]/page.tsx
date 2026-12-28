@@ -6,6 +6,7 @@ import { WidePage } from "@/components/WidePage";
 import { ShopHero } from "@/components/shop/ShopHero";
 import s from "@/components/shop/Shop.module.css";
 import { allPosts, faqOf, formatDate, postBySlug, relatedPosts, renderPost, translationOf } from "@/lib/blog";
+import { NO_GOOGLE } from "@/lib/googleIndex";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import blog from "@/components/Blog.module.css";
 
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: `${post.title} · ${SITE_NAME}`,
     description: post.description,
     keywords: post.tags,
+    robots: NO_GOOGLE,
     alternates: {
       canonical: `/blog/${post.slug}`,
       languages: other ? { [post.lang]: `/blog/${post.slug}`, [other.lang]: `/blog/${other.slug}` } : undefined,

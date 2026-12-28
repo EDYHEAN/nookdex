@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "/extensions/**": ["./content/blog/**/*"],
     "/en/sets/**": ["./content/blog/**/*"],
     "/sitemap.xml": ["./content/blog/**/*"],
+    "/google/sitemap.xml": ["./content/blog/**/*"],
     // the release calendar links each release to the blog post about it (lib/releases)
     "/calendrier-des-sorties": ["./content/blog/**/*"],
     "/en/release-calendar": ["./content/blog/**/*"],

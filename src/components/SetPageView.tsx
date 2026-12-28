@@ -6,6 +6,7 @@ import { amazonOn, amazonSearch, inShops } from "@/lib/amazon";
 import { boosterPics, byInterest, goLabel, kindLabel, productArt, productHref, productPic, setBoxPic, shopFor, shopPath, stickyLabel } from "@/lib/amazonShop";
 import { kindArt } from "@/lib/kindArt";
 import { currencyOf, keyOf } from "@/lib/cardLang";
+import { NO_GOOGLE, setForGoogle } from "@/lib/googleIndex";
 import { type PageLang, SET_PAGES_ROOT, setPageEntries } from "@/lib/setPath";
 import { type SetMove, cardSlug, setMoves, topCards } from "@/lib/cardPages";
 import { cardCount, money, setFaq, setPage, trendOf } from "@/lib/setPages";
@@ -42,6 +43,7 @@ export async function setPageMetadata(lang: PageLang, slug: string): Promise<Met
     title,
     description,
     alternates: { canonical: p.path, languages },
+    robots: setForGoogle(p.set) ? undefined : NO_GOOGLE,
     openGraph: {
       type: "website",
       url: p.path,

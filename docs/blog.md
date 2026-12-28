@@ -1,24 +1,26 @@
 # The blog: how a post is written (guide for the scheduled routine)
 
-The NookDex blog (`/blog`, opened from the cork board above the desk) gets up to two posts a week, written by a scheduled
-Claude routine that follows this file. Its job is SEO and GEO: pages that Google and AI assistants can quote, about
+The NookDex blog (`/blog`, opened from the cork board above the desk) gets up to two posts a month, written by a scheduled
+Claude routine that follows this file. Its job is SEO and GEO: pages that Bing and AI assistants can quote, about
 the Pokémon TCG, that lead collectors to the desk. Read the repo's CLAUDE.md first (site, languages, prices).
 
-## Fewer posts, each one ours (2026-11-28)
+## Two posts a month at most, tied to a release (2026-12-28)
 
-From 2026-11-08 Google dropped every page of the site but the home from its index ("crawled, not indexed": read as
-templated, affiliate-heavy pages). A post that any site could write (a generic guide, sleeves, conditions) adds to that.
-So, on every run:
+From 2026-11-08 Google dropped every page of the site but the home from its index (read as scaled content), and neither
+the November nor the December core update brought anything back. Posts written on a schedule add to that, and nobody reads
+most of them: the blog is out of Google for now (`lib/googleIndex`), it's written for ChatGPT, Bing and the players. So:
 
-- **Publish only when the post holds something only NookDex has**: our daily prices and their history
-  (`public/history`: what rose, what fell, a set's value since its release), a set's first prices, the calendar's
-  confirmed dates. A guide without our own figures is not a subject any more.
-- **No subject that clears this bar: no post.** Still do step 5 (the calendar) and the products, commit them as
-  `Veille sorties: …`, and stop. One good post a week beats two thin ones.
+- **A post only for one of the three release subjects below** (the month's releases, a set preview, a set's first
+  prices), **two a month at most**: count this month's posts in `content/blog/fr` first. A set's first prices win over
+  the month's releases when both are due.
+- **On every other run: no post.** Still do step 5 (the calendar) and the products, commit them as
+  `Veille sorties: …` when something changed, and stop.
+- Every post holds something only NookDex has: our daily prices and their history (`public/history`), a set's first
+  prices, the calendar's confirmed dates.
 - At most one `::amazon[…]` block per post, in its « Où acheter » section near the end (see Amazon below), never in its
   first half.
 
-## One run = one article, in French and English
+## A run with a subject = one article, in French and English
 
 1. `git pull` on `main`.
 2. Update the release calendar first (step 5), then pick a subject (see below) that no post in `content/blog/` already covers: read the titles first. Never repeat a
@@ -52,22 +54,7 @@ one that applies is today's subject:
 When a post is about a calendar entry, add `"post": { "fr": "<slug-fr>", "en": "<slug-en>" }` to that entry: the
 calendar links to it.
 
-Otherwise, up next, in this order (take the first one no post covers yet, then go back to the rotation):
-
-1. **The 30th Anniversary set** ("30ᵉ Anniversaire" / "30th Celebration", out September 16, 2026, set id `30th`): what's
-   in it, its rarities, the chase cards and their prices. Its 30 classic reprints are not in TCGdex's data yet (shown as
-   card backs on the site): talk about them from your sources, but don't `::card` them.
-2. **The newest Mega Evolution set** (`me` series in `src/data/catalog.json`, the latest release date): guide and prices.
-
-Then rotate, about one of each kind per month:
-
-- **A set**: a recent or upcoming set explained (release date, size, rarities, notable cards, is it worth opening),
-  or the prices of a set (most valuable cards, what rises and falls, the cost of a complete set). Prefer recent sets
-  (`me`, `sv`) and the big ones collectors chase. For a new set, only facts confirmed by the official Pokémon site or
-  several reliable sources (Pokécardex, PokeBeach, Bulbapedia, pokemon.com); say when something is a rumor.
-- **Collector guides**: rarities and their symbols, how to spot a reverse, card conditions (Cardmarket's grades),
-  storing and protecting cards, building a master set, buying safely on Cardmarket, French vs English vs Japanese prints.
-- **A Pokémon through the TCG**: its most sought-after cards across sets, with their prices.
+None of the three: no post. (The old rotation, guides, a Pokémon's cards, price updates of older sets, stopped on 2026-12-28.)
 
 ## Data in the repo (updated every day by the prices Action)
 
