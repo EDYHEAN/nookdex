@@ -89,12 +89,13 @@ export const kindLabel = (kind: ShopKind, lang: Lang = "fr") => (lang === "fr" ?
 
 /**
  * its button: before the release its page takes pre-orders, and before it's listed a search, which only shows pre-orders
- * (Johan, 2026-10-31: a search isn't a pre-order). Then what it promises: the price of a box sold at once (no price of
+ * (Johan, 2026-10-31: a search isn't a pre-order); on amazon.com a page online whose pre-orders aren't open promises
+ * nothing (openUs, 2026-12-28: « Pre-order » led to « currently unavailable »). Then what it promises: the price of a box sold at once (no price of
  * ours: Amazon's page says it), or the invitation. On amazon.com not every listing is by invitation: no promise there.
  */
 export const goLabel = (p: ShopProduct, soon: boolean, lang: Lang = "fr") =>
   lang === "en"
-    ? soon ? (p.asin ? "Pre-order" : "See pre-orders") : "See on Amazon"
+    ? soon ? (!p.asin ? "See pre-orders" : openUs(p, true) ? "Pre-order" : "See on Amazon") : "See on Amazon"
     : soon
       ? p.asin ? "Précommander" : "Voir les précommandes"
       : p.asin && p.buy === "now"
@@ -194,5 +195,13 @@ export const byInterest = (ps: ShopProduct[]) => [...ps].sort((a, b) => ORDER.in
  * Reign's, half of the US sales (Johan, 2026-12-14).
  */
 export const openUs = (p: ShopProduct | undefined, soon: boolean) => !!p?.asin && (!soon || p.buy === "now");
+/**
+ * A set out, in one link: the page of its most looked-for box, else null (a search then). Amazon US report, 30 days to
+ * 2026-12-20: 94 clicks on the Delta Reign box's page made 11 items, 316 clicks on searches 7.
+ */
+export const boxOfSet = (setId: string | null | undefined, lang: Lang) => {
+  const g = setId ? shopFor(setId, lang) : undefined;
+  return g ? (byInterest(g.products).find((p) => p.asin) ?? null) : null;
+};
 /** the first of a set's products sold at once (amazon.fr), the most looked-for first */
 export const firstNow = (ps: ShopProduct[]) => byInterest(ps).find((p) => p.buy === "now" && p.asin);

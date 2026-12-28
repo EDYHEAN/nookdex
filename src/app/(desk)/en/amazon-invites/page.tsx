@@ -103,7 +103,8 @@ export default function AmazonInvites() {
             </AmazonButton>
             {next ? (
               <AmazonButton href={productHref(byInterest(next.products)[0], "invit", "en")} place="invit" alt>
-                {next.name} pre-orders
+                {/* its page may be online with nothing to order yet: no « pre-orders » then (openUs) */}
+                {next.name} {byInterest(next.products)[0].asin ? "on Amazon" : "pre-orders"}
               </AmazonButton>
             ) : (
               page && (

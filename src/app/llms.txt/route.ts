@@ -36,6 +36,8 @@ English ones), wishlist, duplicates and online save.
 - [Pokémon TCG sets](${SITE_URL}/en/sets): every set's card list, rarities and TCGplayer prices (English cards), updated daily
 - [Extensions](${SITE_URL}/extensions): the same for French cards, with Cardmarket prices
 - [Release calendar](${SITE_URL}/en/release-calendar): upcoming Pokémon TCG sets, products and prereleases, officially announced, with sources ([in French](${SITE_URL}/calendrier-des-sorties))
+- [Pokémon TCG on Amazon](${SITE_URL}/en/amazon-invites): Elite Trainer Boxes, booster boxes and bundles set by set, linked to their amazon.com pages, and how Amazon's invitations work ([in French, amazon.fr](${SITE_URL}/invitations-amazon))
+- [Card accessories](${SITE_URL}/en/card-accessories): binders, sleeves and toploaders, and how many binder pages each set needs ([in French](${SITE_URL}/accessoires-pokemon))
 - [Market](${SITE_URL}/en/market): the Pokémon cards whose price rose and fell the most in 7 days, updated daily ([French cards, Cardmarket](${SITE_URL}/marche))
 - [Blog](${SITE_URL}/blog): Pokémon TCG news, set guides and card prices
 - [Contact](${SITE_URL}/contact)

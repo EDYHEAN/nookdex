@@ -5,6 +5,7 @@ import { amazonOn, amazonSearch, inShops } from "@/lib/amazon";
 import {
   GIFTS_PATH,
   boosterPics,
+  boxOfSet,
   byInterest,
   firstNow,
   giftSeason,
@@ -245,7 +246,7 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
             )}
             {heroHref && (
               <AmazonButton id={nowHref ? undefined : "hero-cta"} href={heroHref} place="calendrier" size={nowHref ? undefined : "lg"} alt={!!nowHref} nudge={!nowHref}>
-                {nowHref ? t(`Précommandes ${heroName}`, `${heroName} pre-orders`) : heroLabel}
+                {nowHref ? t(`Précommandes ${heroName}`, top?.asin ? `${heroName} on Amazon` : `${heroName} pre-orders`) : heroLabel}
               </AmazonButton>
             )}
             {heroPost && (
@@ -271,8 +272,8 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
   );
 
   /** a set out this past year, on its own shelf (logo, date, page, Amazon); the rest (events, Japan) as a list */
-  const shelf = past.filter((r) => r.region === "intl" && r.kind === "set" && r.href);
-  const others = past.filter((r) => !shelf.includes(r));
+  const shelf = past.filter((r) => r.region === "intl" && r.kind === "set" && r.href).map((r) => ({ ...r, box: boxOfSet(r.setId, lang) }));
+  const others = past.filter((r) => !shelf.some((x) => x.href === r.href));
 
   return (
     <WidePage
@@ -343,6 +344,18 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
           {upcoming[0] && t(` En attendant : ${upcoming[0].name}, le ${formatDate(upcoming[0].date, "fr")}.`, ` Meanwhile: ${upcoming[0].name}, on ${formatDate(upcoming[0].date, "en")}.`)}
           <small>{t(`Mis à jour le ${formatDate(updated, "fr")}.`, `Updated ${formatDate(updated, "en")}.`)}</small>
         </p>
+      )}
+
+      {/* the next set isn't open yet: the latest one's products, each its own page (2026-12-28: this page's links were mostly
+          searches, 6 times fewer clicks a visitor than /en/amazon-invites). English only: amazon.fr sells them by invitation */}
+      {!fr && nowGroup && nowBox && (
+        <section>
+          <h2 className={s.month}>{shortSetName(nowGroup.name)} on Amazon</h2>
+          <ProductRail group={nowGroup} place="calendrier" max={4} lang={lang} />
+          <p className={s.links}>
+            <Link prefetch={false} href={shopPath(lang)}>Every set on Amazon →</Link>
+          </p>
+        </section>
       )}
 
       {/* the alert before the list: a visitor who came for a date leaves with it (Johan, 2026-11-10) */}
@@ -474,8 +487,13 @@ export function ReleaseCalendar({ lang }: { lang: PageLang }) {
                   )}
                 </small>
                 {amazonOn(lang) && inShops(r.date) && (
-                  <AmazonButton href={amazonSearch(fr ? `Pokémon ${r.name}` : `Pokemon TCG ${r.name}`, "calendrier", lang)} place="calendrier" size="sm" alt>
-                    {t("Sur Amazon", "On Amazon")}
+                  <AmazonButton
+                    href={r.box ? productHref(r.box, "calendrier", lang) : amazonSearch(fr ? `Pokémon ${r.name}` : `Pokemon TCG ${r.name}`, "calendrier", lang)}
+                    place="calendrier"
+                    size="sm"
+                    alt
+                  >
+                    {r.box?.kind === "etb" ? t("Le coffret", "The box") : t("Sur Amazon", "On Amazon")}
                   </AmazonButton>
                 )}
               </li>

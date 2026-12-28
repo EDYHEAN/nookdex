@@ -31,6 +31,8 @@ gains ne sont que dans les tableaux de bord Amazon : si Johan en colle les chiff
 
 ## Déjà fait ou déjà vérifié : ne pas le reproposer en action
 
+- 2026-12-28 : calendrier anglais, liens vers les fiches produit plutôt que des recherches, rayon de la dernière extension, 10 ASIN US ajoutés, pages Amazon dans llms.txt. À juger sur les clics par arrivée (0,46 avant, places `calendrier-us`) et les ventes de `nookdex-cal-20` ; ne pas y retoucher avant deux semaines de chiffres.
+
 - **Calendrier → bureau** (depuis le 7 décembre 2026) : le lien « <dernier set> ouvert ? Coche tes cartes » vers
   `/?classeur=` est en haut du calendrier (FR et EN), sous la date, en plus du bloc vert plus bas. Toujours 0 profil ou
   presque : ces visiteurs viennent lire une date. Donner le chiffre, sans demander un bloc de plus.
