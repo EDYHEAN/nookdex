@@ -10,7 +10,7 @@ import { copiesTotals, formatMoney, setStats } from "@/lib/price";
 import { SCENE, quadMatrix, sceneImg } from "@/lib/scene";
 import { NAME_PARTS, NICKNAME_MAX, OS_NAME } from "@/lib/site";
 import { radioBed, setAmbientMood, sfx, startAmbient, stopAmbient } from "@/lib/sound";
-import { treeOf, useAdvent, useAdventDev } from "@/lib/advent";
+import { treeOf, useAdvent, useAdventDev, useAdventToday } from "@/lib/advent";
 import { PLAQUE, SLEIGH, SUPPORT_BUNDLE, TREE, useLook, usePatron, useSkins, type LavaTheme } from "@/lib/shop";
 import { useAskUp, useWantAsk } from "@/lib/calm";
 import { useTradeShelf } from "@/lib/share";
@@ -281,6 +281,7 @@ function PaintedRoomView({
   // the Advent tree as the opened boxes made it (lib/advent)
   const advent = useAdvent();
   const tree = useMemo(() => treeOf(advent), [advent]);
+  const adventDay = useAdventToday();
   // snow outside instead of the rain: the winter sky, or the calendar's 14th box (with « Noël 2026 » on) from December
   // to February, or any day the calendar is played in dev (?adventDay)
   const devDay = useAdventDev((s) => s.day);
@@ -662,7 +663,8 @@ function PaintedRoomView({
                 ))}
             </span>
           )}
-          {TREE && tree.tree && skin?.season && (
+          {/* it opens the calendar while there are doors to open (December 1-24), then it only decorates */}
+          {TREE && adventDay !== null && tree.tree && skin?.season && (
             <button
               className={styles.hotspot}
               style={place({ x: TREE.base.x + TREE.base.w * 0.1, y: TREE.base.y, w: TREE.base.w * 0.8, h: TREE.base.h })}
