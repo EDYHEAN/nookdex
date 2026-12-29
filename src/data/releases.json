@@ -1,6 +1,6 @@
 {
   "_": "Upcoming Pokémon TCG releases for the calendar page (lib/releases.ts). Only what an official source confirmed, with that source. Released sets come from the catalogs by themselves: an entry can go once its set is in the catalog. Kept up to date by the blog routine (docs/blog.md).",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
     {
       "date": "2026-12-04",
@@ -84,6 +84,36 @@
       "noteFr": "Annoncée aux États-Unis à 49,99 $ : une promo Méga-Rayquaza-ex, trois autres promos, 8 boosters, des protège-cartes et une boîte à deck Dragon Shield. Pas de date française confirmée.",
       "noteEn": "$49.99: a foil Mega Rayquaza ex promo, three more foil promos, eight booster packs, a Dragon Shield deck box and sleeves.",
       "source": "https://icv2.com/articles/news/view/63760/new-pokemon-tcg-premium-tournament-collection-inbound"
+    },
+    {
+      "date": "2027-03-06",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Collection Premium Méga-Lucario Z (version américaine)",
+      "en": "Mega Lucario Z Premium Collection",
+      "noteFr": "Annoncée aux États-Unis pour le 6 mars 2027. Pas de date française confirmée.",
+      "noteEn": "Announced for the U.S. hobby channel on March 6, 2027.",
+      "source": "https://icv2.com/articles/news/view/64116/pokemon-tcg-2027-product-release-calendar"
+    },
+    {
+      "date": "2027-03-06",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Stacking Tins (version américaine)",
+      "en": "Stacking Tins",
+      "noteFr": "Annoncés aux États-Unis pour le 6 mars 2027. Pas de date française confirmée.",
+      "noteEn": "Announced for the U.S. hobby channel on March 6, 2027.",
+      "source": "https://icv2.com/articles/news/view/64116/pokemon-tcg-2027-product-release-calendar"
+    },
+    {
+      "date": "2027-03-06",
+      "region": "intl",
+      "kind": "product",
+      "fr": "Mini Tins Eaux Merveilleuses (version américaine)",
+      "en": "Wonderful Waters Mini Tins",
+      "noteFr": "Cinq designs (Stari, Flagadoss, Minidraco, Grenousse, Givrali), chacun avec 2 boosters et une planche de stickers. Annoncés aux États-Unis : pas de date française confirmée.",
+      "noteEn": "Five designs (Staryu, Slowbro, Dragonair, Froakie, Amaura), each with 2 booster packs and a sticker sheet.",
+      "source": "https://icv2.com/articles/news/view/64168/pokemon-mini-tins-coming-march"
     }
   ]
 }
