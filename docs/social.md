@@ -39,16 +39,25 @@ and a comment showed it. Since then:
 ## The music of the videos
 
 - Each video (TikTok, and the same one as Instagram's Reel) carries **its own tune**, written for it by
-  `scripts/social/music.mjs`: no API lets anyone name a track on TikTok. 12 styles (lofi, jazz hop, Game Boy, bossa, city pop,
-  house, music-box waltz, synthwave, tropical, ska, soft trap, funk), composed on the scenes (the cuts fall on a beat, a scene
-  may last up to 0.7 s more or less; hits on the prices, a tick under the countdowns), sampled instruments
-  (`assets/GeneralUser-GS.sf2`, by S. Christian Collins, free for any music), -14 LUFS, NookDex's four notes at the end.
-- `renders/music.json` keeps each post's tune: a new one stays away from the last ones (style, key, chords, lead, melody), a
-  video drawn again with new prices keeps its own. Nothing to do in a post. To ask for something: `"music": { "style": "bossa" }`,
-  `"music": { "take": 2 }` (another tune), `"music": false`.
-- A TikTok photo carousel can't have any: it goes out silent. **Prefer the video** (leave `"tiktok": "photos"` out).
-- A trending song on a Reel: Johan adds it in Buffer (« Add music », needs Instagram connected to Buffer **through Facebook**);
-  our tune is then muted at the next run.
+  `scripts/social/music.mjs`: no API lets anyone name a track on TikTok. Two families (Johan, 2027-01-01, after a first version
+  he found « de la merde »: fast, busy, its melodies drawn at random): **lofi** (Rhodes, piano, guitar; 68-88 bpm, a worn tape)
+  and **Sinnoh** (the road, the village, the town at night, the snow, the lake; the spirit of Diamond and Pearl, never their themes).
+- The melodies are **written by hand**: 18 themes of three phrases in `scripts/social/music/themes.mjs`. A post gets one in another
+  key, tempo and set of instruments; a theme comes back after 14 videos at the earliest (about five weeks), dressed otherwise. They are ours: never
+  quote a known song or a game's theme (the sound would be cut).
+- The cuts fall on a beat (a scene waits for it, 0.95 s at most), the tune comes home on the closing scene with NookDex's four
+  notes, a cut or a price landing is a soft chime in the chord, the drums stop during a 3-2-1. No whoosh, no hit, no tick.
+- **Nobody listens before it's out: `music/judge.mjs` does.** Its rules: 64-122 bpm, 3 notes of the tune a second at most, no held
+  note that grates on its chord, no scene that waits too long, -14 LUFS, nothing harsh, boomy, dull or hissy, no hole, no
+  burst, the tune always over the rest. A tune that breaks one is drawn again, up to 8 times; the render's log says why.
+- `renders/music.json` keeps each post's tune (a video drawn again with new prices keeps its own). Nothing to do in a post. To
+  ask for something: `"music": { "style": "lofi" }` (or `"sinnoh"`, or one of `styles.mjs`), `{ "theme": "neige" }`, `{ "take": 2 }`
+  (another one), `"music": false`. A new theme: write it in `themes.mjs`, then `node scripts/social/music.mjs --check`.
+- Sampled instruments: `assets/GeneralUser-GS.sf2`, by S. Christian Collins, free for any music.
+- **Photo carousels are silent**, on both networks: Instagram's and TikTok's APIs take a song on a Reel only. On TikTok, **prefer the
+  video** (leave `"tiktok": "photos"` out).
+- A trending song on a Reel: never by itself, Johan adds it in Buffer (« Add music », Instagram is connected **through Facebook**
+  since 2027-01-01); our tune is then muted at the next run.
 
 ## Where things are
 
