@@ -120,12 +120,11 @@ l'inspiration"). People scroll past anything that looks like an ad: NookDex only
   by hand.
 - **Game**: "quel X vaut le plus ?" (`duel` ×3 + `duelAnswers`, around one Pokémon or one theme), zoom / find (the
   spots below). Ask for the answer in the comments.
-- **Inspiration**: a themed page (a family, a colour, an illustrator, a season), the most beautiful cards, as a photo
-  carousel (`"tiktok": "photos"`) ending on one card's price ("et celle-ci vaut…") or a question ("tu prends
+- **Inspiration**: a themed page (a family, a colour, an illustrator, a season), the most beautiful cards, as a video ending on one card's price ("et celle-ci vaut…") or a question ("tu prends
   laquelle ?").
 
 Each TikTok post is either a **video** (the default) or a **photo carousel** (`"tiktok": "photos"`: each scene
-caught at its last frame, 1080×1920, `photo-01.jpg`…; TikTok pushes photo carousels, use it once or twice a week).
+caught at its last frame, 1080×1920, `photo-01.jpg`…). **Write videos**: a photo carousel goes out silent and gives no Reel.
 A TikTok-only post has no Instagram pictures: only its scenes are drawn. Write `slides` in the order they play.
 
 - Hook in the first second: the cover shows the cards and a short title (Press Start 2P: ~9 letters a line at size 90).
