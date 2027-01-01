@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { APP, AVATAR, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, localize, market, megaSize, money, pctOf, plain, setAssets, setOf, txt, url } from "./lib.mjs";
+import { APP, AVATAR, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, doubtOf, esc, historyOf, localize, market, megaSize, money, pctOf, plain, pricedCards, setAssets, setOf, txt, url } from "./lib.mjs";
 import { prefetchScenes, renderMotion, renderStills } from "./motion.mjs";
 import { musicBook } from "./music.mjs";
 
@@ -540,6 +540,8 @@ for (const id of ids.sort()) {
     caption: kept?.caption ?? fill(post.caption) ?? "",
     captionTiktok: kept ? kept.captionTiktok : fill(post.captionTiktok),
     prices: !!post.prices,
+    // a price that looks wrong: the publisher holds the post back ("checked": true in its post.json once someone looked)
+    doubts: post.date >= today && !post.checked ? pricedCards(post).flatMap((k) => (doubtOf(k) ? [`${k} ${card(k.split("@")[0]).name} : ${doubtOf(k)}`] : [])) : [],
     // a post made by hand may hold videos among its slides (an Instagram carousel takes both)
     slides: rendered.filter((f) => /^slide-\d+\.(jpg|png|mp4)$/.test(f)).map((f) => `${id}/${f}`),
     photos: rendered.filter((f) => /^photo-\d+\.jpg$/.test(f)).map((f) => `${id}/${f}`),

@@ -19,6 +19,7 @@
 // Prices then come from Cardmarket's own price guide (applyGuide), once shared products are sorted out (fixSharedProducts).
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { cmName, needAttacks, rightProducts } from "./cm-products.mjs";
 
 const API = "https://api.tcgdex.net/v2";
 // French (default), English (same card ids) or Japanese (its own sets and ids): files side by side.
@@ -959,7 +960,6 @@ for (const c of todo) {
 const CM_HEADERS = { "User-Agent": "NookDex/1.0 (+https://nookdex.com)" };
 const PRODUCTS = "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_6.json";
 // "Mewtwo-EX [Psychic Shield | Psychic Burn]", "Mewtwo EX" -> "mewtwoex"
-const cmName = (s) => String(s ?? "").replace(/\s*[[(].*$/, "").normalize("NFD").replace(/[^a-z0-9]/gi, "").toLowerCase();
 const byNumber = (a, b) => a.num.localeCompare(b.num, "en", { numeric: true });
 
 /*
@@ -1026,6 +1026,50 @@ function productsFromExpansions(sets, products) {
   if (n) console.log(`Cardmarket products: ${n} cards found in their set's expansion`);
 }
 
+/** The cards' attacks (English), asked once to TCGdex and kept: what tells prints of one name apart (cm-products.mjs). */
+const ATTACKS_FILE = "src/data/card-attacks.json";
+async function attacksOf(ids) {
+  const known = existsSync(ATTACKS_FILE) ? JSON.parse(await readFile(ATTACKS_FILE, "utf8")) : {};
+  const todo = [...new Set(ids)].filter((id) => !known[id]);
+  let asked = 0;
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (let id = todo.pop(); id; id = todo.pop()) {
+        try {
+          const res = await fetch(`${API}/en/cards/${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(15000) });
+          // not there (yet), or out of reach: asked again the next day
+          if (!res.ok) continue;
+          known[id] = ((await res.json()).attacks ?? []).map((a) => a.name).filter(Boolean);
+          asked++;
+        } catch {
+          // same
+        }
+      }
+    }),
+  );
+  if (asked) await writeFile(ATTACKS_FILE, JSON.stringify(Object.fromEntries(Object.entries(known).sort(([a], [b]) => (a < b ? -1 : 1)))) + "\n");
+  return known;
+}
+
+/** French cards put right by cm-products.mjs, with the product they got: one put right today loses its price curve, which
+ * was another card's (a drop from 480 € to 10 € that never happened) */
+const PRODUCTS_FILE = "src/data/card-products.json";
+async function forgetCurves(right) {
+  const before = existsSync(PRODUCTS_FILE) ? JSON.parse(await readFile(PRODUCTS_FILE, "utf8")) : {};
+  const news = Object.keys(right).filter((id) => before[id] !== right[id]);
+  if (!news.length) return;
+  for (const c of catalog) {
+    const file = `public/history/fr/${c.id}.json`;
+    if (!existsSync(file)) continue;
+    const h = JSON.parse(await readFile(file, "utf8"));
+    const rows = news.filter((id) => h.cards[id]);
+    if (!rows.length) continue;
+    for (const id of rows) h.cards[id] = h.cards[id].map(() => null);
+    await writeFile(file, JSON.stringify(h));
+  }
+  await writeFile(PRODUCTS_FILE, JSON.stringify(Object.fromEntries(Object.entries({ ...before, ...right }).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");
+}
+
 /** A card's price once its Cardmarket product changed: what came from the old one goes, applyGuide fills the new one's. */
 function withProduct(price, id) {
   const { cmId: _, cm: __, ...rest } = price;
@@ -1050,10 +1094,10 @@ async function fixSharedProducts() {
     const data = JSON.parse(await readFile(file, "utf8"));
     // French cards go by their English name (same ids in public/sets/en, written by yesterday's English run)
     const enFile = `public/sets/en/${c.id}.json`;
-    const en = FR && existsSync(enFile) ? new Map(JSON.parse(await readFile(enFile, "utf8")).cards.map((x) => [x.id, x.name])) : null;
-    const raw = new Map(data.cards.map((x) => [x, EN ? x.name : en?.get(x.id)]));
+    const en = FR && existsSync(enFile) ? new Map(JSON.parse(await readFile(enFile, "utf8")).cards.map((x) => [x.id, x])) : null;
+    const raw = new Map(data.cards.map((x) => [x, EN ? x.name : en?.get(x.id)?.name]));
     const names = new Map(data.cards.map((x) => [x, cmName(raw.get(x))]));
-    sets.push({ file, data, raw, names, changed: false });
+    sets.push({ file, data, raw, names, en, changed: false });
   }
   productsFromExpansions(sets, products);
   const live = (s) => s.data.cards.filter((x) => x.price?.cmId && !x.unavailable);
@@ -1128,17 +1172,48 @@ async function fixSharedProducts() {
   }
   if (swapped) console.log(`Cardmarket products: ${swapped} crossed pairs swapped`);
 
+  // each card against its attacks and its English price (cm-products.mjs; Japanese cards have neither)
+  if (!JA) {
+    const groups = new Map();
+    const usdRate = (RATE ?? JSON.parse(await readFile(RATE_FILE, "utf8"))).rate;
+    for (const s of sets) {
+      const home = [...s.exps][0];
+      for (const x of s.data.cards) {
+        if (x.unavailable || !s.names.get(x)) continue;
+        const held = byId.get(next.has(x) ? next.get(x) : x.price?.cmId) ?? null;
+        const key = `${held?.idExpansion ?? home}|${s.names.get(x)}`;
+        if (!byName.has(key)) continue;
+        // TCGplayer's price, not one converted from Cardmarket's
+        const sold = (EN ? x : s.en?.get(x.id))?.price;
+        const eur = sold?.tp && !sold.cm && sold.trend ? sold.trend / usdRate : null;
+        if (!groups.has(key)) groups.set(key, { products: byName.get(key).map((id) => byId.get(id)), cards: [] });
+        groups.get(key).cards.push({ id: x.id, card: x, held, eur });
+      }
+    }
+    const all = [...groups.values()];
+    const changes = rightProducts(all, await attacksOf(needAttacks(all)), (p) => trendOf.get(p.idProduct));
+    const right = {};
+    for (const [c, p] of changes) {
+      next.set(c.card, p?.idProduct ?? null);
+      right[c.id] = p?.idProduct ?? null;
+      console.log(`  ${c.id} ${c.card.name}: ${c.held?.idProduct ?? "none"} -> ${p?.idProduct ?? "none"}`);
+    }
+    console.log(`Cardmarket products: ${changes.size} cards put right by their attacks or their English price`);
+    if (FR) await forgetCurves(right);
+  }
+
   // a product still held twice goes to neither
-  const productOf = (card) => (next.has(card) ? next.get(card) : card.price.cmId);
+  const productOf = (card) => (next.has(card) ? next.get(card) : card.price?.cmId) ?? null;
+  const priced = (s) => s.data.cards.filter((x) => !x.unavailable && (x.price?.cmId || next.get(x)));
   const count = new Map();
-  for (const s of sets) for (const card of live(s)) if (productOf(card)) count.set(productOf(card), (count.get(productOf(card)) ?? 0) + 1);
+  for (const s of sets) for (const card of priced(s)) if (productOf(card)) count.set(productOf(card), (count.get(productOf(card)) ?? 0) + 1);
   let moved = 0;
   let cleared = 0;
   for (const s of sets) {
-    for (const card of live(s)) {
+    for (const card of priced(s)) {
       const id = count.get(productOf(card)) > 1 ? null : productOf(card);
-      if (id === card.price.cmId) continue;
-      card.price = withProduct(card.price, id);
+      if (id === (card.price?.cmId ?? null)) continue;
+      card.price = withProduct(card.price ?? {}, id);
       s.changed = true;
       if (id) moved++;
       else cleared++;

@@ -121,6 +121,9 @@ const M_CREATE = `mutation($input: CreatePostInput!) {
 const M_EDIT = `mutation($input: EditPostInput!) {
   editPost(input: $input) { __typename ... on PostActionSuccess { post { id status text } } ... on MutationError { message } }
 }`;
+const M_DELETE = `mutation($input: DeletePostInput!) {
+  deletePost(input: $input) { __typename ... on MutationError { message } }
+}`;
 /** the post a mutation answers with, or its refusal */
 function made(answer) {
   if (answer.post) return answer.post;
@@ -260,6 +263,15 @@ async function refresh(post, platform, row, name) {
   if (row.status !== "scheduled" || new Date(row.due_at) - now < 10 * 6e4) return;
   const { post: held } = await buffer(Q_POST, { id: row.buffer_id });
   if (held.status !== "scheduled") return;
+  if (post.doubts?.length) {
+    // taken back from Buffer, and given again the day its prices are sound
+    problem(`${name}: taken back, price to check: ${post.doubts.join(" ; ")}`);
+    if (DRY) return;
+    const { deletePost } = await buffer(M_DELETE, { input: { id: row.buffer_id } });
+    if (deletePost.message) throw new Error(`still at Buffer, delete it there: ${deletePost.message}`);
+    await db(rowOf(row.post_id, row.platform), { method: "DELETE" });
+    return;
+  }
   const c = contentOf(post, platform);
   const edit = {};
   const was = row.content;
@@ -296,6 +308,7 @@ for (const { post, platform } of due) {
       await refresh(post, platform, row, name);
       continue;
     }
+    if (post.doubts?.length) throw new Error(`held back, price to check: ${post.doubts.join(" ; ")}`);
     const source = join(SOCIAL, "posts", post.id, "post.json");
     const { auto, note } = existsSync(source) ? JSON.parse(readFileSync(source, "utf8")) : {};
     const byHand = auto === false;
