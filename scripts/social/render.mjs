@@ -5,13 +5,14 @@
 //
 // Without ids: every post whose post.json changed since its last render (renders/<id>/hash.txt). --prices also renders
 // again the posts that show prices and come out today or tomorrow (the day's prices). Writes renders/index.json, read
-// by nookdex.com/studio. Needs Playwright's Chromium (CHROME_PATH to use another) and ffmpeg for the TikTok videos.
+// by scripts/social/publish.mjs. Needs Playwright's Chromium (CHROME_PATH to use another) and ffmpeg for the TikTok videos.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { APP, AVATAR, FONT_FACES, GRAIN, asset, card, curveSvg, dayOf, dayShort, esc, historyOf, localize, market, megaSize, money, pctOf, plain, setAssets, setOf, txt, url } from "./lib.mjs";
 import { prefetchScenes, renderMotion, renderStills } from "./motion.mjs";
+import { musicBook } from "./music.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -23,7 +24,7 @@ const PRICES = args.includes("--prices") && args.splice(args.indexOf("--prices")
 const NO_VIDEO = args.includes("--no-video") && args.splice(args.indexOf("--no-video"), 1);
 const ONLY = args;
 const POSTS = join(SOCIAL, "posts");
-// the studio's spots (end of this file): public URL and key, as in src/lib/site.ts
+// the zoom and find spots (end of this file): public URL and key, as in src/lib/site.ts
 const SUPABASE_URL = "https://xwqhucccldraieyiycvt.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Fn4KmAAhKl7crl-R_ZCHWw_OkFukB2i";
 const RENDERS = join(SOCIAL, "renders");
@@ -412,7 +413,7 @@ const fill = (text) =>
 /**
  * A top's ranks against the prices it's drawn with (redrawn the day before and the day): when they no longer go down
  * from #1, the cards are put back in order, in the slides, the video and the caption's numbered lines (posts go out by
- * themselves since 2027-01-01: nobody is there to swap them), and `moved` says it in the studio. Which cards make the
+ * themselves since 2027-01-01: nobody is there to swap them), and `moved` says it in the index. Which cards make the
  * top: scripts/social/top.mjs.
  */
 function inOrder(post) {
@@ -457,6 +458,7 @@ const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const ids = existsSync(POSTS) ? readdirSync(POSTS).filter((d) => existsSync(join(POSTS, d, "post.json"))) : [];
 const index = [];
 const failed = [];
+const book = musicBook(RENDERS, join(SOCIAL, "assets"));
 // the last index: a post whose slides couldn't be redrawn keeps the caption that goes with them
 const last = existsSync(join(RENDERS, "index.json")) ? JSON.parse(readFileSync(join(RENDERS, "index.json"), "utf8")).posts : [];
 for (const id of ids.sort()) {
@@ -516,8 +518,8 @@ for (const id of ids.sort()) {
     await guard("video", async () => {
       await prefetchScenes(post);
       browser ??= await launch();
-      const r = await renderMotion(browser, post, join(out, "tiktok.mp4"), join(out, ".frames"));
-      console.log(`${id}: video, ${r.scenes} scenes, ${r.seconds.toFixed(1)} s`);
+      const r = await renderMotion(browser, post, join(out, "tiktok.mp4"), join(out, ".frames"), book.for(id, post));
+      console.log(`${id}: video, ${r.scenes} scenes, ${r.seconds.toFixed(1)} s, ${r.music ?? "no music"}`);
       writeFileSync(join(out, "motion.txt"), hash + "\n");
     });
   } else if (video && !NO_VIDEO && !post.slides && !existsSync(join(out, "tiktok.mp4"))) {
@@ -548,12 +550,13 @@ for (const id of ids.sort()) {
 }
 await browser?.close();
 mkdirSync(RENDERS, { recursive: true });
+book.save();
 writeFileSync(join(RENDERS, "index.json"), JSON.stringify({ updated: new Date().toISOString(), posts: index }, null, 1) + "\n");
 console.log(`index: ${index.length} posts`);
 if (failed.length) console.log(`not redrawn (their last render kept): ${failed.join(", ")}`);
 
 /**
- * The zoom / find spots Johan draws in the studio (Supabase social_spots, readable by anyone), copied here for the routine
+ * The zoom / find spots Johan drew in October 2026 (Supabase social_spots, readable by anyone), copied here for the routine
  * with the posts that used each one: any zoom, find or reveal slide on its card (the answer would be the same Pokémon).
  * Supabase out of reach: the last copy stays.
  */

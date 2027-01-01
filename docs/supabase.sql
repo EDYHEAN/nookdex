@@ -37,27 +37,12 @@ revoke all on function public.player_count() from public;
 grant execute on function public.player_count() to anon, authenticated;
 notify pgrst, 'reload schema';
 
--- The studio (nookdex.com/studio): which social posts Johan published, and where. Only his accounts read and write it.
-create table if not exists public.social_done (
-  post_id    text not null,
-  platform   text not null,
-  done_at    timestamptz not null default now(),
-  primary key (post_id, platform)
-);
-
-alter table public.social_done enable row level security;
-
-drop policy if exists "studio: johan" on public.social_done;
-create policy "studio: johan" on public.social_done for all
-  using ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'))
-  with check ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
-
-grant select, insert, update, delete on table public.social_done to authenticated;
-notify pgrst, 'reload schema';
+-- Which social posts were published, and where, until 2027-01-01 (kept as a record, nothing writes it any more).
+-- create table public.social_done (post_id text, platform text, done_at timestamptz, primary key (post_id, platform));
 
 -- The posts that go out by themselves (scripts/social/publish.mjs, 2027-01-01): what was given to Buffer, one row per post
--- and platform. The Action writes it (service role). Johan's accounts read it and may only hold a post back, or let it go
--- again: a 'cancelled' row, added or removed.
+-- and platform. Only the Action reads and writes it (service role). `content`: what Buffer was given (hashes of the files, of
+-- our caption and of the one it holds), to update a post drawn again since without touching Johan's own words.
 create table if not exists public.social_auto (
   post_id    text not null,
   platform   text not null check (platform in ('instagram', 'reels', 'tiktok')),
@@ -66,6 +51,7 @@ create table if not exists public.social_auto (
   buffer_id  text,
   link       text,
   error      text,
+  content    jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   primary key (post_id, platform)
@@ -73,39 +59,16 @@ create table if not exists public.social_auto (
 
 alter table public.social_auto enable row level security;
 revoke all on table public.social_auto from anon, authenticated;
-grant select, insert, delete on table public.social_auto to authenticated;
+alter table public.social_auto add column if not exists content jsonb;
 grant select, insert, update, delete on table public.social_auto to service_role;
 
 drop policy if exists "auto: johan reads" on public.social_auto;
-create policy "auto: johan reads" on public.social_auto for select to authenticated
-  using ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
 drop policy if exists "auto: johan holds" on public.social_auto;
-create policy "auto: johan holds" on public.social_auto for insert to authenticated
-  with check (status = 'cancelled' and (auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
 drop policy if exists "auto: johan lets go" on public.social_auto;
-create policy "auto: johan lets go" on public.social_auto for delete to authenticated
-  using (status = 'cancelled' and (auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
+drop table if exists public.social_music;
 notify pgrst, 'reload schema';
 
--- The music picked in the studio for a post's Reel (Buffer's `InstagramAudioSelectionInput`, as is): written by app/api/studio,
--- read by scripts/social/publish.mjs, both with the service role; Johan's accounts read it.
-create table if not exists public.social_music (
-  post_id    text primary key,
-  audio      jsonb not null,
-  updated_at timestamptz not null default now()
-);
-
-alter table public.social_music enable row level security;
-revoke all on table public.social_music from anon, authenticated;
-grant select on table public.social_music to authenticated;
-grant select, insert, update, delete on table public.social_music to service_role;
-
-drop policy if exists "music: johan reads" on public.social_music;
-create policy "music: johan reads" on public.social_music for select to authenticated
-  using ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
-notify pgrst, 'reload schema';
-
--- The studio's « Zones »: the zoom / find spots Johan draws on a card for the social games (docs/social.md). Anyone may
+-- The zoom / find spots Johan drew on a card (in the studio, gone since 2027-01-01) for the social games (docs/social.md). Anyone may
 -- read them (the render Action copies them to the social branch for the routine, with the public key); only his accounts
 -- write them.
 create table if not exists public.social_spots (

@@ -30,6 +30,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.7",
     "sharp": "^0.35.5",
+    "spessasynth_core": "4.4.16",
     "typescript": "^5"
   }
 }

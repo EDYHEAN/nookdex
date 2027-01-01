@@ -37,9 +37,7 @@ export const INSTAGRAM_HANDLE = "@_nookdex";
 export const TIKTOK_URL = "https://www.tiktok.com/@nookdex";
 export const TIKTOK_HANDLE = "@nookdex";
 
-/** The social posts, rendered on the repo's `social` branch (docs/social.md), read by /studio. */
-export const SOCIAL_RENDERS = "https://raw.githubusercontent.com/EDYHEAN/nookdex/social/renders/";
-/** Who may open /studio: SHA-256 of the e-mail, lower case (the addresses themselves stay out of the page's code). */
+/** Johan's accounts, who see what isn't open to everyone yet (the shop before its opening; the studio, gone since 2027-01-01): SHA-256 of the e-mail, lower case (the addresses themselves stay out of the page's code). */
 export const STUDIO_EMAIL_HASHES = [
   "2c4c00bbbcda2d584737cc0772927118df2c53159b1522099d395ae6d2f7fa33",
   "661b3359f20b30c599679ffdc2ed12aa3213ed19994f918a9d8d2310b24fc608",

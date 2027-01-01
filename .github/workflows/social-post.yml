@@ -1,6 +1,6 @@
-# Publie tout seul les posts Instagram et TikTok (scripts/social/publish.mjs, docs/social.md) : chaque post est confié à
-# Buffer la veille au soir, une fois ses prix redessinés, et Buffer le publie à son heure. GitHub lance les crons avec
-# des heures de retard : ceux du matin ne servent que de filet, et à noter ce qui est bien sorti.
+# Publie tout seul les posts Instagram et TikTok (scripts/social/publish.mjs, docs/social.md) : la semaine à venir est
+# confiée à Buffer dès que ses posts sont dessinés, mise à jour quand leurs prix sont redessinés (la veille et le jour même),
+# et Buffer publie chaque post à son heure. Chaque passage note aussi ce qui est bien sorti.
 # Secrets : BUFFER_API_KEY ou BUFFER (publish.buffer.com/settings/api ; sans lui, rien ne part), SUPABASE_SERVICE_ROLE_KEY.
 # À la main : « Run workflow » ; « essai » montre ce qui partirait sans rien envoyer.
 name: Publication des posts
@@ -14,10 +14,6 @@ on:
     - cron: "20 9 * * *"
   workflow_dispatch:
     inputs:
-      demain:
-        description: "Programmer aussi les posts de demain"
-        type: boolean
-        default: false
       essai:
         description: "Essai : rien n'est envoyé"
         type: boolean
@@ -53,11 +49,8 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY || secrets.BUFFER }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          # demain seulement quand ses prix viennent d'être redessinés
-          DEMAIN: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || inputs.demain }}
           ESSAI: ${{ inputs.essai }}
         run: |
           args=(--social ../social)
-          if [ "$DEMAIN" = "true" ]; then args+=(--tomorrow); fi
           if [ "$ESSAI" = "true" ]; then args+=(--dry); fi
           node scripts/social/publish.mjs "${args[@]}"
