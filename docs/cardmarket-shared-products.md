@@ -72,3 +72,19 @@ English 593 moved, 442 to "—"; Japanese 6 to "—" (no English names to match)
 
 English cards keep TCGplayer's prices; the guide now also fills their Cardmarket averages (the ↗ ↘ arrow) and, for those
 TCGplayer doesn't sell, their converted price. Worth reporting to TCGdex all the same (github.com/tcgdex/cards-database).
+
+## One product each, but another print's (2027-01-01): `scripts/cm-products.mjs`
+
+A comment under our « Quel Dracaufeu vaut le plus ? » Reel showed Cardmarket's page of Hidden Fates' Charizard-GX 9: about 10 €,
+we said 399 €. TCGdex links that card to 381243, the shiny SV49's product: nobody else held it, so the check above saw nothing.
+
+Cardmarket names both "Charizard GX" but writes their attacks: `[Flamethrower | Flare Blitz GX]` is the 9,
+`[Wing Attack | Crimson Storm | Raging Out GX]` the SV49. So, on every run, among the products of a card's name in its expansion:
+1. the card's attacks (TCGdex, kept in `src/data/card-attacks.json`) say which it may be; a card on another one's moves to its own
+   if a single one is free, else to the one priced like the English card, else to none ("—");
+2. same attacks (a holo and its plain print, Call of Legends' shinies, Aquapolis' H cards): two cards swap, or one leaves a stamped
+   print, only when that brings Cardmarket and TCGplayer at least 3 times closer. Never to a product added months later.
+
+First run: 202 French cards of 18 000 (Ho-Oh Call of Legends 9: 485 € -> 53 €; Quaxly Surging Sparks 50: 14 € -> 0,03 €). What was put
+right is in `src/data/card-products.json`; a card newly put right loses its price curve, which was the other card's.
+What still differs 4 times from the English price (11 cards) is mostly TCGplayer's side (Scizor ex at $0.53).

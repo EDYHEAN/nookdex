@@ -53,6 +53,45 @@ export function card(key) {
 }
 
 /**
+ * Why a card's price can't be said in public, or null (2027-01-01: a Reel gave a 10 € Charizard at 399 €, the shiny's price,
+ * and a comment showed it). The other market is the witness: a euro price 4 times the English card's (or a quarter of it, in
+ * the sets since Sun & Moon: older ones differ that much by their condition), or 3 times off its own month of sales.
+ */
+export function doubtOf(key) {
+  const c = card(key.split("@")[0]);
+  const { trend, avg30 } = c.price ?? {};
+  if (!trend) return "pas de prix";
+  if (avg30 && c.lang !== "en" && (trend > 3 * avg30 || trend < avg30 / 3)) return `${money(trend, c.set)} contre ${money(avg30, c.set)} sur 30 jours`;
+  if (c.lang === "ja") return null;
+  const fr = c.lang === "fr" ? c : tryCard(c.id);
+  const en = c.lang === "en" ? c : tryCard(`en:${c.id}`);
+  if (!fr?.price?.trend || !en?.price?.trend || !en.price.tp || en.price.cm) return null;
+  const ratio = (fr.price.trend * RATE) / en.price.trend;
+  // cents: both markets round them
+  if (Math.max(fr.price.trend, en.price.trend) < 2) return null;
+  const recent = /^(sm|swsh|sv|me)/.test(c.set.id);
+  return ratio > 4 || (recent && ratio < 1 / 4) ? `${money(fr.price.trend, fr.set)} en français, ${money(en.price.trend, en.set)} en anglais` : null;
+}
+const RATE = JSON.parse(readFileSync(join(APP, "src/data/eur-usd.json"), "utf8")).rate;
+const tryCard = (key) => {
+  try {
+    return card(key);
+  } catch {
+    return null;
+  }
+};
+/** the cards a post gives a price for: in its slides that show one, and in its captions */
+export function pricedCards(post) {
+  const keys = new Set();
+  for (const s of [...(post.slides ?? []), ...(post.motion ?? [])]) {
+    if (s.type === "price" || s.type === "curve") keys.add(s.card);
+    if (s.type === "duelAnswers") for (const pair of s.rounds ?? []) for (const k of pair) keys.add(k);
+  }
+  for (const t of [post.caption, post.captionTiktok]) for (const m of t?.matchAll(/\{price:([^}\s]+)\}/g) ?? []) keys.add(m[1]);
+  return [...keys];
+}
+
+/**
  * A card's daily trend, from public/history/<lang>/<set>.json (scripts/price-history.mjs, since 2026-10-04): its days
  * with a price from `from` on (YYYY-MM-DD, else all), the first and last, the change in %.
  */

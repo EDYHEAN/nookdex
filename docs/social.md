@@ -26,6 +26,16 @@ editorial line here, not in the routine's prompt.
   send one again after an error, delete its row.
 - A failure makes the run red (GitHub mails Johan). The usual one: an account to reconnect in Buffer.
 
+## A price must be the card's
+
+2027-01-01: a Reel gave Hidden Fates' Charizard-GX 9 at 399 €. It's a 10 € card: TCGdex had it on the shiny's Cardmarket page,
+and a comment showed it. Since then:
+- `scripts/cm-products.mjs` checks every card's product each day (attacks, English price).
+- A render notes in `index.json` (`doubts`) each price that looks wrong: 4 times the English card's (or a quarter of it, since Sun
+  & Moon), or 3 times off its own month. The publisher then **holds the post back** (taken out of Buffer if it was there), the
+  run is red. The day the price is sound it goes again; to let it go as it is, once checked on Cardmarket: `"checked": true`.
+- **Writing a post**: the same test first, `node scripts/social/check.mjs <card key> …`; take another card when it says ⚠.
+
 ## The music of the videos
 
 - Each video (TikTok, and the same one as Instagram's Reel) carries **its own tune**, written for it by
