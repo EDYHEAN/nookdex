@@ -36,8 +36,20 @@ export interface Comment {
   link: string;
 }
 
+/** A song or an original sound of Instagram, for a Reel (Buffer's names; duration in ms) */
+export interface Track {
+  id: string;
+  title: string;
+  /** the artist, or the account an original sound comes from */
+  by: string | null;
+  type: "music" | "originalSound";
+  duration: number;
+  preview: string | null;
+  cover: string | null;
+}
+
 export interface Hub {
-  /** false: BUFFER_API_KEY isn't set */
+  /** false: Buffer's key isn't set */
   on: boolean;
   accounts: Account[];
   published: Published[];

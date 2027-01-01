@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/cloud";
 import { sfx } from "@/lib/sound";
-import type { Comment, Hub, Network, Published } from "@/lib/studioHub";
+import type { Comment, Hub, Network, Published, Track } from "@/lib/studioHub";
 import styles from "./Studio.module.css";
 
 /*
@@ -21,6 +21,13 @@ export interface AutoRow {
   error: string | null;
 }
 
+/** a Reel's music as kept (Supabase social_music) */
+interface Picked {
+  title: string;
+  displayArtist?: string | null;
+  creatorUsername?: string | null;
+}
+
 const NET: Record<Network, string> = { instagram: "Insta", tiktok: "TikTok" };
 const num = (n: number) => (n >= 10000 ? `${(n / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}k` : Math.round(n).toLocaleString("fr-FR"));
 const when = (iso: string | null) => {
@@ -32,7 +39,7 @@ const when = (iso: string | null) => {
   return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 };
 
-async function api(body?: object) {
+export async function api(body?: object) {
   const { data } = await supabase.auth.getSession();
   const r = await fetch("/api/studio", {
     method: body ? "POST" : "GET",
@@ -47,10 +54,16 @@ async function api(body?: object) {
 export function useHub(on: boolean) {
   const [hub, setHub] = useState<Hub | null>(null);
   const [auto, setAuto] = useState<Map<string, AutoRow>>(new Map());
+  /** post id -> its Reel's music */
+  const [music, setMusic] = useState<Map<string, Picked>>(new Map());
   const [failed, setFailed] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const loadAuto = useCallback(async () => {
-    const { data } = await supabase.from("social_auto").select("post_id, platform, status, due_at, buffer_id, link, error");
+    const [{ data }, songs] = await Promise.all([
+      supabase.from("social_auto").select("post_id, platform, status, due_at, buffer_id, link, error"),
+      supabase.from("social_music").select("post_id, audio"),
+    ]);
+    if (songs.data) setMusic(new Map((songs.data as { post_id: string; audio: Picked }[]).map((r) => [r.post_id, r.audio])));
     if (data) setAuto(new Map((data as AutoRow[]).map((r) => [`${r.post_id}|${r.platform}`, r])));
   }, []);
   const load = useCallback(async () => {
@@ -90,8 +103,18 @@ export function useHub(on: boolean) {
       await loadAuto();
     }
   };
+  const pick = async (id: string, track: Track | null) => {
+    try {
+      await api({ action: "music", id, track });
+      return null;
+    } catch (e) {
+      return (e as Error).message;
+    } finally {
+      await loadAuto();
+    }
+  };
   const setComment = (id: string, status: Comment["status"]) => setHub((h) => h && { ...h, comments: h.comments.map((c) => (c.id === id ? { ...c, status } : c)) });
-  return { hub, auto, failed, busy, load, hold, setComment };
+  return { hub, auto, music, pick, failed, busy, load, hold, setComment };
 }
 export type HubState = ReturnType<typeof useHub>;
 

@@ -87,6 +87,24 @@ create policy "auto: johan lets go" on public.social_auto for delete to authenti
   using (status = 'cancelled' and (auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
 notify pgrst, 'reload schema';
 
+-- The music picked in the studio for a post's Reel (Buffer's `InstagramAudioSelectionInput`, as is): written by app/api/studio,
+-- read by scripts/social/publish.mjs, both with the service role; Johan's accounts read it.
+create table if not exists public.social_music (
+  post_id    text primary key,
+  audio      jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.social_music enable row level security;
+revoke all on table public.social_music from anon, authenticated;
+grant select on table public.social_music to authenticated;
+grant select, insert, update, delete on table public.social_music to service_role;
+
+drop policy if exists "music: johan reads" on public.social_music;
+create policy "music: johan reads" on public.social_music for select to authenticated
+  using ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
+notify pgrst, 'reload schema';
+
 -- The studio's « Zones »: the zoom / find spots Johan draws on a card for the social games (docs/social.md). Anyone may
 -- read them (the render Action copies them to the social branch for the routine, with the public key); only his accounts
 -- write them.

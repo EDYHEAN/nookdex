@@ -18,12 +18,15 @@ the comments. Change the editorial line here, not in the routine's prompt.
   evening before, once its prices are drawn (GitHub starts scheduled runs up to 7 hours late), and Buffer publishes it at
   its `time` (18:30 by default). Runs in the morning are the safety net for the day's posts, and note what came out.
 - Buffer, because TikTok only lets an audited app post in public; it holds the authorizations (OAuth, no password), free plan.
-  Only accounts with "nookdex" in their name are used. `BUFFER_API_KEY`: GitHub secret (publishing) and Vercel env
+  Only accounts with "nookdex" in their name are used. `BUFFER_API_KEY` (or `BUFFER`): GitHub secret (publishing) and Vercel env
   (the studio's numbers and comments, `app/api/studio`); every scope ticked. Without it nothing goes out.
 - Supabase `social_auto`: one row per post and platform (`claimed`, `scheduled`, `sent`, `error`, `cancelled`): never twice. To
   send one again after an error, delete its row. « Ne pas publier » in the studio holds a post, or takes it back from Buffer.
 - A failure makes the run red and shows ⚠ on the post in the studio. The usual one: an account to reconnect in Buffer.
-- The videos have no sound (nobody adds one in the app any more).
+- The videos have no sound of their own. A **Reel's music** is picked in the studio (« 🎵 Musique du Reel » on a coming post:
+  Instagram's trending songs and sounds, a search, a listen), kept in Supabase `social_music` and given to Buffer with the
+  Reel, or changed there when it's scheduled already. Refused by Instagram: the Reel goes out without it. It needs Instagram
+  connected to Buffer **through Facebook**. On **TikTok** no API (Buffer's nor TikTok's own) lets anyone name a track.
 
 ## Where things are
 

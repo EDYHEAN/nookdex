@@ -615,7 +615,7 @@ doesn't show.
   carousel (`"tiktok": "photos"`: each scene's last frame, 9:16).
 - **They go out by themselves** (2027-01-01, Johan forgot them): the Action « Publication des posts » (`social-post.yml`,
   `scripts/social/publish.mjs`) gives each one to Buffer the evening before, which publishes it at 18:30 (TikTok only lets an
-  audited app post in public: no home-made server can). `BUFFER_API_KEY` in the GitHub secrets and the Vercel env, Supabase
+  audited app post in public: no home-made server can). `BUFFER_API_KEY` (saved as `BUFFER`) in the GitHub secrets and the Vercel env, Supabase
   `social_auto` (a row per post and platform: never twice). All of it in docs/social.md « How they go out ».
 - `/studio` (noindex, Johan's accounts only: hashes in `STUDIO_EMAIL_HASHES`; `?dev` in dev) is the one place for all of it, Buffer
   stays behind: « À venir » (from raw.githubusercontent.com; « Ne pas publier », or share by hand), « Publiés » (numbers per post),
@@ -640,7 +640,9 @@ doesn't show.
   Hetzner (2026-10-28: one IP, 46.4.94.214, made 46k of the day's 88k requests, HTTP/1.1, a script): « Deny Hetzner scraper
   IP » and « Challenge Hetzner scrapers » (AS24940), then « Challenge Oracle Cloud scrapers » (AS31898, 2026-11-13: 3 IPs,
   37k requests in a night, card pages and the `/?carte=` links they hold), and since 2026-12-04 « Challenge Alibaba Cloud
-  scrapers » (AS45102) and « Challenge China bots » (country CN, headless browsers; deny if they pass). A challenge stops a script and lets a person on
+  scrapers » (AS45102) and China (country CN, headless browsers), denied since 2027-01-01 (they solved 66 of 148 challenges), as are
+  Tencent and Huawei Cloud (AS132203, AS136907: the same browsers from Singapore, Hong Kong, the US, Mexico, counted as visitors by
+  Analytics: Singapore was its first country); « Challenge BytePlus and Zenlayer scrapers » (AS150436, AS4229). A challenge stops a script and lets a person on
   a VPN through. Since then robots.txt disallows `/*?carte=` and `/*?classeur=`, and the desk buttons of card, set and
   calendar pages are `rel="nofollow"`. The observability query (`create_observability_query`, `vercel.request.count` grouped by `asn`,
   `client_ip`, `ja4_digest`, `route`, `request_path`) finds them without the dashboard.

@@ -8,6 +8,7 @@
 // Buffer the evening before, once its prices are drawn (social-post.yml), and Buffer keeps the time. Supabase
 // `social_auto` (docs/supabase.sql) holds what was given, one row per post and platform: a post never goes out twice. A post
 // ticked « publié » in the studio, `"auto": false` in its post.json, or deleted in Buffer is left alone.
+// A Reel gets the music picked for it in the studio (Supabase `social_music`); TikTok takes none from any API.
 // Env: BUFFER_API_KEY (scopes: account, posts and assets, read and write), SUPABASE_SERVICE_ROLE_KEY.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -204,6 +205,7 @@ for (const row of rows.filter((r) => r.status === "claimed" && now - new Date(r.
 
 const { posts } = JSON.parse(readFileSync(join(SOCIAL, "renders", "index.json"), "utf8"));
 const done = new Set((await db("social_done?select=post_id,platform")).map((r) => `${r.post_id}|${r.platform}`));
+const music = new Map((await db("social_music?select=post_id,audio")).map((r) => [r.post_id, r.audio]));
 const given = new Set(rows.map((r) => `${r.post_id}|${r.platform}`));
 const due = posts.filter((p) => days.includes(p.date)).flatMap((post) => post.platforms.map((platform) => ({ post, platform })));
 let channels = null;
@@ -223,6 +225,7 @@ for (const { post, platform } of due) {
   let claimed = false;
   try {
     const { files, text, metadata } = shapeOf(post, platform);
+    if (platform === "reels" && music.has(post.id)) metadata.instagram.audio = music.get(post.id);
     const paths = files.map((f) => join(SOCIAL, "renders", f));
     if (!paths.length || !paths.every(existsSync)) throw new Error("its pictures or video aren't drawn");
     channels ??= await channelsOf();
@@ -232,29 +235,37 @@ for (const { post, platform } of due) {
     // its time already gone by (a late run): in 5 minutes
     const at = new Date(Math.max(paris(post.date, post.time ?? "18:30").getTime(), now.getTime() + 5 * 6e4));
     if (parisDay(at) !== post.date) throw new Error("too late for its day");
-    console.log(`${name}: ${files.length} file(s), ${at.toISOString()}${DRY ? " (dry run)" : ""}`);
+    console.log(`${name}: ${files.length} file(s), ${at.toISOString()}${metadata?.instagram?.audio ? `, ♪ ${metadata.instagram.audio.title}` : ""}${DRY ? " (dry run)" : ""}`);
     if (DRY) continue;
     const assets = [];
     for (const p of paths) assets.push(await upload(p, channel.org));
     // claimed first: if the answer gets lost, the next run must not post it again
     await db("social_auto", { method: "POST", body: JSON.stringify({ post_id: post.id, platform, due_at: at.toISOString(), status: "claimed" }) });
     claimed = true;
-    const { createPost: made } = await buffer(M_CREATE, {
-      input: {
-        channelId: channel.id,
-        text: fewerTags(text),
-        assets,
-        metadata,
-        schedulingType: "automatic",
-        mode: "customScheduled",
-        dueAt: at.toISOString(),
-      },
-    });
-    if (!made.post) {
+    const create = async () => {
+      const { createPost: made } = await buffer(M_CREATE, {
+        input: {
+          channelId: channel.id,
+          text: fewerTags(text),
+          assets,
+          metadata,
+          schedulingType: "automatic",
+          mode: "customScheduled",
+          dueAt: at.toISOString(),
+        },
+      });
+      if (made.post) return made;
       const e = new BufferError(made.message ?? made.__typename);
       e.refused = made.__typename !== "UnexpectedError";
       throw e;
-    }
+    };
+    const made = await create().catch((e) => {
+      if (!e.refused || !metadata?.instagram?.audio) throw e;
+      // a song taken off Instagram since it was picked: the Reel goes out without it rather than not at all
+      console.log(`::warning::${name}: refused with its music (${e.message}), sent without`);
+      delete metadata.instagram.audio;
+      return create();
+    });
     await setRow(post.id, platform, { status: "scheduled", buffer_id: made.post.id });
   } catch (e) {
     problem(`${name}: ${e.message}`);
