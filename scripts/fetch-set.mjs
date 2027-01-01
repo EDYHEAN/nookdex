@@ -314,8 +314,19 @@ async function fillFromTcgcsv(setName, cards) {
   return found;
 }
 
+/** a fetch that survives the asset server dropping a connection (2027-01-01: one timeout on a logo stopped the whole run) */
+async function patient(url, init) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetch(url, init);
+    } catch (e) {
+      if (attempt === 6) throw e;
+      await new Promise((r) => setTimeout(r, Math.min(30000, 1000 * 2 ** attempt)));
+    }
+  }
+}
 async function exists(url) {
-  const res = await fetch(url, { method: "HEAD" });
+  const res = await patient(url, { method: "HEAD" });
   return res.ok;
 }
 
@@ -881,10 +892,10 @@ await pool(catalog, 6, async (c) => {
   const file = `${LOGOS}/${c.id}.png`;
   if (!existsSync(file)) {
     try {
-      let res = await fetch(`${c.logo}.png`);
+      let res = await patient(`${c.logo}.png`);
       // listed but not on the asset server (English Expedition): the English one for another language, else none
       // (the menu writes the set's name instead of a broken picture)
-      if (res.status === 404 && !EN) res = await fetch(`${c.logo.replace(`/${LANG}/`, "/en/")}.png`);
+      if (res.status === 404 && !EN) res = await patient(`${c.logo.replace(`/${LANG}/`, "/en/")}.png`);
       if (res.status === 404) c.logo = null;
       if (!res.ok) return;
       await writeFile(file, Buffer.from(await res.arrayBuffer()));
