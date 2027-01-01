@@ -1,24 +1,28 @@
 {
  "2027-01-03-tiktok-quel-rayquaza": {
-  "label": "Synthwave · la♭ mineur · 114 bpm",
-  "style": "synthwave",
+  "label": "Sinnoh · la route · cite · sol majeur · 112 bpm",
+  "style": "route",
   "take": 1,
   "seed": "2027-01-03-tiktok-quel-rayquaza/1",
   "recipe": {
-   "style": "synthwave",
-   "prog": "night",
-   "key": 8,
-   "lead": "0:81@64-83",
-   "keys": "0:63",
-   "kit": "0:25",
-   "bass": "11:39",
-   "pad": "0:89",
-   "arp": "0:98@69-90",
+   "v": 2,
+   "style": "route",
+   "theme": "cite",
+   "bpm": 112,
+   "shift": -5,
+   "lead": "0:73@65-93",
+   "other": "0:0@60-91",
+   "keys": "0:0",
+   "arp": null,
+   "pad": "0:48",
+   "counter": "0:48",
+   "bass": "0:35",
+   "kit": "0:40",
    "beat": 0,
    "line": 1,
-   "comp": 0,
-   "arpWay": "down"
-  },
-  "contour": "1 2 2 2 1 -1 -4 0 2"
+   "comp": 1,
+   "way": null,
+   "varied": false
+  }
  }
 }
