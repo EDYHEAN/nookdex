@@ -5,6 +5,7 @@ import { signInWithGoogle, supabase } from "@/lib/cloud";
 import { SOCIAL_RENDERS, STUDIO_EMAIL_HASHES } from "@/lib/site";
 import { sfx } from "@/lib/sound";
 import { CommentsTab, HubStatus, PublishedTab, useHub, waiting, type AutoRow, type HubState } from "./Hub";
+import { Music } from "./Music";
 import { Spots } from "./Spots";
 import styles from "./Studio.module.css";
 
@@ -443,6 +444,7 @@ function PostCard({
           )}
         </p>
       )}
+      {auto?.tone === "auto" && post.platforms.includes("reels") && <Music postId={post.id} state={state} />}
       {note && <p className={styles.toast}>{note}</p>}
 
       {open && (

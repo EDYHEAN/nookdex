@@ -1,15 +1,16 @@
 import { createHash } from "node:crypto";
 import { userOf } from "@/lib/shopServer";
 import { STUDIO_EMAIL_HASHES, SUPABASE_URL } from "@/lib/site";
-import type { Account, Comment, Hub, Network, Published } from "@/lib/studioHub";
+import type { Account, Comment, Hub, Network, Published, Track } from "@/lib/studioHub";
 
 /*
  * The studio's server side (nookdex.com/studio, Johan's accounts only): what's out on Instagram and TikTok, its numbers, its
  * comments, and answering them. All of it goes through Buffer, which holds the two networks' authorizations; the posts are given
- * to it by scripts/social/publish.mjs. BUFFER_API_KEY in the Vercel env (the same key as the GitHub secret), never in the
+ * to it by scripts/social/publish.mjs. BUFFER_API_KEY, or BUFFER, in the Vercel env (the same key as the GitHub secret), never in the
  * browser. Buffer's free plan: 600 requests a day, 5 or so for each opening of the studio.
  */
 
+const KEY = process.env.BUFFER_API_KEY || process.env.BUFFER;
 /** same rule as publish.mjs: another account connected to the same Buffer stays out of the studio */
 const ACCOUNT = "nookdex";
 const NETWORKS: Network[] = ["instagram", "tiktok"];
@@ -18,7 +19,7 @@ const DAYS = 90;
 async function buffer<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
   const r = await fetch("https://api.buffer.com", {
     method: "POST",
-    headers: { Authorization: `Bearer ${process.env.BUFFER_API_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
     cache: "no-store",
   });
@@ -60,6 +61,23 @@ const M_DISMISS = `mutation($input: DismissEngagementInput!) {
   dismissEngagement(input: $input) { __typename ... on VoidMutationError { message } }
 }`;
 const M_DELETE = `mutation($input: DeletePostInput!) { deletePost(input: $input) { __typename ... on VoidMutationError { message } } }`;
+
+/* A Reel's music: Instagram gives its catalog only to an account connected to Buffer through Facebook (ChannelRefreshRequired
+ * otherwise). TikTok gives none to anyone: no API can name a track there. */
+const TRACKS = `{ __typename ... on SearchInstagramAudioSuccess { audio { id title displayArtist creatorUsername type duration previewUrl coverArtworkUrl } } }`;
+const Q_TRENDING = `query($channel: ChannelId!) {
+  music: trendingInstagramAudio(input: { channelId: $channel, audioType: music }) ${TRACKS}
+  sounds: trendingInstagramAudio(input: { channelId: $channel, audioType: originalSound }) ${TRACKS}
+}`;
+const Q_SEARCH = `query($channel: ChannelId!, $q: String!) {
+  music: searchInstagramAudio(input: { channelId: $channel, audioType: music, query: $q }) ${TRACKS}
+  sounds: searchInstagramAudio(input: { channelId: $channel, audioType: originalSound, query: $q }) ${TRACKS}
+}`;
+const Q_PREVIEW = `query($channel: ChannelId!, $id: String!, $url: String) {
+  instagramAudioPreview(input: { channelId: $channel, audioId: $id, previewUrl: $url }) { __typename ... on InstagramAudioPreviewSuccess { dataUrl } }
+}`;
+const M_EDIT = `mutation($input: EditPostInput!) { editPost(input: $input) { __typename ... on MutationError { message } } }`;
+const RECONNECT = "Instagram doit être reconnecté dans Buffer en passant par Facebook";
 
 interface Channel {
   id: string;
@@ -146,6 +164,67 @@ async function commentsOf(channels: Channel[]): Promise<Comment[]> {
     }));
 }
 
+async function instagramChannel() {
+  const c = (await channelsOf()).find((x) => x.service === "instagram");
+  if (!c) throw new Error("Instagram n'est pas connecté à Buffer");
+  return c.id;
+}
+
+/** what's trending on Instagram, or what a search finds: songs first, then original sounds */
+async function tracksOf(q: string): Promise<Track[]> {
+  interface Found {
+    __typename: string;
+    audio?: (Omit<Track, "by" | "preview" | "cover"> & { displayArtist: string | null; creatorUsername: string | null; previewUrl: string | null; coverArtworkUrl: string | null })[];
+  }
+  const channel = await instagramChannel();
+  const d = await buffer<{ music: Found; sounds: Found }>(q ? Q_SEARCH : Q_TRENDING, q ? { channel, q } : { channel });
+  if (!d.music.audio && !d.sounds.audio) throw new Error(RECONNECT);
+  return [...(d.music.audio ?? []), ...(d.sounds.audio ?? [])].map((a) => ({
+    id: a.id,
+    title: a.title,
+    by: a.displayArtist ?? a.creatorUsername,
+    type: a.type,
+    duration: a.duration,
+    preview: a.previewUrl,
+    cover: a.coverArtworkUrl,
+  }));
+}
+
+/** the music of a post's Reel (null: none): kept for publish.mjs, and changed at Buffer when the Reel is there already */
+async function setMusic(postId: string, track: Track | null) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) throw new Error("SUPABASE_SERVICE_ROLE_KEY missing");
+  const rest = async (path: string, init: RequestInit = {}) => {
+    const headers = { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...init.headers };
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...init, headers, cache: "no-store" });
+    if (!r.ok) throw new Error(`${path.split("?")[0]}: ${r.status}`);
+    return r;
+  };
+  const of = `post_id=eq.${encodeURIComponent(postId)}`;
+  // Buffer's own input, kept as is
+  const audio = track && {
+    audioId: track.id,
+    title: track.title,
+    duration: Math.round(track.duration),
+    type: track.type,
+    ...(track.type === "music" ? { displayArtist: track.by } : { creatorUsername: track.by }),
+  };
+  const [row] = (await (await rest(`social_auto?${of}&platform=eq.reels&select=status,buffer_id`)).json()) as { status: string; buffer_id: string | null }[];
+  if (row?.status === "sent" || row?.status === "claimed") throw new Error("le Reel est déjà parti");
+  if (row?.status === "scheduled") {
+    const metadata = { instagram: { type: "reel", shouldShareToFeed: true, audio } };
+    const d = await buffer<{ editPost: { message?: string } }>(M_EDIT, { input: { id: row.buffer_id, metadata } });
+    if (d.editPost.message) throw new Error(d.editPost.message);
+  }
+  if (audio)
+    await rest("social_music", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates" },
+      body: JSON.stringify({ post_id: postId, audio, updated_at: new Date().toISOString() }),
+    });
+  else await rest(`social_music?${of}`, { method: "DELETE" });
+}
+
 async function allowed(req: Request) {
   const email = (await userOf(req))?.email;
   return !!email && STUDIO_EMAIL_HASHES.includes(createHash("sha256").update(email.trim().toLowerCase()).digest("hex"));
@@ -154,7 +233,7 @@ const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export async function GET(req: Request) {
   if (!(await allowed(req))) return Response.json({ error: "studio" }, { status: 403 });
-  const hub: Hub = { on: !!process.env.BUFFER_API_KEY, accounts: [], published: [], comments: [], errors: [] };
+  const hub: Hub = { on: !!KEY, accounts: [], published: [], comments: [], errors: [] };
   if (!hub.on) return Response.json(hub);
   try {
     const channels = await channelsOf();
@@ -183,11 +262,26 @@ export async function GET(req: Request) {
   return Response.json(hub);
 }
 
-/** `reply` to a comment, `dismiss` it (nothing to answer), `cancel` a post given to Buffer and not out yet */
+/**
+ * `reply` to a comment, `dismiss` it (nothing to answer), `cancel` a post given to Buffer and not out yet; `tracks` (trending, or
+ * `text` searched), `preview` of a track, `music` of a post's Reel
+ */
 export async function POST(req: Request) {
   if (!(await allowed(req))) return Response.json({ error: "studio" }, { status: 403 });
-  if (!process.env.BUFFER_API_KEY) return Response.json({ error: "Buffer n'est pas branché" }, { status: 503 });
-  const body = (await req.json().catch(() => null)) as { action?: string; id?: string; text?: string; platform?: string } | null;
+  if (!KEY) return Response.json({ error: "Buffer n'est pas branché" }, { status: 503 });
+  const body = (await req.json().catch(() => null)) as {
+    action?: string;
+    id?: string;
+    text?: string;
+    platform?: string;
+    track?: Track | null;
+  } | null;
+  if (body?.action === "tracks")
+    try {
+      return Response.json(await tracksOf(body.text?.trim() ?? ""));
+    } catch (e) {
+      return Response.json({ error: message(e) }, { status: 502 });
+    }
   const id = body?.id;
   if (!id) return Response.json({ error: "id" }, { status: 400 });
   try {
@@ -199,6 +293,12 @@ export async function POST(req: Request) {
     } else if (body.action === "dismiss") {
       const d = await buffer<{ dismissEngagement: { message?: string } }>(M_DISMISS, { input: { engagementId: id, engagementType: "comment" } });
       if (d.dismissEngagement.message) throw new Error(d.dismissEngagement.message);
+    } else if (body.action === "preview") {
+      const d = await buffer<{ instagramAudioPreview: { dataUrl?: string } }>(Q_PREVIEW, { channel: await instagramChannel(), id, url: body.text || null });
+      if (!d.instagramAudioPreview.dataUrl) throw new Error(RECONNECT);
+      return Response.json({ url: d.instagramAudioPreview.dataUrl });
+    } else if (body.action === "music") {
+      await setMusic(id, body.track ?? null);
     } else if (body.action === "cancel" && body.platform) {
       const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
       if (!key) throw new Error("SUPABASE_SERVICE_ROLE_KEY missing");
