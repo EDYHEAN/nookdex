@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { signInWithGoogle, supabase } from "@/lib/cloud";
 import { SOCIAL_RENDERS, STUDIO_EMAIL_HASHES } from "@/lib/site";
 import { sfx } from "@/lib/sound";
+import { CommentsTab, HubStatus, PublishedTab, useHub, waiting, type AutoRow, type HubState } from "./Hub";
 import { Spots } from "./Spots";
 import styles from "./Studio.module.css";
 
@@ -136,9 +137,11 @@ export function Studio() {
   const allowed = hashOk || (DEV && email === "dev");
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [past, setPast] = useState(false);
-  /** the zoom / find spots to draw (Spots.tsx) */
-  const [zones, setZones] = useState(false);
+  const [tab, setTab] = useState<"next" | "out" | "comments" | "zones">("next");
+  /** the studio's own past posts, under what's published */
+  const [old, setOld] = useState(false);
+  const past = tab === "out";
+  const state = useHub(allowed);
   const [open, setOpen] = useState<string | null>(null);
   const { done, toggle, online } = useDone(allowed);
 
@@ -171,6 +174,8 @@ export function Studio() {
     for (const p of list) out.set(monday(p.date), [...(out.get(monday(p.date)) ?? []), p]);
     return [...out.entries()];
   }, [posts, past]);
+
+  const titles = useMemo(() => new Map((posts ?? []).map((p) => [p.id, p.title])), [posts]);
 
   if (email === undefined) return <Shell />;
   if (!allowed)
@@ -205,20 +210,42 @@ export function Studio() {
           {posts ? `${todo} post${todo > 1 ? "s" : ""} cette semaine` : failed ? "Impossible de lire les posts." : "Chargement…"}
           {!online && posts && <span className={styles.warn}> · hors ligne : les coches partiront dès que possible</span>}
         </p>
+        <HubStatus state={state} />
         <div className={styles.tabs}>
-          <button className={!past && !zones ? styles.on : ""} onClick={() => (setPast(false), setZones(false))}>
-            À venir
-          </button>
-          <button className={past && !zones ? styles.on : ""} onClick={() => (setPast(true), setZones(false))}>
-            Passés
-          </button>
-          <button className={zones ? styles.on : ""} onClick={() => setZones(true)}>
-            Zones
-          </button>
+          {(
+            [
+              ["next", "À venir"],
+              ["out", "Publiés"],
+              ["comments", "Réponses"],
+              ["zones", "Zones"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              className={tab === id ? styles.on : ""}
+              onClick={() => {
+                sfx.click();
+                setTab(id);
+              }}
+            >
+              {label}
+              {id === "comments" && waiting(state.hub) > 0 && <em>{waiting(state.hub)}</em>}
+            </button>
+          ))}
         </div>
       </header>
-      {zones && <Spots />}
-      {!zones && weeks.map(([week, list]) => (
+      {tab === "zones" && <Spots />}
+      {tab === "out" && <PublishedTab state={state} titles={titles} />}
+      {tab === "comments" && <CommentsTab state={state} titles={titles} />}
+      {(tab === "out" || tab === "comments") && state.hub && !state.hub.on && (
+        <p className={styles.empty}>Les chiffres et les commentaires arrivent une fois Instagram et TikTok branchés.</p>
+      )}
+      {past && posts && (
+        <button className={styles.more} onClick={() => setOld(!old)}>
+          {old ? "▾" : "▸"} Tous les posts préparés ici
+        </button>
+      )}
+      {(tab === "next" || (past && old)) && weeks.map(([week, list]) => (
         <section key={week} className={styles.week}>
           <h2>Semaine du {day(week).replace(/^\S+ /, "")}</h2>
           {list.map((p) => (
@@ -232,6 +259,7 @@ export function Studio() {
               }}
               done={done}
               onToggle={toggle}
+              state={state}
             />
           ))}
         </section>
@@ -270,7 +298,39 @@ function useFiles(urls: string[], on: boolean) {
   return files;
 }
 
-function PostCard({ post, open, onOpen, done, onToggle }: { post: Post; open: boolean; onOpen: () => void; done: Set<string>; onToggle: (id: string, p: Platform) => void }) {
+/** does it go out by itself: when, or why not (scripts/social/publish.mjs) */
+function autoLine(post: Post, rows: (AutoRow | undefined)[], state: HubState, left: number) {
+  const bad = rows.find((r) => r?.status === "error");
+  if (bad) return { tone: "fail", text: `⚠ Pas parti : ${bad.error}` };
+  if (!left || post.date < today() || !state.hub?.on) return null;
+  if (rows.some((r) => r?.status === "cancelled")) return { tone: "held", text: "Ne partira pas", held: true };
+  const net = post.platforms.map((p) => (p === "tiktok" ? "tiktok" : "instagram"));
+  const why = state.hub.accounts.find((a) => a.why && net.includes(a.network));
+  if (why) return { tone: "fail", text: `⚠ ${why.network === "tiktok" ? "TikTok" : "Instagram"} : ${why.why}` };
+  return { tone: "auto", text: `⏰ Part tout seul à ${(post.time ?? "18:30").replace(":", "h")} · ${post.platforms.map((p) => PLATFORM[p]).join(" + ")}`, held: false };
+}
+
+function PostCard({
+  post,
+  open,
+  onOpen,
+  done,
+  onToggle,
+  state,
+}: {
+  post: Post;
+  open: boolean;
+  onOpen: () => void;
+  done: Set<string>;
+  onToggle: (id: string, p: Platform) => void;
+  state: HubState;
+}) {
+  const rows = post.platforms.map((p) => state.auto.get(`${post.id}|${p}`));
+  const auto = autoLine(post, rows, state, post.platforms.filter((p) => !done.has(`${post.id}|${p}`)).length);
+  const [holding, setHolding] = useState(false);
+  // it goes out by itself: the ticks and the share buttons are folded away
+  const [hand, setHand] = useState(false);
+  const manual = hand || auto?.tone !== "auto";
   const slides = useFiles(post.slides, open);
   const photos = useFiles(post.photos ?? [], open);
   const [wantVideo, setWantVideo] = useState(false);
@@ -344,23 +404,46 @@ function PostCard({ post, open, onOpen, done, onToggle }: { post: Post; open: bo
           <b>{post.title}</b>
         </span>
       </button>
-      <div className={styles.status}>
-        {post.platforms.map((p) => {
-          const on = done.has(`${post.id}|${p}`);
-          return (
+      {manual && (
+        <div className={styles.status}>
+          {post.platforms.map((p) => {
+            const on = done.has(`${post.id}|${p}`);
+            return (
+              <button
+                key={p}
+                className={on ? styles.posted : ""}
+                onClick={() => {
+                  sfx[on ? "minus" : "plus"]();
+                  onToggle(post.id, p);
+                }}
+              >
+                {on ? "✓" : "○"} {PLATFORM[p]}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {auto && (
+        <p className={`${styles.auto} ${styles[auto.tone]}`}>
+          <span>{auto.text}</span>
+          {auto.held !== undefined && (
             <button
-              key={p}
-              className={on ? styles.posted : ""}
-              onClick={() => {
-                sfx[on ? "minus" : "plus"]();
-                onToggle(post.id, p);
+              disabled={holding}
+              onClick={async () => {
+                sfx[auto.held ? "plus" : "minus"]();
+                setHolding(true);
+                const error = await state.hold(post.id, post.platforms, !auto.held);
+                setHolding(false);
+                if (error) say(error);
               }}
             >
-              {on ? "✓" : "○"} {PLATFORM[p]}
+              {holding ? "…" : auto.held ? "Publier finalement" : "Ne pas publier"}
             </button>
-          );
-        })}
-      </div>
+          )}
+        </p>
+      )}
+      {note && <p className={styles.toast}>{note}</p>}
 
       {open && (
         <div className={styles.body}>
@@ -391,7 +474,12 @@ function PostCard({ post, open, onOpen, done, onToggle }: { post: Post; open: bo
           )}
           {videoUrl && <video className={styles.video} src={videoUrl} controls playsInline />}
 
-          <div className={styles.actions}>
+          {!manual && (
+            <button className={styles.more} onClick={() => setHand(true)}>
+              ▸ Partager à la main
+            </button>
+          )}
+          <div className={styles.actions} hidden={!manual}>
             {post.platforms.includes("instagram") && post.slides.length > 0 && (
               <button className={styles.big} disabled={!slides} onClick={() => void share(slides, post.caption)}>
                 {slides ? `📲 ${post.slides.length > 1 ? `Les ${post.slides.length} slides` : "L'image"} → Insta` : "préparation…"}
@@ -419,7 +507,7 @@ function PostCard({ post, open, onOpen, done, onToggle }: { post: Post; open: bo
                 </button>
               ))}
           </div>
-          <p className={styles.hint}>La légende est copiée en même temps : colle-la dans l&apos;appli.</p>
+          <p className={styles.hint} hidden={!manual}>La légende est copiée en même temps : colle-la dans l&apos;appli.</p>
 
           {post.caption && (
             <div className={styles.caption}>
@@ -428,7 +516,6 @@ function PostCard({ post, open, onOpen, done, onToggle }: { post: Post; open: bo
               {post.captionTiktok && <button onClick={() => void copy(post.captionTiktok!, "légende TikTok copiée ✓")}>Copier la légende TikTok</button>}
             </div>
           )}
-          {note && <p className={styles.toast}>{note}</p>}
         </div>
       )}
     </article>

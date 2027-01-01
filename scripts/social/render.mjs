@@ -411,15 +411,44 @@ const fill = (text) =>
 
 /**
  * A top's ranks against the prices it's drawn with (redrawn the day before and the day): when they no longer go down
- * from #1, a line on top of the post's note in the studio. Which cards make the top: scripts/social/top.mjs.
+ * from #1, the cards are put back in order, in the slides, the video and the caption's numbered lines (posts go out by
+ * themselves since 2027-01-01: nobody is there to swap them), and `moved` says it in the studio. Which cards make the
+ * top: scripts/social/top.mjs.
  */
+function inOrder(post) {
+  const moved = rankCheck(post);
+  if (!moved) return { post, moved };
+  const ranked = new Map();
+  for (const s of [...(post.slides ?? []), ...(post.motion ?? [])]) if (s.type === "price" && s.rank) ranked.set(s.rank, s);
+  const ranks = [...ranked.keys()].sort((a, b) => a - b);
+  const trend = (s) => card(s.card).price.trend ?? 0;
+  const sorted = ranks.map((r) => ranked.get(r)).sort((a, b) => trend(b) - trend(a));
+  // the place keeps its rank and its kicker (« 5/5 »), the card comes with its name
+  const swap = (list) =>
+    list?.map((s) => {
+      if (s.type !== "price" || !s.rank) return s;
+      const { card: key, name } = sorted[ranks.indexOf(s.rank)];
+      return { ...s, card: key, name };
+    });
+  // « 3. Name · {price:key} »: the same lines, renumbered
+  const lines = post.caption?.split("\n") ?? [];
+  const bare = (key) => key.split("@")[0];
+  const at = lines.flatMap((l, i) => (/^\d+\. .*\{price:[^}]+\}/.test(l) ? [i] : []));
+  const place = (l) => sorted.findIndex((s) => bare(s.card) === bare(l.match(/\{price:([^}]+)\}/)[1]));
+  const texts = at.map((i) => lines[i]);
+  if (texts.every((l) => place(l) >= 0)) {
+    texts.sort((a, b) => place(a) - place(b));
+    at.forEach((i, n) => (lines[i] = texts[n].replace(/^\d+/, lines[i].match(/^\d+/)[0])));
+  }
+  return { post: { ...post, slides: swap(post.slides), motion: swap(post.motion), caption: post.caption && lines.join("\n") }, moved };
+}
 function rankCheck(post) {
   const ranked = new Map();
   for (const s of [...(post.slides ?? []), ...(post.motion ?? [])]) if (s.type === "price" && s.rank) ranked.set(s.rank, s.card);
   const list = [...ranked].sort((a, b) => a[0] - b[0]).map(([rank, key]) => ({ rank, key, c: card(key) }));
   const off = list.filter((x, i) => i && (x.c.price.trend ?? 0) > (list[i - 1].c.price.trend ?? 0));
   if (!off.length) return null;
-  return `⚠ Prix du ${dayOf(off[0].c.set)} : l'ordre du top a changé (${off.map((x) => `n°${x.rank} ${money(x.c.price.trend, x.c.set)} passe devant`).join(", ")}).`;
+  return `⚠ Prix du ${dayOf(off[0].c.set)} : l'ordre du top a changé, remis dans l'ordre (le n°${off.map((x) => `${x.rank} passe devant, ${money(x.c.price.trend, x.c.set)}`).join(" ; le n°")}).`;
 }
 
 const today = new Date().toISOString().slice(0, 10);
@@ -428,10 +457,12 @@ const yesterday = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const ids = existsSync(POSTS) ? readdirSync(POSTS).filter((d) => existsSync(join(POSTS, d, "post.json"))) : [];
 const index = [];
 const failed = [];
+// the last index: a post whose slides couldn't be redrawn keeps the caption that goes with them
+const last = existsSync(join(RENDERS, "index.json")) ? JSON.parse(readFileSync(join(RENDERS, "index.json"), "utf8")).posts : [];
 for (const id of ids.sort()) {
   const dir = join(POSTS, id);
   const raw = readFileSync(join(dir, "post.json"), "utf8");
-  const post = JSON.parse(raw);
+  const { post, moved } = inOrder(JSON.parse(raw));
   const out = join(RENDERS, id);
   mkdirSync(out, { recursive: true });
   const hash = createHash("sha1").update(raw).digest("hex");
@@ -494,6 +525,7 @@ for (const id of ids.sort()) {
     if (pics.length) slideshow(pics.map((f) => join(out, f)), join(out, "tiktok.mp4"), false);
   }
   const rendered = readdirSync(out).sort();
+  const kept = failed.some((f) => f.startsWith(`${id} (`)) ? last.find((p) => p.id === id) : null;
   index.push({
     id,
     date: post.date,
@@ -502,9 +534,9 @@ for (const id of ids.sort()) {
     kind: post.kind ?? null,
     format: post.format ?? "post",
     title: post.title ?? id,
-    note: [post.date >= yesterday && rankCheck(post), post.note].filter(Boolean).join(" ") || null,
-    caption: fill(post.caption) ?? "",
-    captionTiktok: fill(post.captionTiktok),
+    note: [post.date >= yesterday && moved, post.note].filter(Boolean).join(" ") || null,
+    caption: kept?.caption ?? fill(post.caption) ?? "",
+    captionTiktok: kept ? kept.captionTiktok : fill(post.captionTiktok),
     prices: !!post.prices,
     // a post made by hand may hold videos among its slides (an Instagram carousel takes both)
     slides: rendered.filter((f) => /^slide-\d+\.(jpg|png|mp4)$/.test(f)).map((f) => `${id}/${f}`),

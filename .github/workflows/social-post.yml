@@ -1,0 +1,63 @@
+# Publie tout seul les posts Instagram et TikTok (scripts/social/publish.mjs, docs/social.md) : chaque post est confié à
+# Buffer la veille au soir, une fois ses prix redessinés, et Buffer le publie à son heure. GitHub lance les crons avec
+# des heures de retard : ceux du matin ne servent que de filet, et à noter ce qui est bien sorti.
+# Secrets : BUFFER_API_KEY (publish.buffer.com/settings/api ; sans lui, rien ne part), SUPABASE_SERVICE_ROLE_KEY.
+# À la main : « Run workflow » ; « essai » montre ce qui partirait sans rien envoyer.
+name: Publication des posts
+
+on:
+  workflow_run:
+    workflows: ["Posts sociaux, prix du jour"]
+    types: [completed]
+  schedule:
+    - cron: "10 5 * * *"
+    - cron: "20 9 * * *"
+  workflow_dispatch:
+    inputs:
+      demain:
+        description: "Programmer aussi les posts de demain"
+        type: boolean
+        default: false
+      essai:
+        description: "Essai : rien n'est envoyé"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# un seul à la fois : deux en même temps pourraient confier le même post
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: app
+          sparse-checkout: scripts/social
+      - uses: actions/checkout@v5
+        with:
+          ref: social
+          path: social
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Confier les posts à Buffer
+        working-directory: app
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # demain seulement quand ses prix viennent d'être redessinés
+          DEMAIN: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || inputs.demain }}
+          ESSAI: ${{ inputs.essai }}
+        run: |
+          args=(--social ../social)
+          if [ "$DEMAIN" = "true" ]; then args+=(--tomorrow); fi
+          if [ "$ESSAI" = "true" ]; then args+=(--dry); fi
+          node scripts/social/publish.mjs "${args[@]}"
