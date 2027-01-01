@@ -338,7 +338,8 @@ doesn't show.
   Google). The set, card and post pages check their address in a layout above their loading boundary
   (`lib/pageGuards`: a real 404, and a renamed card's old address a 308 to its new one, matched by its number); the index
   pages' `loading.tsx` sit in `(index)` route groups for that, a set's in `(set)`. A new dynamic page: same pattern.
-  `app/not-found.tsx` is the 404 (« Carte égarée », Warwick under the lamp, the shop shell).
+  `app/not-found.tsx` is the 404 (« Carte égarée », Warwick asleep on the card: one quiet screen with two buttons, no bar nor
+  footer, Johan 2027-01-01).
 - `/extensions` and `/en/sets` end with 50 plain links to card pages (`topCards`, from the search index): the 25
   dearest (2 per set at most) and the 25 dearest of the two latest series, so Google finds them one click from the index.
 - IndexNow (2026-11-02, once on Vercel Pro): the Action « IndexNow » (daily 14:30 UTC, `scripts/indexnow.mjs`) sends Bing the
@@ -621,8 +622,8 @@ doesn't show.
   secrets, Supabase `social_auto` (a row per post and platform: never twice). docs/social.md « How they go out ».
 - **Buffer is the one interface** (calendar, comments, numbers): `/studio` was removed the same day (Johan: « on peut le trash »);
   `STUDIO_EMAIL_HASHES` stays (the shop's early access). Its « Zones » drew the zoom / find spots: 13 left in `social_spots`.
-- **Each video has its own tune** (`scripts/social/music.mjs`, `music/`: styles, composition, mix; docs/social.md « The music of the
-  videos »), the log of them in `renders/music.json`, the sound bank in the `social` branch's `assets/`.
+- **Each video has its own tune** (`scripts/social/music.mjs`, `music/`): lofi or Sinnoh-like, 18 themes written by hand, dressed, laid
+  over the video and judged by rules (`judge.mjs`) since nobody listens first (docs/social.md « The music of the videos »), the log of them in `renders/music.json`, the sound bank in the `social` branch's `assets/`.
 
 ## Vercel quotas and bots
 

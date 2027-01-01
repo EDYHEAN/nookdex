@@ -1,8 +1,8 @@
-// Writes a tune for a video: the score, as notes in seconds (mix.mjs plays it). Everything follows the video: the tempo is the
-// one where its cuts fall on beats (each scene is stretched by a few tenths at most), every scene starts a bar, the arrangement
-// fills up towards the reveal (#1 of a top, the answers of a game), thins out on the twist, and the prices counting up, the
-// 3-2-1 and the slams are played in the tune's own key.
-import { D, PROGRESSIONS, RHYTHMS, STYLES } from "./styles.mjs";
+// Lays a hand-written tune (themes.mjs) over a video, in one of its sets of clothes (styles.mjs): the score, as notes in seconds
+// (mix.mjs plays it). The music flows, the video follows it: the tempo is the one where every cut can fall on a beat with the
+// scenes stretched the least, the tune comes home on the closing scene, and a cut is only a chime in the chord of the moment.
+import { D, STYLES } from "./styles.mjs";
+import { THEMES } from "./themes.mjs";
 
 /** a repeatable random generator: the same post always gets the same tune */
 export function dice(text) {
@@ -19,351 +19,383 @@ export function dice(text) {
   return next;
 }
 
-const QUALITY = { m: [0, 3, 7], maj7: [0, 4, 7, 11], maj9: [0, 4, 7, 11, 14], m7: [0, 3, 7, 10], m9: [0, 3, 7, 10, 14], 7: [0, 4, 7, 10], 9: [0, 4, 7, 10, 14], 13: [0, 4, 10, 14, 21],
-  "9sus": [0, 5, 7, 10, 14], sus4: [0, 5, 7], add9: [0, 4, 7, 14], add4: [0, 4, 7, 12], 6: [0, 4, 7, 9], m6: [0, 3, 7, 9], "7#5": [0, 4, 8, 10], "7b9": [0, 4, 7, 10, 13] };
+export const mod = (n) => ((n % 12) + 12) % 12;
+const LETTER = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+const QUALITY = { "": [0, 4, 7], m: [0, 3, 7], maj7: [0, 4, 7, 11], maj9: [0, 4, 7, 11, 14], m7: [0, 3, 7, 10], m9: [0, 3, 7, 10, 14], 7: [0, 4, 7, 10], 9: [0, 4, 7, 10, 14], 13: [0, 4, 10, 14, 21],
+  69: [0, 4, 7, 9, 14], sus: [0, 5, 7], "9sus": [0, 5, 10, 14], add9: [0, 4, 7, 14], m6: [0, 3, 7, 9], dim7: [0, 3, 6, 9] };
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const MINOR = [0, 2, 3, 5, 7, 8, 10];
-const mod = (n) => ((n % 12) + 12) % 12;
 const KEYS = ["do", "do♯", "ré", "mi♭", "mi", "fa", "fa♯", "sol", "la♭", "la", "si♭", "si"];
-export const keyName = (key, minor) => `${KEYS[key]} ${minor ? "mineur" : "majeur"}`;
+/** `shift`: semitones from the key it's written in (C major, A minor) */
+export const keyName = (shift, minor) => `${KEYS[mod(shift + (minor ? 9 : 0))]} ${minor ? "mineur" : "majeur"}`;
+
+const nearest = (list, n) => list.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
+const ladder = (pcs, lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((n) => pcs.includes(mod(n)));
+
+/* ---------------- reading a theme ---------------- */
+
+const sharp = (name) => LETTER[name[0].toLowerCase()] + (name[1] === "#" ? 1 : name[1] === "b" ? -1 : 0);
+export function chordOf(text) {
+  const [, root, quality, bass] = text.match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/) ?? [];
+  if (!root || !QUALITY[quality]) throw new Error(`chord ${text}?`);
+  return { text, root: mod(sharp(root)), bass: mod(sharp(bass ?? root)), quality };
+}
+/** a phrase's bars: `{ notes: [{ s, n, len }], chords: [{ s, len, root, bass, quality }] }`, in the key it's written in */
+export function phraseOf([line, harmony]) {
+  const bars = line.split("|").map((b) => b.trim().split(/\s+/));
+  const chords = harmony.split("|").map((b) => b.trim().split(/\s+/));
+  return bars.map((tokens, i) => {
+    let s = 0;
+    const notes = [];
+    for (const token of tokens) {
+      const [, name, octave, len] = token.match(/^(r|[a-g][#b]?)(\d?):(\d+)$/) ?? [];
+      if (!name) throw new Error(`note ${token}?`);
+      if (name !== "r") notes.push({ s, n: 12 * (+octave + 1) + sharp(name), len: +len });
+      s += +len;
+    }
+    const here = chords[i].map((c, k) => ({ ...chordOf(c), s: (k * 16) / chords[i].length, len: 16 / chords[i].length }));
+    return { notes, chords: here, steps: s };
+  });
+}
 
 /* ---------------- the video's own rhythm ---------------- */
 
-/** what happens in a scene, read from its HTML: slams, prices counting, countdowns (seconds from its start) */
+/** what happens in a scene, read from its HTML: prices counting, countdowns (seconds from its start) */
 export function momentsOf(body) {
   const out = [];
-  for (const [, at] of body.matchAll(/animation:slam [\d.]+s ([\d.]+)s/g)) out.push({ type: "slam", at: +at });
   for (const [, n, t0, t1] of body.matchAll(/data-count="([^"]*)"[^>]*?data-t0="([\d.]+)" data-t1="([\d.]+)"/g)) if (+n) out.push({ type: "count", at: +t0, to: +t1 });
   for (const [, left, t0] of body.matchAll(/data-left="(\d+)" data-t0="([\d.]+)"/g)) out.push({ type: "left", at: +t0, n: +left });
   return out;
 }
-
-/** how full the music is in each scene, 1 (bare) to 4 (everything) */
-function energyOf(scenes) {
-  const ranks = scenes.filter((s) => s.kind === "price").length;
-  let price = 0;
-  let duel = 0;
-  return scenes.map((s, i) => {
-    // the first second decides who stays: the hook is there at once
-    if (i === 0) return 3;
-    if (s.kind === "price") return ranks < 2 || ++price === ranks ? 4 : price === 1 ? 2 : 3;
-    if (s.kind === "duel") return ++duel % 2 ? 2 : 3;
-    if (["duelAnswers", "reveal", "total"].includes(s.kind)) return s.body.includes("D'OU VIENNENT") ? 2 : 4;
-    if (s.kind === "zoom" || s.kind === "find") return i % 2 ? 2 : 1;
-    if (s.kind === "paper") return i > scenes.length / 2 ? 1 : 2;
-    return 3;
-  });
+/** the scene everything leads to: the #1 of a top, the first answers of a game */
+function bigScene(scenes) {
+  const answers = scenes.findIndex((s, i) => i && ["duelAnswers", "reveal", "total"].includes(s.kind));
+  return answers > 0 ? answers : scenes.findLastIndex((s, i) => i && s.kind === "price");
 }
-
-/** the tempo of a range where the scenes stretch the least to whole half bars (whole bars in 3/4), and each one's beats */
-export function tempoFor(durations, [lo, hi], meter) {
-  const unit = meter === 3 ? 3 : 2;
-  let best = null;
-  for (let bpm = lo; bpm <= hi; bpm += 0.5) {
-    const beat = 60 / bpm;
-    const beats = durations.map((d) => Math.max(unit, Math.ceil((d - 0.03) / beat / unit) * unit));
-    const stretch = beats.map((n, i) => n * beat - durations[i]);
-    const cost = stretch.reduce((a, b) => a + Math.max(0, b), 0) + beats.filter((n) => n % meter).length * 0.12 + Math.max(...stretch) * 0.8;
-    if (!best || cost < best.cost) best = { bpm, beat, beats, cost, worst: Math.max(...stretch) };
-  }
-  return best;
-}
-
-/* ---------------- harmony ---------------- */
-
-/** a chord's notes around middle C, the inversion closest to the one before (voice leading); the root is the bass's */
-function voicing([root, quality], key, before) {
-  const tones = QUALITY[quality].map((n) => mod(n + root + key));
-  const upper = tones.length > 3 ? tones.slice(1) : tones;
-  let best = null;
-  for (let low = 52; low <= 64; low++) {
-    if (!upper.includes(mod(low))) continue;
-    const notes = [low];
-    for (let n = low + 1; notes.length < upper.length; n++) if (upper.includes(mod(n)) && !notes.some((x) => mod(x) === mod(n))) notes.push(n);
-    // a semitone at the bottom of a chord is mud
-    const mud = notes[1] - notes[0] === 1 ? 6 : 0;
-    const move = before ? notes.reduce((t, n) => t + Math.min(...before.map((b) => Math.abs(b - n))), 0) : Math.abs(notes[0] - 57);
-    if (!best || move + mud < best.cost) best = { notes, cost: move + mud };
-  }
-  // what a held note of the tune may be: not a semitone above a note being played (that one grates)
-  const calm = tones.filter((n) => !upper.some((p) => mod(n - p) === 1));
-  return { root: mod(root + key), tones, calm: calm.length > 1 ? calm : tones, notes: best.notes };
-}
-/** the scale over a chord: a note a semitone away from one of the chord's own foreign notes gives way to it */
-function scaleOver(chord, key, minor) {
-  const scale = (minor ? MINOR : MAJOR).map((n) => mod(n + key));
-  const foreign = chord.tones.filter((t) => !scale.includes(t));
-  return [...new Set([...scale.filter((n) => !foreign.some((f) => [1, 11].includes(mod(n - f)))), ...foreign])];
-}
-
-/* ---------------- melody ---------------- */
-
-const ladder = (pcs, lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((n) => pcs.includes(mod(n)));
-const nearest = (list, n) => list.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a));
 
 /**
- * A four-bar phrase (A A' B A''): two motifs, their steps up and down the scale; the strong beats and the long notes land on
- * the chord. A few hundred are drawn, the best one by ear's rules is kept: mostly steps, leaps that turn back, one summit, a
- * range of about an octave, a rest to breathe, an end that settles.
+ * The tempo of a range where the scenes stretch the least with every cut on a beat (the first beat of a bar rather, then the
+ * third), the last scene always on a first one: the tune comes home there. Each scene's beats.
  */
-function melodyOf(rnd, chords, key, minor, rhythms, [lo, hi], steps) {
-  let best = null;
-  for (let take = 0; take < 400; take++) {
-    const a = rnd.pick(rhythms);
-    const b = rnd.pick(rhythms.filter((r) => r !== a));
-    const walk = (r) => r.map((_, i) => (i ? rnd.pick([-2, -1, -1, -1, 1, 1, 1, 2, 0, 3, -3]) : 0));
-    const [wa, wb] = [walk(a), walk(b)];
-    let at = lo + (hi - lo) * (0.35 + rnd() * 0.3);
-    const bars = chords.map((chord, i) => {
-      const [motif, moves] = i % 4 === 2 ? [b, wb] : [a, wa];
-      const rungs = ladder(scaleOver(chord, key, minor), lo, hi);
-      const own = ladder(chord.calm, lo, hi);
-      let p = rungs.indexOf(nearest(rungs, nearest(own, at)));
-      const notes = motif.map(([s, len], j) => {
-        p = Math.min(rungs.length - 1, Math.max(0, p + moves[j]));
-        const strong = s % 8 === 0 || len >= 3 || j === motif.length - 1;
-        if (strong) p = rungs.indexOf(nearest(rungs, nearest(own, rungs[p])));
-        return { s, len: Math.min(len, steps - s), n: rungs[p], v: 0.72 + (s % 4 === 0 ? 0.12 : 0) + (j === 0 ? 0.06 : 0) };
-      });
-      at = notes.at(-1).n;
-      // the last bar answers: shorter, and it settles
-      if (i % 4 === 3 && notes.length > 2) {
-        notes.splice(-1, 1);
-        const end = notes.at(-1);
-        end.n = nearest(own, end.n);
-        end.len = Math.max(end.len, 4);
-      }
-      return notes;
+export function tempiFor(durations, [lo, hi]) {
+  const off = [0, 0.4, 0.1, 0.4];
+  const found = [];
+  for (let bpm = lo; bpm <= hi; bpm += 0.5) {
+    const beat = 60 / bpm;
+    let ways = new Map([[0, { cost: 0, beats: [] }]]);
+    durations.forEach((d, i) => {
+      const next = new Map();
+      const least = Math.max(1, Math.ceil((d - 0.03) / beat));
+      for (const [at, way] of ways)
+        for (let n = least; n < least + 4; n++) {
+          const over = n * beat - d;
+          const to = (at + n) % 4;
+          if (i === durations.length - 2 && to) continue;
+          const last = i === durations.length - 1;
+          const cost = way.cost + Math.max(0, over) + Math.max(0, over - 0.55) * 2.5 + (last ? 0 : off[to]);
+          if (!next.has(last ? 0 : to) || cost < next.get(last ? 0 : to).cost) next.set(last ? 0 : to, { cost, beats: [...way.beats, n] });
+        }
+      ways = next;
     });
-    const line = bars.flat().map((x) => x.n);
-    const jumps = line.slice(1).map((n, i) => n - line[i]);
-    const range = Math.max(...line) - Math.min(...line);
-    const top = line.filter((n) => n === Math.max(...line)).length;
-    let score = 0;
-    score -= jumps.filter((j) => Math.abs(j) > 7).length * 3 + jumps.filter((j) => j === 0).length * 1.1;
-    score += (jumps.filter((j) => Math.abs(j) && Math.abs(j) <= 2).length / jumps.length) * 5;
-    score -= jumps.slice(1).filter((j, i) => Math.abs(jumps[i]) > 4 && Math.sign(j) === Math.sign(jumps[i])).length * 2;
-    score -= Math.abs(range - 12) * 0.35 + (top - 1) * 0.5;
-    score += new Set(line).size >= 5 ? 2 : -2;
-    score += mod(line.at(-1) - key) === 0 || [4, 3, 7].includes(mod(line.at(-1) - key)) ? 1.5 : 0;
-    score += rnd() * 1.5;
-    if (!best || score > best.score) best = { score, bars, contour: jumps };
+    const way = [...ways.values()].sort((a, b) => a.cost - b.cost)[0];
+    if (way) found.push({ bpm, beat, ...way, worst: Math.max(...way.beats.map((n, i) => n * beat - durations[i])) });
   }
-  return best;
+  return found.sort((a, b) => a.cost - b.cost);
+}
+export const tempoFor = (durations, range) => tempiFor(durations, range)[0];
+
+/** which bars of the theme make a tune of `n` bars (the last one is its home): `{ phrase, i, intro?, feint? }` */
+function formOf(n, bpm) {
+  const four = (phrase) => [0, 1, 2, 3].map((i) => ({ phrase, i }));
+  if (n < 4) return four("b").slice(4 - n);
+  const plans = { 1: "b", 2: "ab", 3: "acb", 4: "abcb", 5: "abcab" };
+  const parts = Math.floor(n / 4);
+  const plan = plans[parts] ?? "abc".repeat(Math.ceil(parts / 3)).slice(0, parts - 2) + "cb";
+  const bars = [...plan].flatMap(four);
+  // what's left over: a bar or two before the tune starts, or its last two bars said twice (the first time it only feints)
+  const spare = n % 4;
+  const twice = spare === 3 || (spare === 2 && bpm < 94);
+  if (twice) bars.splice(-1, 1, { phrase: "b", i: 3, feint: true }, { phrase: "b", i: 2, again: true }, { phrase: "b", i: 3 });
+  return [...Array.from({ length: spare - (twice ? 2 : 0) }, (_, i) => ({ phrase: "a", i, intro: true })), ...bars];
+}
+
+/* ---------------- choices ---------------- */
+
+const range = (sound) => sound.split("@")[1].split("-").map(Number);
+const notesOf = (theme, phrases) => phrases.flatMap((p) => phraseOf(THEMES[theme][p]).flatMap((b) => b.notes.map((x) => x.n)));
+/** the octave that puts a tune in the middle of an instrument; null: it doesn't fit */
+function octaveFor(line, shift, sound) {
+  const [lo, hi] = range(sound);
+  const [low, high] = [Math.min(...line) + shift, Math.max(...line) + shift];
+  const fits = [-12, 0, 12].filter((o) => low + o >= lo && high + o <= hi);
+  return fits.length ? fits.sort((a, b) => Math.abs((low + high) / 2 + a - (lo + hi) / 2) - Math.abs((low + high) / 2 + b - (lo + hi) / 2))[0] : null;
+}
+
+/** a post's theme, clothes, key and instruments, away from the last ones (`past` recipes, newest first) */
+export function recipeOf(seed, durations, past = [], wish = {}) {
+  const rnd = dice(seed);
+  const ago = (test) => {
+    const i = past.findIndex(test);
+    return i < 0 ? 999 : i;
+  };
+  /* the clothes: what was asked for, else not the last three worn, the other family's rather, where the cuts fall well */
+  const asked = Object.keys(STYLES).filter((s) => s === wish.style || STYLES[s].family === wish.style);
+  const styles = (asked.length ? asked : Object.keys(STYLES)).map((s) => ({
+    s,
+    cost: tempoFor(durations, STYLES[s].bpm).cost * 0.4 + rnd() * 1.2 + Math.max(0, 4 - ago((p) => p.style === s)) * 1.5 - Math.min(16, ago((p) => p.style === s)) * 0.14 + (past[0] && STYLES[past[0].style]?.family === STYLES[s].family ? 2.4 : 0),
+  }));
+  const style = styles.sort((a, b) => a.cost - b.cost)[0].s;
+  const look = STYLES[style];
+  /* the theme: never one of the last dozen, and when it comes back, in the other family's clothes first */
+  const names = Object.keys(THEMES);
+  const rest = names.filter((t) => ago((p) => p.theme === t) >= Math.min(names.length - 5, 13));
+  const fresh = THEMES[wish.theme] ? [wish.theme] : rest;
+  const theme = fresh
+    .map((t) => ({
+      t,
+      cost: rnd() * 1.2 + (THEMES[t].mood.some((m) => look.moods.includes(m)) ? 0 : 1.5) + (ago((p) => p.theme === t && STYLES[p.style]?.family === look.family) < 40 ? 2 : 0) - Math.min(40, ago((p) => p.theme === t)) * 0.03,
+    }))
+    .sort((a, b) => a.cost - b.cost)[0].t;
+  const unlike = (list, field, n = 3) => {
+    if (!list) return null;
+    const used = past.slice(0, n).map((p) => p[field]);
+    const free = list.filter((x) => !used.includes(x));
+    return rnd.pick(free.length ? free : list);
+  };
+  /* a lead and a key that suit each other, neither of them just heard */
+  const [main, middle] = [notesOf(theme, ["a", "b"]), notesOf(theme, ["c"])];
+  const pairs = [];
+  for (const lead of look.lead)
+    for (const other of look.bridge)
+      for (let shift = -5; shift <= 6; shift++)
+        if (octaveFor(main, shift, lead) !== null && octaveFor(middle, shift, other) !== null)
+          pairs.push({ lead, other, shift, cost: rnd() + (past.slice(0, 2).some((p) => p.lead === lead) ? 1 : 0) + (past.slice(0, 4).some((p) => p.shift === shift) ? 1 : 0) });
+  const { lead, other, shift } = pairs.sort((a, b) => a.cost - b.cost)[0];
+  /* a tempo among those that suit these scenes almost as well as the best one */
+  const tempi = tempiFor(durations, look.bpm);
+  const { bpm } = rnd.pick(tempi.filter((t, i) => !i || (t.cost < tempi[0].cost + 0.9 && t.worst < 0.85)));
+  const index = (list, field) => unlike(list ? [...list.keys()] : null, field, 2);
+  return {
+    v: 2, style, theme, bpm, shift, lead, other,
+    keys: unlike(look.keys, "keys"), arp: unlike(look.arp, "arp"), pad: unlike(look.pad, "pad"), counter: unlike(look.counter, "counter"), bass: unlike(look.bass, "bass"), kit: unlike(look.kit, "kit"),
+    beat: index(look.full, "beat"), line: index(look.bassline, "line"), comp: index(look.comp, "comp"), way: index(look.arpWay, "way"),
+    // heard before: this time with its little variations from the start
+    varied: past.some((p) => p.theme === theme),
+  };
 }
 
 /* ---------------- the tune ---------------- */
 
-/** choices of a tune, away from the last ones (`past`, newest first): style, key, chords, instruments, beat */
-export function recipeOf(seed, durations, past = [], wish = {}) {
-  const rnd = dice(seed);
-  const recent = (field, n) => past.slice(0, n).map((p) => p[field]);
-  /** a pick among those not used in the last n tunes, or the least recently used */
-  const fresh = (list, field, n) => {
-    const used = recent(field, n);
-    const free = list.filter((x) => !used.includes(x));
-    return free.length ? rnd.pick(free) : [...list].sort((a, b) => used.lastIndexOf(b) - used.lastIndexOf(a))[0];
-  };
-  let name = STYLES[wish.style] ? wish.style : null;
-  if (!name) {
-    // the styles not heard lately, those whose tempo suits these scenes first
-    const lately = recent("style", 7);
-    // one that fits less well (the slow ones) still gets its turn, after some fifteen tunes without it
-    const due = (s) => (past.length >= 15 && !recent("style", 15).includes(s) ? 2.5 : 0);
-    const ranked = Object.keys(STYLES)
-      .filter((s) => !lately.includes(s))
-      .map((s) => ({ s, cost: tempoFor(durations, STYLES[s].bpm, STYLES[s].meter).cost + rnd() * 2.2 - due(s) }))
-      .sort((a, b) => a.cost - b.cost);
-    name = ranked[0].s;
+/** said again, a phrase moves a little: a long note followed by a leap walks there through the scale */
+function vary(bars, rnd) {
+  const line = bars.flatMap((b, i) => b.notes.map((n) => ({ ...n, at: i * 16 + n.s })));
+  const out = bars.map((b) => ({ ...b, notes: b.notes.map((n) => ({ ...n })) }));
+  line.forEach((n, i) => {
+    const next = line[i + 1];
+    if (!next || n.len < 4 || next.at !== n.at + n.len || Math.abs(next.n - n.n) < 3 || Math.abs(next.n - n.n) > 5 || !rnd.chance(0.6)) return;
+    const bar = out[Math.floor(n.at / 16)];
+    const pcs = [...MAJOR, ...bar.chords.flatMap((c) => QUALITY[c.quality].map((x) => mod(x + c.root)))];
+    const between = ladder(pcs, Math.min(n.n, next.n) + 1, Math.max(n.n, next.n) - 1);
+    if (!between.length) return;
+    const own = bar.notes.find((x) => x.s === n.s);
+    own.len -= 2;
+    bar.notes.push({ s: own.s + own.len, n: between[Math.floor(between.length / 2)], len: 2, passing: true });
+    bar.notes.sort((a, b) => a.s - b.s);
+  });
+  return out;
+}
+
+/** the chord's notes around middle C, the inversion closest to the one before; the bass has the root */
+function voicing(tones, root, before) {
+  const upper = tones.length > 3 ? tones.filter((t) => t !== root) : tones;
+  let best = null;
+  for (let low = 51; low <= 63; low++) {
+    if (!upper.includes(mod(low))) continue;
+    const notes = [low];
+    for (let n = low + 1; notes.length < upper.length; n++) if (upper.includes(mod(n)) && !notes.some((x) => mod(x) === mod(n))) notes.push(n);
+    // two notes side by side grate at the bottom and at the top of a chord
+    const rub = notes.slice(1).filter((n, i) => n - notes[i] === 1).length * 3 + (notes[1] - notes[0] < 3 ? 2 : 0);
+    const move = before ? notes.reduce((t, n) => t + Math.min(...before.map((b) => Math.abs(b - n))), 0) : Math.abs(notes[0] - 56);
+    if (!best || move + rub < best.cost) best = { notes, cost: move + rub };
   }
-  const style = STYLES[name];
-  const same = past.filter((p) => p.style === name);
-  const unlike = (list, field) => {
-    const used = same.slice(0, Math.max(1, list.length - 1)).map((p) => p[field]);
-    const free = list.filter((x) => !used.includes(x));
-    return rnd.pick(free.length ? free : list);
-  };
-  const prog = fresh(style.prog, "prog", 6);
-  return {
-    style: name,
-    prog,
-    key: fresh([...KEYS.keys()], "key", 5),
-    lead: fresh(style.lead, "lead", 4),
-    keys: unlike(style.keys, "keys"),
-    kit: unlike(style.kit, "kit"),
-    bass: unlike(style.bass, "bass"),
-    pad: unlike(style.pad, "pad"),
-    arp: unlike(style.arp, "arp"),
-    beat: unlike([...style.full.keys()], "beat"),
-    line: unlike([...style.bassline.keys()], "line"),
-    comp: unlike([...style.comp.keys()], "comp"),
-    arpWay: rnd.pick(["up", "down", "updown", "broken"]),
-  };
+  return best.notes;
 }
 
 /** scenes: `{ dur, body, kind }`; gives each one's new length and the notes */
 export function compose(scenes, recipe, seed) {
   const rnd = dice(`${seed}/notes`);
-  const style = STYLES[recipe.style];
-  const { chords: path, minor } = PROGRESSIONS[recipe.prog];
-  const { bpm, beat, beats } = tempoFor(scenes.map((s) => s.dur), style.bpm, style.meter);
+  const look = STYLES[recipe.style];
+  const theme = THEMES[recipe.theme];
+  const { shift } = recipe;
+  const lofi = look.family === "lofi";
+  const { bpm, beat, beats } = tempoFor(scenes.map((s) => s.dur), [recipe.bpm, recipe.bpm]);
   const step = beat / 4;
-  const steps = style.meter * 4;
-  const energy = energyOf(scenes);
+  const starts = beats.map((_, i) => beats.slice(0, i).reduce((a, b) => a + b, 0));
+  const total = (starts.at(-1) + beats.at(-1)) * beat;
+  // one scene only: home is its last whole bar
+  const home = scenes.length > 1 ? starts.at(-1) / 4 : Math.max(0, Math.floor(beats[0] / 4) - 1);
+  const phrases = { a: phraseOf(theme.a), b: phraseOf(theme.b), c: phraseOf(theme.c) };
+  const octave = { lead: octaveFor(notesOf(recipe.theme, ["a", "b"]), shift, recipe.lead), other: octaveFor(notesOf(recipe.theme, ["c"]), shift, recipe.other) };
+  const form = formOf(home + 1, bpm);
+  const big = bigScene(scenes);
+  const bigAt = big > 0 ? starts[big] * 4 : Infinity;
   const notes = [];
   const add = (part, t, d, n, v) => notes.push({ part, t: Math.max(0, t), d, n, v: Math.min(1, Math.max(0.05, v)) });
+  const human = (ms = 6) => ((rnd() + rnd() - 1) * ms) / 1000;
+  const time = (at) => (at + (at % 2 ? look.swing : 0)) * step;
 
-  /* bars: every scene starts one; half a bar at its end when needed; the chords start over with the big scene and the last one */
-  const bars = [];
-  const starts = [];
-  let t = 0;
-  let turn = 0;
-  let before = null;
-  const big = energy.findIndex((e, i) => i && e === 4);
-  scenes.forEach((s, i) => {
-    starts.push(t);
-    if (i === big || i === scenes.length - 1) turn = 0;
-    for (let left = beats[i]; left > 0; left -= style.meter) {
-      const size = Math.min(left, style.meter);
-      const last = i === scenes.length - 1 && left - size <= 0;
-      // the last bar comes home
-      const symbol = last ? [0, minor ? "m9" : "maj9"] : path[turn % path.length];
-      const chord = voicing(symbol, recipe.key, before);
-      before = chord.notes;
-      bars.push({ t, steps: size * 4, chord, scene: i, turn: turn % 4, level: energy[i], first: left === beats[i], final: left - size <= 0, last });
-      turn++;
-      t += size * beat;
-    }
-  });
-  const total = t;
-  const swung = (s) => s * step + (style.swing && s % 2 ? style.swing * step : 0);
-  const human = (ms = 7) => ((rnd() + rnd() - 1) * ms) / 1000;
-
-  /* the melody, over the progression's four chords, and a second verse of it for the big scene */
-  const [lo, hi] = recipe.lead.split("@")[1].split("-").map(Number);
-  const cycle = [];
-  let v = null;
-  for (let i = 0; i < 4; i++) cycle.push((v = voicing(path[i % path.length], recipe.key, v?.notes)));
-  const tune = melodyOf(rnd, cycle, recipe.key, minor, RHYTHMS[style.rhythm], [lo, hi], steps);
-
-  const beatSet = style.full[recipe.beat];
-  const light = style.light[recipe.beat % style.light.length];
-  const bassline = style.bassline[recipe.line];
-  const comp = style.comp[recipe.comp];
-  const strength = { X: 1, x: 0.78, o: 0.42 };
+  /* the 3-2-1 of a game: no drum but the hats, the tune holds its breath until the answer */
   const moments = scenes.map((s) => momentsOf(s.body));
+  const waits = moments.flatMap((list, i) => list.filter((m) => m.type === "left").map((m) => [starts[i] * beat + m.at - 0.05, starts[i] * beat + m.at + m.n - 0.05]));
+  const waiting = (t) => waits.some(([a, b]) => t >= a && t < b);
 
+  /* the bars: which phrase, its chords in this key, freed of what would grate under the tune */
+  const said = { a: 0, b: 0, c: 0 };
+  let now = null;
+  let before = null;
+  const bars = form.map((f, b) => {
+    if (f.i === 0 && !f.intro) {
+      said[f.phrase]++;
+      now = said[f.phrase] > 1 || recipe.varied ? vary(phrases[f.phrase], rnd) : phrases[f.phrase];
+    }
+    const source = (f.intro ? phrases.a : now ?? phrases[f.phrase])[f.i];
+    const end = b === form.length - 1;
+    const symbols = f.feint ? [{ ...chordOf(theme.minor ? "Fmaj7" : "Am7"), s: 0, len: 16 }] : source.chords;
+    const tune = f.intro ? [] : source.notes;
+    const chords = symbols.map((c) => {
+      // lofi wears its sevenths and ninths
+      const rich = lofi ? { "": [0, 4, 7, 14], m: [0, 3, 7, 10], m7: [0, 3, 7, 10, 14], maj7: [0, 4, 7, 11, 14] }[c.quality] ?? QUALITY[c.quality] : QUALITY[c.quality];
+      const over = tune.filter((n) => !n.passing && n.len >= 2 && n.s < c.s + c.len && n.s + n.len > c.s).map((n) => mod(n.n));
+      const plain = QUALITY[c.quality].map((x) => mod(x + c.root));
+      // a tone a semitone under a note of the tune grates, and so does an added one a semitone over it
+      const tones = [...new Set(rich.map((x) => mod(x + c.root)))].filter((t) => !over.some((m) => mod(m - t) === 1 || (!plain.includes(t) && mod(t - m) === 1)));
+      if (tones.length < 3) tones.push(...[c.root, mod(c.root + 7)].filter((t) => !tones.includes(t) && !over.some((m) => mod(m - t) === 1)));
+      const upper = voicing(tones, c.root, before);
+      before = upper;
+      return { ...c, tones: tones.map((t) => mod(t + shift)), bass: mod(c.bass + shift), notes: upper.map((n) => n + shift - (shift > 3 ? 12 : 0) + (shift < -4 ? 12 : 0)) };
+    });
+    // from the big scene on, or for the last phrase, everybody plays
+    const full = b * 16 + 8 > bigAt || (f.phrase === "b" && form.length - b <= 6 && !f.intro);
+    return { at: b * 16, ...f, tune, chords, end, full };
+  });
+  const scale = (theme.minor ? MINOR : MAJOR).map((n) => mod(n + shift + (theme.minor ? 9 : 0)));
+  const chordAt = (at) => {
+    const bar = bars[Math.min(bars.length - 1, Math.max(0, Math.floor(at / 16)))];
+    return bar.chords.findLast((c) => c.s <= at - bar.at) ?? bar.chords[0];
+  };
+  const leadAt = (t0, t1) => notes.filter((n) => n.part === "lead" && n.t < t1 && n.t + n.d > t0).map((n) => n.n);
+
+  /* the tune */
+  for (const bar of bars) {
+    const part = bar.phrase === "c" ? "other" : "lead";
+    const o = octave[part];
+    const top = Math.max(...bar.tune.map((n) => n.n), 0);
+    for (const n of bar.tune) {
+      const at = bar.at + n.s;
+      const long = bar.end ? total / step - at - 2 : n.len;
+      const v = 0.6 + (n.n === top ? 0.1 : 0) + (n.s % 8 === 0 ? 0.05 : 0) - (n.passing ? 0.14 : 0) + (bar.full ? 0.06 : 0);
+      const pitch = n.n + shift + o;
+      add(part === "other" ? "other" : "lead", time(at) + (look.lazy ?? 0) + human(), long * step * 0.97, pitch, v + human(60));
+      // the last time round, the strings (or the piano's left hand) sing it too, an octave under
+      if (bar.full && bar.phrase === "b" && n.len >= 2) add("double", time(at) + 0.01, long * step * 0.97, pitch - 12, 0.42);
+    }
+  }
+
+  const full = look.full[recipe.beat];
+  const light = look.light[recipe.beat % look.light.length];
+  const strength = { X: 0.82, x: 0.64, o: 0.34 };
+  let counter = 64 + shift;
   bars.forEach((bar, b) => {
     const next = bars[b + 1];
-    const { chord, level, steps: size } = bar;
-    const scene = starts[bar.scene];
-    const at = (s) => bar.t + swung(s);
-    // the next scene is fuller: this bar leads into it, with a fill or by falling silent
-    const lift = next?.first && next.level > level && next.level >= 3;
-    const hush = lift && next.level === 4 && size >= 8;
-    const stop = hush ? size - 2 : size;
-    // a countdown is running: the tune holds its breath
-    const waiting = moments[bar.scene].find((m) => m.type === "left");
-
+    const tail = bar.end ? total / step - bar.at - 2 : 16;
     /* drums */
-    if (!bar.last) {
-      const set = level >= 3 ? beatSet : level === 2 ? { ...light, ...(beatSet.kick && !light.kick ? { kick: beatSet.kick.replace(/o/g, ".") } : {}) } : light;
+    if (!bar.end) {
+      const set = bar.intro ? light : bar.full || lofi || b > 1 ? full : light;
       for (const [drum, pattern] of Object.entries(set))
-        for (let s = 0; s < stop; s++) {
+        for (let s = 0; s < 16; s++) {
           const hit = strength[pattern[s]];
-          if (!hit || (lift && !hush && s >= size - 4 && drum !== "kick")) continue;
-          if (hit < 0.5 && rnd.chance(0.15)) continue;
-          add("drums", at(s) + human(drum === "kick" ? 2 : 6), 0.12, D[drum], hit * (0.9 + rnd() * 0.14) * (level === 1 ? 0.6 : 1));
+          const t = time(bar.at + s);
+          if (!hit || (waiting(t) && !["hat", "shaker", "ride"].includes(drum)) || (hit < 0.4 && rnd.chance(0.08))) continue;
+          add("drums", t + human(drum === "kick" ? 2 : 5) + (drum === "snare" || drum === "stick" ? (look.lazy ?? 0) * 0.7 : 0), 0.15, D[drum], hit * (0.9 + rnd() * 0.16) * (bar.full ? 1 : 0.9));
         }
-      if (lift && !hush) {
-        const fill = rnd.pick([["snare", "snare", "snare", "snare"], ["tomHi", "tomMid", "tomMid", "tomLo"], ["snare", null, "snare", "snare"]]);
-        fill.forEach((drum, i) => drum && add("drums", at(size - 4 + i), 0.12, D[drum], 0.5 + i * 0.13));
+      // the end of a phrase turns the page: two soft strokes
+      if (bar.i === 3 && !bar.intro && full.snare && !waiting(time(bar.at + 13))) [13, 15].forEach((s, i) => add("drums", time(bar.at + s), 0.12, D.snare, 0.26 + i * 0.1));
+    } else if (full.kick) add("drums", time(bar.at), 0.2, D.kick, 0.6);
+
+    bar.chords.forEach((chord, k) => {
+      const at = bar.at + chord.s;
+      const size = bar.end ? tail : chord.len;
+      const after = bar.chords[k + 1] ?? next?.chords[0];
+      /* bass */
+      if (!bar.intro || b > 0 || !lofi) {
+        let low = 28 + mod(chord.bass - 28);
+        if (low < 33) low += 12;
+        const has = (n) => chord.tones.includes(mod(low + n));
+        const tone = { R: low, 8: low + 12, 5: has(7) ? low + 7 : has(-5) ? low - 5 : low };
+        const target = after ? 28 + mod(after.bass - 28) : low;
+        tone.n = nearest(ladder(scale, 31, 52).filter((n) => [1, 2].includes(Math.abs(mod(n - target + 6) - 6))), low);
+        if (bar.end || size < 16) add("bass", time(at), size * step * (bar.end ? 1 : 0.9), low, 0.72);
+        else
+          for (const n of look.bassline[recipe.line]) {
+            if (n.s && waiting(time(at + n.s))) continue;
+            add("bass", time(at + n.s) + human(3), n.len * step * 0.95, tone[n.tone], n.v * (0.95 + rnd() * 0.1));
+          }
       }
-      if (bar.first && level >= 3) add("drums", bar.t, 1.5, recipe.kit === "chip" || level === 4 || bar.scene === 0 ? D.crash : D.splash, level === 4 ? 0.8 : 0.55);
-      if (level === 4 && !beatSet.tamb && style.meter === 4) for (const s of [4, 12]) if (s < stop) add("drums", at(s), 0.1, D.tamb, 0.5);
-    } else {
-      add("drums", bar.t, 1.5, D.crash, 0.6);
-      add("drums", bar.t, 0.2, D.kick, 0.9);
-    }
-
-    /* bass */
-    if (level >= 2 || bar.last) {
-      const root = 28 + mod(chord.root - 28);
-      const low = root < 31 && !["808", "wave"].includes(recipe.bass) ? root + 12 : root;
-      const target = next ? 28 + mod(next.chord.root - 28) : root;
-      const tone = { R: low, 5: low + (chord.tones.some((x) => mod(x - chord.root) === 7) ? 7 : 12), 8: low + 12, 3: low + (chord.tones.includes(mod(chord.root + 3)) ? 3 : chord.tones.includes(mod(chord.root + 4)) ? 4 : 5),
-        7: low + (chord.tones.includes(mod(chord.root + 11)) ? 11 : chord.tones.includes(mod(chord.root + 10)) ? 10 : 7), a: nearest([target - 1, target + 2, target + 11, target + 14], low) };
-      if (bar.last) add("bass", bar.t, size * step * 0.95, low, 0.85);
-      else for (const n of bassline) if (n.s < stop) add("bass", at(n.s) + human(4), Math.min(n.len, stop - n.s) * step * 0.93, tone[n.tone], n.v * (0.94 + rnd() * 0.1));
-    }
-
-    /* chords */
-    if (bar.last) chord.notes.forEach((n, i) => add("keys", bar.t + i * 0.035, size * step, n, 0.7));
-    else
-      for (const h of level === 1 ? [{ s: 0, len: size - 1, v: 0.6 }] : comp)
-        if (h.s < stop) {
-          // strummed a little, never two hits quite the same
-          const strum = ["0:24", "8:24", "0:46", "0:26", "0:25"].includes(recipe.keys) ? 0.014 : 0.004;
-          chord.notes.forEach((n, i) => add("keys", at(h.s) + i * strum + human(5), Math.min(h.len, stop - h.s) * step * 0.95, n, h.v * (0.92 + rnd() * 0.14)));
-        }
-    if (recipe.pad && (level !== 2 || style.fx.hall)) chord.notes.slice(0, 3).forEach((n) => add("pad", bar.t, (hush ? stop : size) * step * 0.99, n + (level === 4 ? 12 : 0), 0.6));
-
-    /* arpeggio: only when everything plays, and quietly on the bare scenes */
-    if ((level === 4 || level === 1) && !bar.last) {
-      const [alo, ahi] = recipe.arp.split("@")[1].split("-").map(Number);
-      const rungs = ladder(chord.tones, alo, ahi).slice(0, 7);
-      const order = { up: (i) => i, down: (i) => rungs.length - 1 - (i % rungs.length), updown: (i) => { const p = i % (2 * rungs.length - 2); return p < rungs.length ? p : 2 * rungs.length - 2 - p; }, broken: (i) => [0, 2, 1, 3, 2, 4, 3, 5][i % 8] }[recipe.arpWay];
-      const every = level === 1 || bpm > 124 ? 2 : 1;
-      for (let s = 0, i = b; s < stop; s += every, i++) if (!rnd.chance(0.12)) add("arp", at(s), step * every * 0.9, rungs[order(i) % rungs.length], 0.5 + (s % 4 ? 0 : 0.15));
-    }
-
-    /* the tune itself: on the full scenes; in a question, until its countdown starts */
-    if (!bar.last && (level >= 3 || (waiting && bar.first))) {
-      const until = waiting ? scene + waiting.at : Infinity;
-      for (const n of tune.bars[bar.turn]) {
-        if (n.s >= stop || at(n.s) > until) continue;
-        const own = ladder(chord.calm, lo, hi);
-        // the chords started over in the middle: a long note still lands on the one playing
-        const pitch = n.len >= 3 || n.s % 8 === 0 ? nearest(own, n.n) : n.n;
-        const d = Math.min(n.len, stop - n.s) * step * 0.96;
-        add("lead", at(n.s) + human(6), d, pitch, n.v * (0.94 + rnd() * 0.1));
-        if (level === 4 && n.len >= 2 && pitch - 12 >= lo - 12) add("lead", at(n.s) + 0.006, d, pitch - 12, n.v * 0.5);
+      /* chords, or broken ones */
+      if (recipe.keys) {
+        const hits = bar.end ? [{ s: 0, len: size - 1, v: 0.55 }] : look.comp[recipe.comp].filter((h) => h.s < size);
+        const strum = ["0:24", "0:26"].includes(recipe.keys) ? 0.018 : bar.end ? 0.05 : 0.007;
+        for (const h of hits) chord.notes.forEach((n, i) => add("keys", time(at + h.s) + i * strum + human(4), Math.min(h.len, size - h.s) * step * 0.97, n, h.v * (0.92 + rnd() * 0.14)));
       }
-    }
-
-    /* the last scene: NookDex's own four notes (sol do ré sol in C), the same in every tune */
-    if (bar.last) [7, 12, 14, 19].forEach((n, i) => add("sign", bar.t + [0, 1, 2, 4][i] * Math.max(step, 0.09), i === 3 ? 1.4 : 0.3, 60 + recipe.key - (recipe.key > 6 ? 12 : 0) + n, 0.75 + i * 0.07));
+      if (recipe.arp) {
+        const [lo, hi] = range(recipe.arp);
+        const rungs = ladder(chord.tones, Math.max(lo, lo + shift), hi);
+        const way = look.arpWay[recipe.way];
+        if (bar.end) rungs.slice(0, 6).forEach((n, i) => add("arp", time(at) + i * 0.07, size * step - i * 0.07, n, 0.55));
+        else for (let s = 0; s < size; s += 2) add("arp", time(at + s) + human(4), Math.min(3.6, size - s) * step, rungs[Math.min(rungs.length - 1, way[((chord.s + s) / 2) % 8])], 0.5 + (s % 8 ? 0 : 0.12) - (s % 4 ? 0.06 : 0));
+      }
+      /* the strings: a cushion, then a line of their own when everybody plays */
+      chord.notes.slice(0, 3).forEach((n) => add("pad", time(at), size * step * 1.02, n, bar.full ? 0.6 : 0.48));
+      if ((bar.full || bar.phrase === "c") && !bar.end) {
+        const t0 = time(at);
+        const busy = [...leadAt(t0, t0 + size * step), ...chord.notes];
+        const free = ladder(chord.tones, 62, 76).filter((n) => !busy.some((x) => [1, 11].includes(mod(n - x))));
+        if (free.length) add("counter", t0, size * step * 0.99, (counter = nearest(free, counter)), 0.5);
+      }
+    });
   });
 
-  /* what's on screen, in the tune's key and on its grid */
-  const pent = (minor ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9]).map((n) => mod(n + recipe.key));
-  const climb = ladder(pent, 72, 98);
-  const grid = (x) => Math.round(x / step) * step;
-  scenes.forEach((s, i) => {
-    const seen = new Set();
-    for (const m of moments[i]) {
-      const t0 = grid(m.at);
-      if (m.type === "slam" && !seen.has(t0)) add("hit", starts[i] + t0, 0.3, 0, 0.7);
-      if (m.type === "count") {
-        // two prices at once (the answers): one run
-        if (seen.has("count" + t0)) continue;
-        seen.add("count" + t0);
-        const n = Math.max(2, Math.round((m.to - t0) / step));
-        for (let k = 0; k < n; k++) add("tick", starts[i] + t0 + k * step, 0.08, climb[Math.min(climb.length - 4, Math.round((k / n) * (climb.length - 4)))], 0.3 + (k / n) * 0.3);
-        // it lands: two notes of the chord playing then
-        const end = starts[i] + t0 + n * step;
-        const chord = (bars.findLast((x) => x.t <= end + 0.01) ?? bars[0]).chord;
-        ladder(chord.tones, 79, 96).slice(0, 2).forEach((p, k) => add("tick", end + k * 0.05, 0.7, p, 0.8));
-      }
-      if (m.type === "left") {
-        for (let k = 0; k < m.n; k++) add("clock", starts[i] + grid(m.at + k), 0.1, k % 2 ? D.woodLo : D.wood, 0.75);
-        add("tick", starts[i] + grid(m.at + m.n), 0.7, nearest(climb, 84), 0.7);
-      }
-      seen.add(t0);
+  /* what's on screen, in the chord of the moment: a cut, a price that lands, a few notes climbing to the big scene */
+  const chime = (t, v, count) => {
+    const near = Math.round(t / step);
+    const chord = chordAt(near);
+    const over = [...leadAt(near * step, near * step + 0.5), ...chord.notes];
+    const free = ladder(chord.tones, 76, 91).filter((n) => !over.some((x) => [1, 11].includes(mod(n - x))));
+    const from = rnd() < 0.5 ? 0 : 1;
+    free.slice(from, from + count).forEach((n, i) => add("chime", time(near) + i * 0.045, 0.9, n, v - i * 0.06));
+  };
+  starts.forEach((at, i) => {
+    if (i && i < scenes.length - 1) chime(at * beat, i === big ? 0.62 : 0.46, i === big ? 3 : 2);
+    if (i === big && big < scenes.length - 1) ladder(chordAt(at * 4 - 1).tones, 67, 90).slice(-5, -1).forEach((n, k) => add("chime", time(at * 4 - 4 + k), 0.5, n, 0.24 + k * 0.06));
+    const landed = new Set();
+    for (const m of moments[i].filter((x) => x.type === "count")) {
+      const to = Math.round((at * beat + m.to) / step);
+      if (landed.has(to)) continue;
+      landed.add(to);
+      chime(to * step, 0.36, 2);
     }
   });
+  // NookDex's own four notes (sol do ré sol, in C), the same at the end of every video
+  const sign = bars.at(-1).at + 8;
+  const base = 60 + shift + (theme.minor ? 9 : 0) - (shift + (theme.minor ? 9 : 0) > 5 ? 12 : 0);
+  [7, 12, 14, 19].forEach((n, i) => add("sign", time(sign + [0, 2, 4, 6][i]), i === 3 ? 1.8 : 0.5, base + n, 0.5 + i * 0.04));
+
+  // a tune sung low sits among the chords: what would rub against one of its held notes steps aside
+  const tuned = notes.filter((n) => (n.part === "lead" || n.part === "other") && n.d > beat * 0.6);
+  const rubs = (k) => ["keys", "arp", "pad", "counter"].includes(k.part) && tuned.some((n) => Math.min(k.t + k.d, n.t + n.d) - Math.max(k.t, n.t) > 0.2 && (Math.abs(k.n - n.n) === 1 || (n.n > k.n && mod(n.n - k.n) === 1)));
+
   return {
-    bpm, beat, minor, total, starts, energy, notes: notes.filter((n) => n.t < total).sort((a, b) => a.t - b.t),
-    durations: beats.map((n) => n * beat), contour: tune.contour.join(" "), bars,
+    bpm, beat, minor: theme.minor, total, starts: starts.map((n) => n * beat), durations: beats.map((n) => n * beat), form: form.map((f) => (f.intro ? "·" : f.phrase)).join(""),
+    notes: notes.filter((n) => n.t < total - 0.05 && n.d > 0.02 && !rubs(n)).map((n) => ({ ...n, d: Math.min(n.d, total - n.t) })).sort((x, y) => x.t - y.t), big,
   };
 }

@@ -1,6 +1,6 @@
-// Plays a score (compose.mjs) and mixes it: sampled instruments (GeneralUser GS through spessasynth_core), a few voices of our
-// own (the Game Boy's pulse waves, an 808), each part on its own track with its level, place, filter, echo and room, then the
-// master at the loudness TikTok and Instagram play at (-14 LUFS). Nothing but numbers: no sound card, no random.
+// Plays a score (compose.mjs) and mixes it: sampled instruments (GeneralUser GS through spessasynth_core), each part on its own
+// track with its level, place, filter, echo and room, a worn tape and a little dust for the lofi, then the master at the loudness
+// TikTok and Instagram play at (-14 LUFS). Nothing but numbers: no sound card, no random. judge.mjs listens to the result.
 import { readFileSync } from "node:fs";
 import { SoundBankLoader, SpessaSynthProcessor } from "spessasynth_core";
 import { dice } from "./compose.mjs";
@@ -88,91 +88,6 @@ function echo([l, r], time, feedback) {
   return filter(filter(out, "low", 4200), "high", 300);
 }
 
-/* ---------------- our own voices ---------------- */
-
-const hz = (n) => 440 * 2 ** ((n - 69) / 12);
-/** softens a pulse's edge over one sample: no aliasing */
-const blep = (t, dt) => (t < dt ? ((t /= dt), t + t - t * t - 1) : t > 1 - dt ? ((t = (t - 1) / dt), t * t + t + t + 1) : 0);
-
-const VOICES = {
-  /** the Game Boy's square channels: a duty cycle, a stepped fade, a late vibrato */
-  pulse(out, note, duty) {
-    const [from, to] = [Math.round(note.t * RATE), Math.round((note.t + note.d) * RATE)];
-    let ph = 0;
-    for (let i = from; i < Math.min(to + 480, out.length); i++) {
-      const t = (i - from) / RATE;
-      const f = hz(note.n) * (t > 0.16 ? 1 + Math.sin(t * 36) * 0.006 : 1);
-      const dt = f / RATE;
-      ph = (ph + dt) % 1;
-      const wave = (ph < duty ? 1 : -1) + blep(ph, dt) - blep((ph - duty + 1) % 1, dt);
-      const env = Math.ceil(Math.max(0.35, 1 - t * 2.2) * 15) / 15;
-      out[i] += (wave - (2 * duty - 1)) * env * note.v * 0.3 * (i > to ? 1 - (i - to) / 480 : Math.min(1, (i - from) / 40));
-    }
-  },
-  /** its wave channel: a triangle in 16 steps */
-  wave(out, note) {
-    const [from, to] = [Math.round(note.t * RATE), Math.round((note.t + note.d) * RATE)];
-    let ph = 0;
-    for (let i = from; i < Math.min(to + 240, out.length); i++) {
-      ph = (ph + hz(note.n + 12) / RATE) % 1;
-      const tri = ph < 0.5 ? ph * 4 - 1 : 3 - ph * 4;
-      out[i] += ((Math.round(tri * 7.5) / 7.5) * 0.35 + tri * 0.3) * note.v * (i > to ? 1 - (i - to) / 240 : Math.min(1, (i - from) / 60));
-    }
-  },
-  /** an 808: a sine that falls into its note and rings, driven enough for a phone's speaker to show it */
-  808(out, note) {
-    const from = Math.round(note.t * RATE);
-    const len = Math.round(Math.max(note.d, 0.25) * RATE);
-    let ph = 0;
-    for (let i = 0; i < len + 1200 && from + i < out.length; i++) {
-      const t = i / RATE;
-      ph += (hz(note.n) * (1 + 1.6 * Math.exp(-t * 45))) / RATE;
-      const env = Math.exp(-t * 1.5) * Math.min(1, i / 60) * (i > len ? 1 - (i - len) / 1200 : 1);
-      out[from + i] += Math.tanh(Math.sin(2 * Math.PI * ph) * 2.6) * env * note.v * 0.6;
-    }
-  },
-};
-
-/** the Game Boy's noise channel as a drum kit */
-function chipDrum(out, note, rnd) {
-  const from = Math.round(note.t * RATE);
-  const shape = { [D.kick]: [0.13, 1], [D.snare]: [0.14, 5], [D.hat]: [0.035, 1], [D.crash]: [0.55, 3], [D.tamb]: [0.05, 2], [D.tomHi]: [0.1, 1], [D.tomMid]: [0.1, 1], [D.tomLo]: [0.12, 1] }[note.n] ?? [0.05, 2];
-  let ph = 0, hold = 0, noise = 0;
-  const pitch = { [D.kick]: 150, [D.tomHi]: 330, [D.tomMid]: 250, [D.tomLo]: 180 }[note.n];
-  for (let i = 0; i < shape[0] * RATE && from + i < out.length; i++) {
-    const t = i / RATE;
-    const env = Math.ceil((1 - t / shape[0]) * 15) / 15;
-    if (pitch) {
-      ph = (ph + (pitch * Math.exp(-t * 16) + 42) / RATE) % 1;
-      out[from + i] += (ph < 0.5 ? 1 : -1) * env * note.v * 0.5;
-    } else {
-      if (--hold < 0) (hold = shape[1]), (noise = rnd() * 2 - 1);
-      out[from + i] += noise * env * env * note.v * 0.45;
-    }
-  }
-}
-
-/** a slam on screen: a soft thump, and its dust */
-function thump(out, note, rnd) {
-  const from = Math.round(note.t * RATE);
-  let ph = 0, low = 0;
-  for (let i = 0; i < 0.28 * RATE && from + i < out.length; i++) {
-    const t = i / RATE;
-    ph += (58 + 110 * Math.exp(-t * 38)) / RATE;
-    low += ((rnd() * 2 - 1) - low) * 0.22;
-    out[from + i] += (Math.sin(2 * Math.PI * ph) * Math.exp(-t * 15) + low * Math.exp(-t * 42) * 0.8) * note.v * 0.7;
-  }
-}
-/** the 3-2-1: a wooden tick */
-function tick(out, note) {
-  const from = Math.round(note.t * RATE);
-  const f = note.n === D.wood ? 1180 : 880;
-  for (let i = 0; i < 0.09 * RATE && from + i < out.length; i++) {
-    const t = i / RATE;
-    out[from + i] += (Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(2 * Math.PI * f * 2.7 * t)) * Math.exp(-t * 62) * note.v * 0.5;
-  }
-}
-
 /* ---------------- the tracks ---------------- */
 
 /** the sampled parts, each rendered dry on its own track */
@@ -253,128 +168,113 @@ export function lufs(mix) {
 
 /* Each part: level while it plays (dB), place (-1 left … 1 right), what's cut below and above, room, echo. */
 const TRACKS = {
-  drums: { level: -17, pan: 0, room: 0.06 },
-  bass: { level: -18.5, pan: 0, above: 3500 },
-  keys: { level: -23, pan: -0.18, below: 170, room: 0.16 },
-  pad: { level: -30, pan: 0.1, below: 260, room: 0.3 },
-  arp: { level: -28.5, pan: 0.35, below: 320, room: 0.2, echo: 0.25 },
-  lead: { level: -19.5, pan: 0.04, below: 240, room: 0.16, echo: 0.16 },
-  sign: { level: -19, pan: 0, below: 300, room: 0.3, echo: 0.2 },
-  tick: { level: -27, pan: 0.12, below: 500, room: 0.15, echo: 0.1 },
-  hit: { level: -23, pan: 0, room: 0.05 },
-  clock: { level: -25, pan: -0.1, room: 0.12 },
+  drums: { level: -25.5, pan: 0, room: 0.08 },
+  bass: { level: -21, pan: 0, above: 2200 },
+  keys: { level: -23.5, pan: -0.16, below: 150, room: 0.16 },
+  arp: { level: -24, pan: -0.14, below: 150, above: 3800, room: 0.2 },
+  pad: { level: -31, pan: 0.12, below: 230, above: 5000, room: 0.3 },
+  counter: { level: -29, pan: 0.28, below: 240, above: 6000, room: 0.3 },
+  lead: { level: -18.5, pan: 0.04, below: 200, above: 6500, room: 0.2, echo: 0.1 },
+  other: { level: -19, pan: -0.06, below: 200, above: 6500, room: 0.22, echo: 0.12 },
+  double: { level: -28, pan: 0.2, below: 200, above: 5500, room: 0.26 },
+  chime: { level: -28.5, pan: 0.22, below: 500, above: 6000, room: 0.34, echo: 0.2 },
+  sign: { level: -23, pan: 0, below: 300, room: 0.34, echo: 0.2 },
 };
+/** the bright ones, softened a little more: harmonica, violin, trumpet, oboe */
+const BRIGHT = { "0:22": 3600, "0:40": 4200, "0:59": 3000, "0:68": 3800 };
+/** parts of the accompaniment, for the judge */
+const BEHIND = ["keys", "arp", "pad", "counter", "double", "bass"];
 
 /** the tune as stereo samples, and its measures */
 export function mix(score, recipe, seed, bankFile) {
-  const { fx } = STYLES[recipe.style];
+  const look = STYLES[recipe.style];
+  const { fx } = look;
+  const lofi = look.family === "lofi";
   const rnd = dice(`${seed}/mix`);
   const length = Math.ceil((score.total + TAIL) * RATE / 128) * 128;
   const of = (part) => score.notes.filter((n) => n.part === part);
-  const chip = recipe.kit === "chip";
-  const tracks = {};
-  const sampled = [];
-  const sounds = { bass: recipe.bass, keys: recipe.keys, pad: recipe.pad, arp: recipe.arp, lead: recipe.lead,
-    sign: chip ? "pulse25" : "0:8", tick: chip ? "pulse12" : recipe.style === "lofi" || recipe.style === "tropical" ? "0:108" : "0:9" };
-  Object.entries(sounds).forEach(([part, sound], channel) => {
-    const notes = of(part);
-    if (!sound || !notes.length) return;
-    const own = sound.split("@")[0];
-    if (own.includes(":")) return void sampled.push({ part, channel, sound, notes });
-    const [l, r] = (tracks[part] = stereo(length));
-    for (const n of notes) own.startsWith("pulse") ? VOICES.pulse(l, n, +own.slice(5) / 100) : VOICES[own](l, n);
-    r.set(l);
-  });
-  if (!chip) sampled.push({ part: "drums", channel: 9, sound: recipe.kit, notes: of("drums") });
+  const sounds = { lead: recipe.lead, other: recipe.other, keys: recipe.keys, arp: recipe.arp, pad: recipe.pad, counter: recipe.counter, bass: recipe.bass,
+    double: lofi ? recipe.pad : "0:48", chime: look.chime, sign: look.sign };
+  // channel 9 is the drums'
+  const sampled = Object.entries(sounds)
+    .filter(([part, sound]) => sound && of(part).length)
+    .map(([part, sound], i) => ({ part, channel: i < 9 ? i : i + 1, sound, notes: of(part) }));
+  sampled.push({ part: "drums", channel: 9, sound: recipe.kit, notes: of("drums") });
   const outs = play(sampled, length, bankFile);
-  for (const s of sampled) tracks[s.part] = outs[s.channel];
-  const made = (part, draw) => {
-    const [l, r] = (tracks[part] = stereo(length));
-    for (const n of of(part)) draw(l, n, rnd);
-    r.set(l);
-  };
-  if (chip) made("drums", chipDrum);
-  made("hit", thump);
-  made("clock", tick);
 
   /* levels, places, sends */
   const bus = stereo(length);
   const roomIn = new Float32Array(length);
   const echoIn = stereo(length);
-  // everything gives way a moment to the kick
+  // the chords give way a moment to the kick
   const duck = new Float32Array(length).fill(1);
   if (fx.duck)
     for (const k of of("drums").filter((n) => n.n === D.kick)) {
       const from = Math.round(k.t * RATE);
-      for (let i = 0; i < 0.24 * RATE && from + i < length; i++) duck[from + i] = Math.min(duck[from + i], 1 - fx.duck * (1 - i / (0.24 * RATE)) ** 1.6);
+      for (let i = 0; i < 0.26 * RATE && from + i < length; i++) duck[from + i] = Math.min(duck[from + i], 1 - fx.duck * (1 - i / (0.26 * RATE)) ** 1.6);
     }
-  const measures = {};
-  for (const [part, track] of Object.entries(tracks)) {
+  const power = { tune: 0, behind: 0 };
+  for (const { part, channel, sound, notes } of sampled) {
     const set = TRACKS[part];
-    if (!of(part).length) continue;
+    const track = outs[channel];
+    if (!notes.length) continue;
     if (set.below) filter(track, "high", set.below);
-    if (set.above && !chip) filter(track, "low", set.above);
-    if (part === "drums" && fx.warm) filter(track, "low", fx.warm);
+    const above = BRIGHT[sound.split("@")[0]] ?? set.above;
+    if (above) filter(track, "low", above);
+    // a little presence: the tune is what a phone's speaker must say
+    if (part === "lead" || part === "other") filter(track, "bell", 1900, 0.8, lofi ? 3 : 1.5);
+    if (part === "drums") filter(track, "low", fx.warm ?? 9000);
+    // the bank's own room noise and a soft attack's hiss stay under the tune
     const gain = db(set.level - loudness(track));
-    measures[part] = +(20 * Math.log10(gain)).toFixed(1);
     const [gl, gr] = [Math.cos(((set.pan + 1) * Math.PI) / 4) * Math.SQRT2, Math.sin(((set.pan + 1) * Math.PI) / 4) * Math.SQRT2];
-    const ducked = ["bass", "keys", "pad", "arp"].includes(part);
-    const wet = (set.room ?? 0) * (fx.dry ? 0.35 : fx.hall ? 1.5 : 1);
+    const ducked = ["keys", "pad", "arp"].includes(part);
+    const wet = (set.room ?? 0) * (fx.hall ? 1.5 : 1);
+    let sum = 0;
     for (let i = 0; i < length; i++) {
       const g = gain * (ducked ? duck[i] : 1);
       const [l, r] = [track[0][i] * g * gl, track[1][i] * g * gr];
+      sum += l * l + r * r;
       bus[0][i] += l;
       bus[1][i] += r;
       roomIn[i] += (l + r) * 0.5 * wet;
       if (set.echo) (echoIn[0][i] += l * set.echo), (echoIn[1][i] += r * set.echo);
     }
+    if (part === "lead" || part === "other") power.tune += sum;
+    else if (BEHIND.includes(part)) power.behind += sum;
   }
-  const wetRoom = room(roomIn, fx.hall ? 0.9 : 0.8, 0.35);
-  const wetEcho = echo(echoIn, score.beat * 0.75, 0.35);
+  const wetRoom = room(roomIn, fx.hall ? 0.9 : 0.82, 0.4);
+  const wetEcho = echo(echoIn, score.beat * 0.75, 0.3);
   for (const c of [0, 1]) for (let i = 0; i < length; i++) bus[c][i] += wetRoom[c][i] * 1.6 + wetEcho[c][i];
 
-  /* a breath of noise into each cut, longer before the big scene */
-  const big = score.energy.findIndex((e, i) => i && e === 4);
-  score.starts.slice(1).forEach((at, i) => {
-    const long = i + 1 === big;
-    const len = Math.round((long ? Math.min(score.beat * 4, 1.6) : 0.28) * RATE);
-    const from = Math.round(at * RATE) - len;
-    const noise = stereo(len);
-    for (const c of noise) for (let k = 0; k < len; k++) c[k] = (rnd() * 2 - 1) * (k / len) ** 2.2;
-    filter(filter(noise, "high", long ? 900 : 1500), "low", fx.warm ? 5000 : 8500);
-    for (const c of [0, 1]) for (let k = 0; k < len; k++) if (from + k >= 0) bus[c][from + k] += noise[c][k] * (long ? 0.06 : 0.035);
-  });
-
-  /* colour: a worn tape and a vinyl's dust, or a filter opening */
+  /* colour: a worn tape and a vinyl's dust */
   if (fx.wow) {
     const dry = bus.map((c) => Float32Array.from(c));
     for (let i = 0; i < length; i++) {
       const t = i / RATE;
-      const back = (0.0022 + 0.0011 * Math.sin(2 * Math.PI * 0.55 * t) + 0.00012 * Math.sin(2 * Math.PI * 6.3 * t)) * RATE;
+      const back = (0.0022 + 0.0009 * Math.sin(2 * Math.PI * 0.5 * t) + 0.00006 * Math.sin(2 * Math.PI * 5.7 * t)) * RATE;
       const p = Math.max(0, i - back);
       const k = Math.floor(p);
       for (const c of [0, 1]) bus[c][i] = dry[c][k] + ((dry[c][k + 1] ?? 0) - dry[c][k]) * (p - k);
     }
   }
-  if (fx.warm) filter(bus, "low", fx.warm * 1.5);
-  if (fx.bright) filter(bus, "highshelf", 7000, 0.707, 2);
+  if (fx.warm) filter(bus, "low", fx.warm * 1.25);
   if (fx.crackle) {
     const dust = stereo(length);
     for (let i = 0; i < length; i++) {
       const hiss = (rnd() - 0.5) * 0.0016;
       dust[0][i] += hiss;
       dust[1][i] += hiss * 0.8 + (rnd() - 0.5) * 0.0005;
-      if (rnd() < 9 / RATE) {
-        const pop = (rnd() - 0.5) * (rnd() < 0.12 ? 0.07 : 0.025);
+      if (rnd() < 7 / RATE) {
+        const pop = (rnd() - 0.5) * (rnd() < 0.1 ? 0.06 : 0.022);
         const side = rnd();
         for (let k = 0; k < 26 && i + k < length; k++) (dust[0][i + k] += pop * (1 - side) * Math.exp(-k / 5)), (dust[1][i + k] += pop * side * Math.exp(-k / 5));
       }
     }
-    filter(filter(dust, "high", 500), "low", 5500);
+    filter(filter(dust, "high", 500), "low", 5000);
     for (const c of [0, 1]) for (let i = 0; i < length; i++) bus[c][i] += dust[c][i] * fx.crackle;
   }
 
-  return { ...master(bus, score.total), measures };
+  return { ...master(bus, score.total), tune: +(10 * Math.log10(power.tune / power.behind)).toFixed(1) };
 }
 
 /** the whole at -14 LUFS: a gentle squeeze, then a limiter that sees 4 ms ahead */
@@ -382,7 +282,7 @@ function master(bus, total) {
   filter(bus, "high", 30);
   const end = Math.round(total * RATE);
   let out = bus.map((c) => c.slice(0, end));
-  // glue: 2:1 over -20 dB, slow enough to let the hits through
+  // glue: 2:1 over -20 dB, slow
   let env = 0;
   for (let i = 0; i < end; i++) {
     const p = (out[0][i] ** 2 + out[1][i] ** 2) / 2;
@@ -391,7 +291,8 @@ function master(bus, total) {
     if (over > 0) for (const c of out) c[i] *= db(-over / 2);
   }
   // the end rings out within the video
-  for (let i = 0; i < 0.35 * RATE; i++) for (const c of out) c[end - 1 - i] *= i / (0.35 * RATE);
+  const fade = Math.round(Math.min(1.1, total / 8) * RATE);
+  for (let i = 0; i < fade; i++) for (const c of out) c[end - 1 - i] *= Math.sin((i / fade) * (Math.PI / 2));
   const ceiling = db(-1.6);
   const ahead = Math.round(0.004 * RATE);
   const limit = (gain) => {
