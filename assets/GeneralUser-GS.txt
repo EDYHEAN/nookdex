@@ -1,0 +1,2 @@
+GeneralUser-GS.sf2: GeneralUser GS 2.0.3, a sound bank by S. Christian Collins (github.com/mrbumpy409/GeneralUser-GS).
+Free for any music, private or commercial. Played by scripts/social/music.mjs (main) for the videos' tunes.

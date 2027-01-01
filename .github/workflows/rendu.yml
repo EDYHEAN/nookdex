@@ -1,5 +1,5 @@
 # Quand la routine (ou quelqu'un) pousse un post dans posts/, le robot dessine ses slides et sa vidéo TikTok
-# (scripts/social/render.mjs de main) et les range dans renders/, que nookdex.com/studio affiche.
+# (scripts/social/render.mjs de main) et les range dans renders/, où la publication automatique les prend (social-post.yml).
 name: Rendu des posts
 
 on:
