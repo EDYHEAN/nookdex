@@ -478,9 +478,10 @@ export function scenesOf(post) {
   const out = list.flatMap((s) => {
     const make = SCENES[s.type];
     if (!make) throw new Error(`no motion for slide type ${s.type}`);
-    return [make(s)].flat();
+    // its kind: what the music goes by (music/compose.mjs)
+    return [make(s)].flat().map((sc) => ({ ...sc, kind: s.type }));
   });
-  if (!list.some((s) => s.type === "end")) out.push(SCENES.end({ title: post.endTitle ?? "Ta collec Pokémon,<br>sur un bureau cosy" }));
+  if (!list.some((s) => s.type === "end")) out.push({ ...SCENES.end({ title: post.endTitle ?? "Ta collec Pokémon,<br>sur un bureau cosy" }), kind: "end" });
   return out;
 }
 
@@ -490,13 +491,17 @@ export async function prefetchScenes(post) {
   for (const [i, sc] of scenesOf(post).entries()) await localize(page(sc.bg, sc.body, i, 1, sc.dur));
 }
 
-export async function renderMotion(browser, post, outFile, tmp) {
+/** `music` (scripts/social/music.mjs): gives the video's tune, and its scenes the lengths that put each cut on a beat */
+export async function renderMotion(browser, post, outFile, tmp, music = null) {
   seed = 7;
-  const scenes = scenesOf(post);
+  let scenes = scenesOf(post);
+  const tune = music?.(scenes);
+  if (tune) scenes = scenes.map((sc, i) => ({ ...sc, dur: tune.durations[i] }));
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   const tab = await browser.newPage({ viewport: { width: W, height: H } });
   let n = 0;
+  let end = 0;
   for (const [i, sc] of scenes.entries()) {
     const html = join(tmp, "scene.html");
     writeFileSync(html, await localize(page(sc.bg, sc.body, i, scenes.length, sc.dur)));
@@ -506,7 +511,9 @@ export async function renderMotion(browser, post, outFile, tmp) {
       await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
       for (const a of document.getAnimations()) a.pause();
     });
-    const frames = Math.round(sc.dur * FPS);
+    // counted from the start of the video: rounding each scene would drift off the music
+    end += sc.dur;
+    const frames = Math.round(end * FPS) - n;
     for (let f = 0; f < frames; f++) {
       await tab.evaluate((ms) => {
         for (const a of document.getAnimations()) a.currentTime = ms;
@@ -516,13 +523,15 @@ export async function renderMotion(browser, post, outFile, tmp) {
     }
   }
   await tab.close();
+  if (tune) writeFileSync(join(tmp, "music.wav"), tune.wav);
+  const sound = tune ? ["-i", join(tmp, "music.wav"), "-c:a", "aac", "-b:a", "192k"] : [];
   execFileSync(
     process.env.FFMPEG ?? "ffmpeg",
-    ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(tmp, "f%05d.jpg"), "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", outFile],
+    ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(tmp, "f%05d.jpg"), ...sound, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", outFile],
     { stdio: "inherit" },
   );
   rmSync(tmp, { recursive: true, force: true });
-  return { scenes: scenes.length, seconds: scenes.reduce((t, s) => t + s.dur, 0) };
+  return { scenes: scenes.length, seconds: scenes.reduce((t, s) => t + s.dur, 0), music: tune?.label ?? null };
 }
 
 /**

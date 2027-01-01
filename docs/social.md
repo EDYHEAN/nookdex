@@ -1,32 +1,44 @@
 # Instagram and TikTok posts: how the weekly routine works
 
 A scheduled Claude routine prepares NookDex's social posts once a week, and **they go out by themselves** at their time
-(Johan, 2027-01-01: he forgot most of them). https://nookdex.com/studio shows what's coming, what's out with its numbers, and
-the comments. Change the editorial line here, not in the routine's prompt.
+(Johan, 2027-01-01: he forgot most of them). **Buffer** (publish.buffer.com) is where he sees the week ahead, changes or deletes
+a post, reads its numbers and answers the comments of both networks; nookdex.com/studio did that before and is gone. Change the
+editorial line here, not in the routine's prompt.
 
 **Nobody reads a post before it's out.** So:
 - Nothing may wait for a check: no « vérifie » in a `note`, no number or order typed from memory. A claim that could be false
   by its day (« le premier vaut 5 fois le deuxième », « même pas top 5 », « 45e ») needs a wide margin, else leave it out.
 - A top whose prices changed order is put back in order at each render (slides, video, the caption's `N. … {price:…}` lines);
   free text isn't: don't name ranks in it.
-- A post that needs Johan (a sticker, a countdown, a doubt on a fact) gets `"auto": false`: it waits in the studio, and its
-  `note` says what to do. Use it for the stories of « À la une » that need a sticker, hardly ever for a post.
+- A post that needs Johan (a sticker, a countdown, a doubt on a fact) gets `"auto": false`: Buffer
+  reminds him on his phone at its time, with the `note` (what to add), and he finishes it in the app. Use it for the stories of « À la une » that need a sticker, hardly ever for a post.
 
 ## How they go out
 
-- The Action « Publication des posts » (`social-post.yml` on main, `scripts/social/publish.mjs`) gives each post to **Buffer** the
-  evening before, once its prices are drawn (GitHub starts scheduled runs up to 7 hours late), and Buffer publishes it at
-  its `time` (18:30 by default). Runs in the morning are the safety net for the day's posts, and note what came out.
-- Buffer, because TikTok only lets an audited app post in public; it holds the authorizations (OAuth, no password), free plan.
-  Only accounts with "nookdex" in their name are used. `BUFFER_API_KEY` (or `BUFFER`): GitHub secret (publishing) and Vercel env
-  (the studio's numbers and comments, `app/api/studio`); every scope ticked. Without it nothing goes out.
+- The Action « Publication des posts » (`social-post.yml` on main, `scripts/social/publish.mjs`) gives the coming week's posts
+  to **Buffer** as soon as they're drawn, and Buffer publishes each at its `time` (18:30 by default). It runs each morning and
+  after the day's prices: a post drawn again since (the day before and the day it comes out) is updated in Buffer.
+- What Johan changes in Buffer stays: a caption he rewrote, another time, a post deleted (it never comes back).
+- Buffer, because TikTok only lets an audited app post in public; it holds the authorizations (OAuth, no password), free plan
+  (10 coming posts per account). Only accounts with "nookdex" in their name are used. `BUFFER_API_KEY` (or `BUFFER`): GitHub
+  secret, every scope ticked. Without it nothing goes out.
 - Supabase `social_auto`: one row per post and platform (`claimed`, `scheduled`, `sent`, `error`, `cancelled`): never twice. To
-  send one again after an error, delete its row. « Ne pas publier » in the studio holds a post, or takes it back from Buffer.
-- A failure makes the run red and shows ⚠ on the post in the studio. The usual one: an account to reconnect in Buffer.
-- The videos have no sound of their own. A **Reel's music** is picked in the studio (« 🎵 Musique du Reel » on a coming post:
-  Instagram's trending songs and sounds, a search, a listen), kept in Supabase `social_music` and given to Buffer with the
-  Reel, or changed there when it's scheduled already. Refused by Instagram: the Reel goes out without it. It needs Instagram
-  connected to Buffer **through Facebook**. On **TikTok** no API (Buffer's nor TikTok's own) lets anyone name a track.
+  send one again after an error, delete its row.
+- A failure makes the run red (GitHub mails Johan). The usual one: an account to reconnect in Buffer.
+
+## The music of the videos
+
+- Each video (TikTok, and the same one as Instagram's Reel) carries **its own tune**, written for it by
+  `scripts/social/music.mjs`: no API lets anyone name a track on TikTok. 12 styles (lofi, jazz hop, Game Boy, bossa, city pop,
+  house, music-box waltz, synthwave, tropical, ska, soft trap, funk), composed on the scenes (the cuts fall on a beat, a scene
+  may last up to 0.7 s more or less; hits on the prices, a tick under the countdowns), sampled instruments
+  (`assets/GeneralUser-GS.sf2`, by S. Christian Collins, free for any music), -14 LUFS, NookDex's four notes at the end.
+- `renders/music.json` keeps each post's tune: a new one stays away from the last ones (style, key, chords, lead, melody), a
+  video drawn again with new prices keeps its own. Nothing to do in a post. To ask for something: `"music": { "style": "bossa" }`,
+  `"music": { "take": 2 }` (another tune), `"music": false`.
+- A TikTok photo carousel can't have any: it goes out silent. **Prefer the video** (leave `"tiktok": "photos"` out).
+- A trending song on a Reel: Johan adds it in Buffer (« Add music », needs Instagram connected to Buffer **through Facebook**);
+  our tune is then muted at the next run.
 
 ## Where things are
 
@@ -34,7 +46,7 @@ the comments. Change the editorial line here, not in the routine's prompt.
   - `posts/<YYYY-MM-DD>-<slug>/post.json`: one post (format below). **This is all the routine writes.**
   - `renders/<id>/`: its pictures (`slide-01.jpg`…) and TikTok video (`tiktok.mp4`), drawn by the Action « Rendu des
     posts » (`.github/workflows/rendu.yml` on that branch) with `scripts/social/render.mjs` from `main`, a minute or two
-    after the push. `renders/index.json` is what the studio reads.
+    after the push. `renders/index.json` is what the publisher reads.
   - `assets/`: app screenshots and photos a slide may show (`room.jpg`, `wishbinder.jpg`, `case.jpg`, `search.jpg`,
     `wishos.jpg`, `wishpick.jpg`, `toast.jpg`, `me05.jpg`, `carapuce-recto-verso.jpg`, `warwick.png`; the NookBoy game:
     `nookboy-play.jpg`, `nookboy-room.jpg`, `nookboy-boss.jpg`, `nookboy-levelup.jpg`).
@@ -42,7 +54,7 @@ the comments. Change the editorial line here, not in the routine's prompt.
   `social` branch. Read card data from `main` (`public/sets/…`, `src/data/catalog*.json`, `public/history/…`).
 - Posts made by hand (Claude in a local session) are `"prerendered": true`: their files are in `renders/` already.
   Their carousel may mix pictures and videos (`slide-02.mp4`…, 4:5, a few seconds each: Instagram takes both in one
-  post); the studio plays and shares them with the pictures. Gameplay clips are filmed frame by frame from the game
+  post). Gameplay clips are filmed frame by frame from the game
   (`window.nookboy` driven by hand, Playwright screenshots, ffmpeg), as for the Nook Survivors post of 2026-10-18.
 
 ## The week
@@ -208,7 +220,7 @@ post has none. A progress bar on top tells how many scenes are left (people stay
 - **Devine le prix** (`duel` ×3 + `duelAnswers`): pairs where the answer surprises (an old holo vs a new illustration,
   the same Pokémon in two sets). `prices: true`.
 - **Zoom / find**: the routine can't look at the pictures, so it only uses spots checked by eye. Never the head (too easy).
-  **Johan draws them in the studio** (nookdex.com/studio → « Zones »), and `renders/spots.json` on the `social` branch
+  Johan drew some in October 2026 (Supabase `social_spots`), and `renders/spots.json` on the `social` branch
   lists them: `{ id, card, kind: "zoom" | "find", rect: [x, y, w, h], label, used: [post ids] }`. Use the ones whose
   `used` is empty: a `zoom` slide takes `card` and `rect` as they are, a `find` slide takes `card` and `blur` = `rect`;
   `label` is Johan's hint of what the spot shows (« la queue »), for the caption or the reveal's `name`, never the
@@ -226,7 +238,7 @@ post has none. A progress bar on top tells how many scenes are left (people stay
 French, the NookDex voice (warm, a bit playful, tutoiement), 3-8 short lines, one question to the reader, then
 `nookdex.com (lien en bio)`, then **5 hashtags at most** (Johan, 2026-10-16): `#pokemontcg #cartespokemon` + up to three
 of the subject's. A price is always "prix tendance Cardmarket du <day>". TikTok caption (also the Reel's): one or two
-lines + 5 hashtags at most. The studio keeps the first five of any caption anyway.
+lines + 5 hashtags at most. The publisher keeps the first five of any caption anyway.
 In a `prices: true` post, never type a price or its day in the caption: write `{price:<card key>}`, `{total:<set key>}`
 (one of each) and `{day:<set key>}` (`{price:me05-116}`, `{day:en:sv08}`), filled with the day's at each render like the
 slides (the price posts are drawn again once `prices.yml` has run, the day before and the day they come out).

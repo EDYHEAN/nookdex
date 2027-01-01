@@ -36,7 +36,6 @@ export default function robots(): MetadataRoute.Robots {
   // Vercel previews must not be indexed: only the real domain shows up on Google.
   if (!IS_PRODUCTION) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    // /studio stays crawlable on purpose: its noindex is only seen if Google may read the page
     rules: [
       { userAgent: UNWANTED, disallow: "/" },
       // a crawler follows only its own group: the desk links again there ("/extensions/*/" is a card, a set has no "/" after)

@@ -614,16 +614,13 @@ doesn't show.
   no features or news, only instant numbers, games and themed pages (Johan, 2026-10-12), as a video or a photo
   carousel (`"tiktok": "photos"`: each scene's last frame, 9:16).
 - **They go out by themselves** (2027-01-01, Johan forgot them): the Action « Publication des posts » (`social-post.yml`,
-  `scripts/social/publish.mjs`) gives each one to Buffer the evening before, which publishes it at 18:30 (TikTok only lets an
-  audited app post in public: no home-made server can). `BUFFER_API_KEY` (saved as `BUFFER`) in the GitHub secrets and the Vercel env, Supabase
-  `social_auto` (a row per post and platform: never twice). All of it in docs/social.md « How they go out ».
-- `/studio` (noindex, Johan's accounts only: hashes in `STUDIO_EMAIL_HASHES`; `?dev` in dev) is the one place for all of it, Buffer
-  stays behind: « À venir » (from raw.githubusercontent.com; « Ne pas publier », or share by hand), « Publiés » (numbers per post),
-  « Réponses » (comments of both networks, answered there), through `/api/studio` (`components/studio/Hub`). `social_done` keeps
-  what's out. Posts made by hand are `prerendered`.
-- `/studio` → « Zones » (`studio/Spots.tsx`, 2026-10-30): Johan picks a card and draws a zoom or find spot on it with a
-  finger (Supabase `social_spots`, public read, his accounts write); `render.mjs` copies them to `renders/spots.json`
-  with the posts that used each, and the routine takes the unused ones (docs/social.md). `?dev` keeps them on the device.
+  `scripts/social/publish.mjs`) gives Buffer the week ahead and updates it when prices are drawn again; Buffer publishes at 18:30
+  (TikTok only lets an audited app post in public: no home-made server can). `BUFFER_API_KEY` (saved as `BUFFER`) in the GitHub
+  secrets, Supabase `social_auto` (a row per post and platform: never twice). docs/social.md « How they go out ».
+- **Buffer is the one interface** (calendar, comments, numbers): `/studio` was removed the same day (Johan: « on peut le trash »);
+  `STUDIO_EMAIL_HASHES` stays (the shop's early access). Its « Zones » drew the zoom / find spots: 13 left in `social_spots`.
+- **Each video has its own tune** (`scripts/social/music.mjs`, `music/`: styles, composition, mix; docs/social.md « The music of the
+  videos »), the log of them in `renders/music.json`, the sound bank in the `social` branch's `assets/`.
 
 ## Vercel quotas and bots
 
