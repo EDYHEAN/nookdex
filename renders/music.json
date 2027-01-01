@@ -1,0 +1,24 @@
+{
+ "2027-01-03-tiktok-quel-rayquaza": {
+  "label": "Synthwave · la♭ mineur · 114 bpm",
+  "style": "synthwave",
+  "take": 1,
+  "seed": "2027-01-03-tiktok-quel-rayquaza/1",
+  "recipe": {
+   "style": "synthwave",
+   "prog": "night",
+   "key": 8,
+   "lead": "0:81@64-83",
+   "keys": "0:63",
+   "kit": "0:25",
+   "bass": "11:39",
+   "pad": "0:89",
+   "arp": "0:98@69-90",
+   "beat": 0,
+   "line": 1,
+   "comp": 0,
+   "arpWay": "down"
+  },
+  "contour": "1 2 2 2 1 -1 -4 0 2"
+ }
+}
