@@ -584,3 +584,291 @@
   font-size: 16px;
   cursor: pointer;
 }
+
+/* the hub (Hub.tsx): the accounts' state, what's out and its numbers, the comments */
+.live {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding-right: 54px;
+  align-items: center;
+  gap: 2px 14px;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.live button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 44px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a2140;
+  color: #ffd35a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ok {
+  color: #8dffc0;
+}
+
+.tabs button {
+  position: relative;
+}
+
+.tabs em {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  min-width: 22px;
+  padding: 1px 5px 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #b8433d;
+  color: #fff;
+  font-style: normal;
+}
+
+.auto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 10px 10px;
+  color: #2f6f3d;
+  line-height: 1.1;
+}
+
+.auto button {
+  flex: none;
+  min-height: 40px;
+  padding: 4px 12px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9dcc3;
+  color: #2b2230;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions[hidden] {
+  display: none;
+}
+
+.held {
+  color: #6f6068;
+}
+
+.fail {
+  color: #b8433d;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.chips button,
+.more {
+  min-height: 44px;
+  padding: 4px 14px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #2a2140;
+  color: #b9afd6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chips .on {
+  background: #8dffc0;
+  color: #2b2230;
+}
+
+.chips .sort {
+  margin-left: auto;
+  color: #ffd35a;
+}
+
+.more {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tiles div {
+  padding: 12px 4px 8px;
+  border-radius: 10px;
+  background: #2a2140;
+  color: #b9afd6;
+  font-size: 18px;
+  text-align: center;
+}
+
+.tiles b {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffd35a;
+  font-family: var(--font-press), monospace;
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.small,
+.empty {
+  margin: 8px 0 16px;
+  color: #b9afd6;
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+.empty {
+  margin: 24px 0;
+  font-size: 20px;
+  text-align: center;
+}
+
+.n_instagram {
+  background: #a8397b !important;
+}
+
+.n_tiktok {
+  background: #2b2230 !important;
+}
+
+.nums {
+  margin-top: 4px;
+  color: #6f6068;
+  font-size: 19px;
+  white-space: pre-wrap;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 8px 6px 4px;
+  border-radius: 8px;
+  background: #e9dcc3;
+  text-align: center;
+}
+
+.metrics dt {
+  color: #6f6068;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.metrics dd {
+  margin: 0;
+  font-size: 24px;
+}
+
+.out {
+  display: block;
+  padding: 12px 0 4px;
+  color: #2b2230;
+  text-align: center;
+}
+
+.comment {
+  padding: 10px 12px;
+}
+
+.body .comment {
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: #e9dcc3;
+}
+
+.comment p {
+  margin: 0;
+}
+
+.comment .date img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.comment .date strong {
+  color: #2b2230;
+  font-weight: normal;
+}
+
+.said {
+  padding: 6px 0;
+  font-size: 22px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.onPost {
+  color: #6f6068;
+  font-size: 17px;
+}
+
+.comment textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff9ec;
+  color: #2b2230;
+  font: inherit;
+  font-size: 20px;
+  resize: vertical;
+  box-shadow: 0 0 0 2px #2b2230;
+}
+
+.comment form div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comment form button {
+  min-height: 44px;
+  padding: 4px 16px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #e0d2b6;
+  color: #2b2230;
+  font: inherit;
+  cursor: pointer;
+}
+
+.comment form button[type="submit"] {
+  background: #3f8a4f;
+  color: #fff;
+}
+
+.comment form button:disabled {
+  opacity: 0.5;
+}
+
+.comment form a {
+  margin-left: auto;
+  padding: 10px 4px;
+  color: #6f6068;
+}

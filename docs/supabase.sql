@@ -55,6 +55,38 @@ create policy "studio: johan" on public.social_done for all
 grant select, insert, update, delete on table public.social_done to authenticated;
 notify pgrst, 'reload schema';
 
+-- The posts that go out by themselves (scripts/social/publish.mjs, 2027-01-01): what was given to Buffer, one row per post
+-- and platform. The Action writes it (service role). Johan's accounts read it and may only hold a post back, or let it go
+-- again: a 'cancelled' row, added or removed.
+create table if not exists public.social_auto (
+  post_id    text not null,
+  platform   text not null check (platform in ('instagram', 'reels', 'tiktok')),
+  status     text not null check (status in ('claimed', 'scheduled', 'sent', 'error', 'cancelled')),
+  due_at     timestamptz,
+  buffer_id  text,
+  link       text,
+  error      text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (post_id, platform)
+);
+
+alter table public.social_auto enable row level security;
+revoke all on table public.social_auto from anon, authenticated;
+grant select, insert, delete on table public.social_auto to authenticated;
+grant select, insert, update, delete on table public.social_auto to service_role;
+
+drop policy if exists "auto: johan reads" on public.social_auto;
+create policy "auto: johan reads" on public.social_auto for select to authenticated
+  using ((auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
+drop policy if exists "auto: johan holds" on public.social_auto;
+create policy "auto: johan holds" on public.social_auto for insert to authenticated
+  with check (status = 'cancelled' and (auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
+drop policy if exists "auto: johan lets go" on public.social_auto;
+create policy "auto: johan lets go" on public.social_auto for delete to authenticated
+  using (status = 'cancelled' and (auth.jwt() ->> 'email') in ('johan.trigeard@gmail.com', 'contact@nookdex.com', 'johan@nookdex.com'));
+notify pgrst, 'reload schema';
+
 -- The studio's « Zones »: the zoom / find spots Johan draws on a card for the social games (docs/social.md). Anyone may
 -- read them (the render Action copies them to the social branch for the routine, with the public key); only his accounts
 -- write them.

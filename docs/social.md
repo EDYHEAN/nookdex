@@ -1,8 +1,29 @@
 # Instagram and TikTok posts: how the weekly routine works
 
-A scheduled Claude routine prepares NookDex's social posts once a week. **It never publishes**: Johan posts them by
-hand from https://nookdex.com/studio on his phone (share the slides to Instagram, the video to TikTok, the caption is
-copied on the way). Change the editorial line here, not in the routine's prompt.
+A scheduled Claude routine prepares NookDex's social posts once a week, and **they go out by themselves** at their time
+(Johan, 2027-01-01: he forgot most of them). https://nookdex.com/studio shows what's coming, what's out with its numbers, and
+the comments. Change the editorial line here, not in the routine's prompt.
+
+**Nobody reads a post before it's out.** So:
+- Nothing may wait for a check: no « vérifie » in a `note`, no number or order typed from memory. A claim that could be false
+  by its day (« le premier vaut 5 fois le deuxième », « même pas top 5 », « 45e ») needs a wide margin, else leave it out.
+- A top whose prices changed order is put back in order at each render (slides, video, the caption's `N. … {price:…}` lines);
+  free text isn't: don't name ranks in it.
+- A post that needs Johan (a sticker, a countdown, a doubt on a fact) gets `"auto": false`: it waits in the studio, and its
+  `note` says what to do. Use it for the stories of « À la une » that need a sticker, hardly ever for a post.
+
+## How they go out
+
+- The Action « Publication des posts » (`social-post.yml` on main, `scripts/social/publish.mjs`) gives each post to **Buffer** the
+  evening before, once its prices are drawn (GitHub starts scheduled runs up to 7 hours late), and Buffer publishes it at
+  its `time` (18:30 by default). Runs in the morning are the safety net for the day's posts, and note what came out.
+- Buffer, because TikTok only lets an audited app post in public; it holds the authorizations (OAuth, no password), free plan.
+  Only accounts with "nookdex" in their name are used. `BUFFER_API_KEY`: GitHub secret (publishing) and Vercel env
+  (the studio's numbers and comments, `app/api/studio`); every scope ticked. Without it nothing goes out.
+- Supabase `social_auto`: one row per post and platform (`claimed`, `scheduled`, `sent`, `error`, `cancelled`): never twice. To
+  send one again after an error, delete its row. « Ne pas publier » in the studio holds a post, or takes it back from Buffer.
+- A failure makes the run red and shows ⚠ on the post in the studio. The usual one: an account to reconnect in Buffer.
+- The videos have no sound (nobody adds one in the app any more).
 
 ## Where things are
 
@@ -88,9 +109,8 @@ Every "les N plus chers", "le plus cher", a set's top or a twist that compares p
 don't filter on `low` (Cardmarket's low mixes every language and condition: on 2026-11-29 that rule took the Ectoplasma
 top's #1, 1,397 €, out of it, and two other cards; Celebi's lost two). The script already sets aside a one-day spike.
 - Write the twist from that list (the year of each card is in it), never from memory.
-- "~ next one within 5 %": say it in `note` (the order may flip by the day it's posted). The renderer also puts a ⚠ on
-  top of the note in the studio when the day's prices change the order.
-- "NO SCAN": pick another subject, or say in `note` the card shows as a card back.
+- "~ next one within 5 %": the order may flip by the day it's posted; the renderer puts it back in order, so no text may rely on it.
+- "NO SCAN": pick another subject.
 
 ## Sources for the news
 
@@ -117,6 +137,7 @@ Rumors and leaks: no.
   "title": "Top 5 Règne Delta",
   "note": "Optional line for Johan (what to check, a sticker to add).",
   "prices": true,
+  "auto": true,
   "caption": "Instagram caption (French).",
   "captionTiktok": "Optional shorter caption for TikTok.",
   "slides": [ { "type": "cover", "…": "…" } ]
@@ -125,6 +146,7 @@ Rumors and leaks: no.
 
 - `platforms`: `instagram` (the carousel), `tiktok` (the video), `reels` (the same video as an Instagram Reel: with
   `tiktok` only, never alone). `tiktok`: `"photos"` for TikTok's photo mode (then no `reels`), else a video.
+- `auto`: `false` keeps it for Johan to post by hand (default: it goes out by itself).
 - `kind`: `news` | `fact` | `fun` | `feature`. `format`: `post` (1080×1350) or `story` (1080×1920, Instagram only).
 - `prices: true` when a slide shows a price: the Action draws it again with the day's prices the day before and the day.
 - Card ids are the site's keys: `sv08-238` (French), `en:sv08-238` (English), `ja:SV8-033` (Japanese). Check every id
@@ -159,7 +181,7 @@ A carousel: `cover`, 2-6 slides, an ending (`end`, `total` or `duelAnswers`). A 
 
 ## The video (TikTok, and the same as a Reel)
 
-Made from the post's slides, 1080×1920, 20-35 s, no sound (Johan adds a trending one in the app). Only TikTok-line posts
+Made from the post's slides, 1080×1920, 20-35 s, no sound. Only TikTok-line posts
 have one (an Instagram carousel gets no video). Each slide type is a
 scene: `cover` (title letter by letter, cards flying in, banner slam), `paper` (the paper card rises, lines pop),
 `price` (rank slam, card flip, price counting up), `total` (the sum counting), `grid` (cards popping one by one),
@@ -219,7 +241,7 @@ stay fresh: a set "coming soon" that came out months ago makes the account look 
   post (`kind: "news"`, `platforms: ["instagram"]`), dated the release day of the outgoing set, one `cover` slide: kicker
   `SORTIES`, the set's name as title (no accents), its date as banner, 3 cards of its star Pokémon (its own cards aren't
   in `public/sets` before the release: earlier prints of that Pokémon). Leave the bottom fifth empty for the countdown
-  sticker. `note`: « À la une Sorties : ajoute-la avec un compte à rebours "<set>" au <date>, et retire la story <old set> ».
+  sticker, `"auto": false` (the sticker is added by hand). `note`: « À la une Sorties : ajoute-la avec un compte à rebours "<set>" au <date>, et retire la story <old set> ».
   No set confirmed after it: no story; put « À la une Sorties : retire la story <old set> le <date> » in the `note` of
   that week's first post, and set `sorties` to `[]`.
 - **Nouveau** = the last 3 versions of `src/data/changelog.ts`, one story each. When its top version is newer than the
